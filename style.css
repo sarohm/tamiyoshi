@@ -24,5 +24,12 @@ dialog::backdrop{background:#1c1b2eaa}
 form{display:grid;gap:12px}
 input{font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;width:100%}
 form button{background:var(--yellow);border:0;border-radius:24px;padding:12px;font-weight:700}
+#traits{width:min(380px,94vw);max-height:94dvh;padding:20px 16px}
+#traitsQ{margin:0 0 14px;font-weight:700;text-align:center}
+#traitList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+#traitList button{min-height:46px;padding:4px;border:2px solid var(--ink);border-radius:23px;background:none;font-size:15px;line-height:1.15}
+#traitList button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+#traitsAny,#traitsOk{display:block;width:100%;min-height:48px;border:0;border-radius:24px;font-weight:700}
+#traitsAny{background:none;text-decoration:underline;text-underline-offset:3px}#traitsOk{background:var(--yellow)}
 .wide{display:block;width:100%;margin-top:16px;padding:13px;border:2px solid var(--ink);border-radius:26px;background:none;font-weight:700}.wide[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
