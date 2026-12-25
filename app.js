@@ -1,11 +1,11 @@
 'use strict';
 const T = {
-  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',voice_cute:'קול חמוד',voice_plain:'קול רגיל',voice_deep:'קול עבה',voice_squirrel:'קול סנאי',voice_robot:'קול רובוט',voice_animal:'קול של חיה',voice_text:'רק בכתב',voice_more:n=>`קול ${n}`,sample:'היי! ככה אני נשמע.',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',ambulance:'ניגו ניגו! האמבולנס בדרך!',leg:'נשברה לי הרגל!',scrape:'השתפשפה לי הברך!',bump:'יש לי מכה בראש!',bite:'הכריש נשך אותי!',cut:'יש לי שריטה!',air:'קשה לי לנשום!',cast:'גבס',wash:'חיטוי',ice:'קרח',stitch:'תפרים',plaster:'פלסטר',oxygen:'חמצן',notThat:()=>({hungry:'ביקשתי אוכל! לא את זה!',bored:'ביקשתי לשחק! לא את זה!',outing:'ביקשתי לצאת! לא את זה!',tired:'ביקשתי לישון! לא את זה!',dirty:'ביקשתי שתנקה! לא את זה!',messy:'ביקשתי שתסדר! לא את זה!',needToilet:'אמרתי שירותים!',sick:'ביקשתי תרופה! לא את זה!',sad:'ביקשתי לשחק! לא את זה!'})[need()]||'לא את זה ביקשתי!',says:()=>voice(...said,'he'),pick:n=>n<PICKS?`איזה אופי יהיה לו? בחרו 5 תכונות (${n} מתוך 5)`:'זה האופי שלו!',surprise:'תפתיע אותי',more:n=>n===1?'עוד תכונה אחת':`עוד ${n} תכונות`,traitsOk:'יאללה',finally1:'סוף סוף!',finally2:'סוף סוף! כמה אפשר לחכות?!',poke0:'היי! זה מדגדג.',poke1:'די לגעת בי!',poke2:'תפסיק כבר!!',wrongCure:'לא, זה לא יעזור לי.',cured:'אהה, זה עזר!',treated:'הרבה יותר טוב. תודה, דוקטור!',tidy:'לסדר',lego:'לגו',hop:'לקפוץ',what:'במה משחקים?',turn:'לסובב',drop:'להפיל',run_bricks:'לבנות שורות מלאות!',built:()=>`יצא לי ${builtName('he')}!`,noRoom:'אין מקום לעוד לגו. קודם לסדר.',goodnight:'לילה טוב...',tidying:'מסדרים...',tidied:'הכול מסודר.',tidyAlready:'אין מה לסדר.',messy:'אפשר לסדר את הלגו?',where:'לאן יוצאים?',skate:'לסקייטפארק',garden:'לגינת דה מודינה',at_garden:'כיף בגינת דה מודינה!',run_garden:'לא לתת לכדור ליפול!',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:()=>`פגשתי את ${friendName('he')}!`,wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:()=>`כיף פה עם ${friendName('he')}!`,backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
+  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',voice_cute:'קול חמוד',voice_plain:'קול רגיל',voice_deep:'קול עבה',voice_squirrel:'קול סנאי',voice_robot:'קול רובוט',voice_animal:'קול של חיה',voice_text:'רק בכתב',voice_more:n=>`קול ${n}`,sample:'היי! ככה אני נשמע.',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',ambulance:'ניגו ניגו! האמבולנס בדרך!',leg:'נשברה לי הרגל!',scrape:'השתפשפה לי הברך!',bump:'יש לי מכה בראש!',bite:'הכריש נשך אותי!',cut:'יש לי שריטה!',air:'קשה לי לנשום!',cast:'גבס',wash:'חיטוי',ice:'קרח',stitch:'תפרים',plaster:'פלסטר',oxygen:'חמצן',sharkAhead:'כריש מולך!',notThat:()=>({hungry:'ביקשתי אוכל! לא את זה!',bored:'ביקשתי לשחק! לא את זה!',outing:'ביקשתי לצאת! לא את זה!',tired:'ביקשתי לישון! לא את זה!',dirty:'ביקשתי שתנקה! לא את זה!',messy:'ביקשתי שתסדר! לא את זה!',needToilet:'אמרתי שירותים!',sick:'ביקשתי תרופה! לא את זה!',sad:'ביקשתי לשחק! לא את זה!'})[need()]||'לא את זה ביקשתי!',says:()=>voice(...said,'he'),pick:n=>n<PICKS?`איזה אופי יהיה לו? בחרו 5 תכונות (${n} מתוך 5)`:'זה האופי שלו!',surprise:'תפתיע אותי',more:n=>n===1?'עוד תכונה אחת':`עוד ${n} תכונות`,traitsOk:'יאללה',finally1:'סוף סוף!',finally2:'סוף סוף! כמה אפשר לחכות?!',poke0:'היי! זה מדגדג.',poke1:'די לגעת בי!',poke2:'תפסיק כבר!!',wrongCure:'לא, זה לא יעזור לי.',cured:'אהה, זה עזר!',treated:'הרבה יותר טוב. תודה, דוקטור!',tidy:'לסדר',lego:'לגו',hop:'לקפוץ',what:'במה משחקים?',turn:'לסובב',drop:'להפיל',run_bricks:'לבנות שורות מלאות!',built:()=>`יצא לי ${builtName('he')}!`,noRoom:'אין מקום לעוד לגו. קודם לסדר.',goodnight:'לילה טוב...',tidying:'מסדרים...',tidied:'הכול מסודר.',tidyAlready:'אין מה לסדר.',messy:'אפשר לסדר את הלגו?',where:'לאן יוצאים?',skate:'לסקייטפארק',garden:'לגינת דה מודינה',at_garden:'כיף בגינת דה מודינה!',run_garden:'לא לתת לכדור ליפול!',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:()=>`פגשתי את ${friendName('he')}!`,wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:()=>`כיף פה עם ${friendName('he')}!`,backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:()=>pet.dish?`בא לי ${dishName(pet.dish,'he')}!`:'בא לי לאכול!',cookWhat:'מה מבשלים?',cookAdd:()=>`מכינים ${dishName(cook?.dish,'he')}. מה להוסיף?`,cooking:'מבשלים...',refused:()=>`${dishName(refused,'he')}? אני אוהב רק ${dishName(pet.dish,'he')}! את זה אני לא אוכל!`,pickDish:'ומה המאכל שהוא הכי אוהב?',dishOk:'זה המאכל',pickOne:'בחרו מאכל',pickVoice:'ואיך הוא מדבר? לחצו כדי לשמוע',voiceOk:'זה הקול',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
     ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',skate:'נקודות בסקייט',garden:'הקפצות',bricks:'נקודות בלגו',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',sad:'אני ממש עצוב... תשחק איתי?',sadDream:'ששש... אני חולם חלום עצוב.',gone:()=>`${pet.name||'תמיושי'} מת${pet.cause==='sad'?' מעצב':''}. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
-  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',voice_cute:'Cute voice',voice_plain:'Plain voice',voice_deep:'Deep voice',voice_squirrel:'Squirrel voice',voice_robot:'Robot voice',voice_animal:'Animal voice',voice_text:'Text only',voice_more:n=>`Voice ${n}`,sample:'Hi! This is how I sound.',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',ambulance:'Nee-naw! The ambulance is coming!',leg:'I broke my leg!',scrape:'I scraped my knee!',bump:'I bumped my head!',bite:'The shark bit me!',cut:'I have a scratch!',air:'I can’t breathe well!',cast:'Cast',wash:'Disinfect',ice:'Ice',stitch:'Stitches',plaster:'Plaster',oxygen:'Oxygen',notThat:()=>({hungry:'I asked for food! Not that!',bored:'I asked to play! Not that!',outing:'I asked to go out! Not that!',tired:'I asked to sleep! Not that!',dirty:'I asked you to clean! Not that!',messy:'I asked you to tidy! Not that!',needToilet:'I said toilet!',sick:'I asked for medicine! Not that!',sad:'I asked to play! Not that!'})[need()]||'That’s not what I asked for!',says:()=>voice(...said,'en'),pick:n=>n<PICKS?`What is it like? Pick 5 traits (${n} of 5)`:'That’s its character!',surprise:'Surprise me',more:n=>`${n} more to pick`,traitsOk:'Let’s go',finally1:'Finally!',finally2:'Finally! How long can a pet wait?!',poke0:'Hey! That tickles.',poke1:'Stop touching me!',poke2:'Stop it already!!',wrongCure:'No, that won’t help me.',cured:'Ahh, that helped!',treated:'Much better. Thank you, doctor!',tidy:'Tidy up',lego:'Bricks',hop:'Jumping',what:'What shall we play?',turn:'Turn',drop:'Drop',run_bricks:'Fill whole rows!',built:()=>`I built a ${builtName('en')}!`,noRoom:'No room for more bricks. Tidy up first.',goodnight:'Good night...',tidying:'Tidying up...',tidied:'All tidy.',tidyAlready:'Nothing to tidy.',messy:'Could you tidy up the bricks?',where:'Where shall we go?',skate:'Skate park',garden:'De Modena garden',at_garden:'De Modena garden is fun!',run_garden:'Keep the ball in the air!',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:()=>`I met ${friendName('en')}!`,wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:()=>`It’s fun here with ${friendName('en')}!`,backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
+  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',voice_cute:'Cute voice',voice_plain:'Plain voice',voice_deep:'Deep voice',voice_squirrel:'Squirrel voice',voice_robot:'Robot voice',voice_animal:'Animal voice',voice_text:'Text only',voice_more:n=>`Voice ${n}`,sample:'Hi! This is how I sound.',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',ambulance:'Nee-naw! The ambulance is coming!',leg:'I broke my leg!',scrape:'I scraped my knee!',bump:'I bumped my head!',bite:'The shark bit me!',cut:'I have a scratch!',air:'I can’t breathe well!',cast:'Cast',wash:'Disinfect',ice:'Ice',stitch:'Stitches',plaster:'Plaster',oxygen:'Oxygen',sharkAhead:'Shark ahead!',notThat:()=>({hungry:'I asked for food! Not that!',bored:'I asked to play! Not that!',outing:'I asked to go out! Not that!',tired:'I asked to sleep! Not that!',dirty:'I asked you to clean! Not that!',messy:'I asked you to tidy! Not that!',needToilet:'I said toilet!',sick:'I asked for medicine! Not that!',sad:'I asked to play! Not that!'})[need()]||'That’s not what I asked for!',says:()=>voice(...said,'en'),pick:n=>n<PICKS?`What is it like? Pick 5 traits (${n} of 5)`:'That’s its character!',surprise:'Surprise me',more:n=>`${n} more to pick`,traitsOk:'Let’s go',finally1:'Finally!',finally2:'Finally! How long can a pet wait?!',poke0:'Hey! That tickles.',poke1:'Stop touching me!',poke2:'Stop it already!!',wrongCure:'No, that won’t help me.',cured:'Ahh, that helped!',treated:'Much better. Thank you, doctor!',tidy:'Tidy up',lego:'Bricks',hop:'Jumping',what:'What shall we play?',turn:'Turn',drop:'Drop',run_bricks:'Fill whole rows!',built:()=>`I built a ${builtName('en')}!`,noRoom:'No room for more bricks. Tidy up first.',goodnight:'Good night...',tidying:'Tidying up...',tidied:'All tidy.',tidyAlready:'Nothing to tidy.',messy:'Could you tidy up the bricks?',where:'Where shall we go?',skate:'Skate park',garden:'De Modena garden',at_garden:'De Modena garden is fun!',run_garden:'Keep the ball in the air!',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:()=>`I met ${friendName('en')}!`,wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:()=>`It’s fun here with ${friendName('en')}!`,backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:()=>pet.dish?`I want ${dishName(pet.dish,'en')}!`:'I want to eat!',cookWhat:'What are we cooking?',cookAdd:()=>`Making ${dishName(cook?.dish,'en')}. What goes in?`,cooking:'Cooking...',refused:()=>`${dishName(refused,'en')}? I only like ${dishName(pet.dish,'en')}! I’m not eating that!`,pickDish:'And what is its favourite food?',dishOk:'That’s the one',pickOne:'Pick a dish',pickVoice:'And how does it speak? Tap to listen',voiceOk:'That’s the voice',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
     ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',skate:'Skate points',garden:'Headers',bricks:'Brick points',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',sad:'I’m so sad... will you play with me?',sadDream:'Shh... I’m having a sad dream.',gone:()=>`${pet.name||'Tamiyoshi'} has died${pet.cause==='sad'?' of sadness':''}. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
@@ -253,7 +253,7 @@ function startGame(type){
     board:Array.from({length:ROWS},()=>Array(COLS).fill('.')),piece:null,fall:0,laid:0,
     ball:{x:48,y:8,vx:Math.random()<.5?-9:9,vy:0},
     air:false,trick:0,pal2:{y:0,vy:0,air:false,trick:0},
-    x:type==='garden'?48:RUN.x,dir:0,target:null,time:25,palX:70,palY:0,palV:0,lane:1,swimY:LANES[1]};
+    x:type==='garden'?48:RUN.x,dir:0,target:null,time:25,palX:70,palOff:0,palY:0,palV:0,lane:1,swimY:LANES[1]};
   flash('run_'+type,9999);beep(500,620);
 }
 function control(k){
@@ -368,12 +368,14 @@ function runSkate(g,dt,move){
   if(!ride(g,RUN.x,5,g,dt))endGame();
   g.items=g.items.filter(o=>o.x>-50);
 }
+const sharkAhead=g=>g.pal&&!g.over?g.items.filter(o=>o.lane===g.lane&&o.x>RUN.x+5).sort((a,b)=>a.x-b.x)[0]:null;
 function runBeach(g,dt,move){
   const to=LANES[g.lane],d=to-g.swimY;g.swimY+=Math.sign(d)*Math.min(Math.abs(d),120*dt);
   if(g.gap<=0){
     const free=Math.floor(Math.random()*3),two=g.score>5&&Math.random()<.45;
     const lanes=two?[0,1,2].filter(l=>l!==free):[Math.random()<.5?g.lane:free];
-    // With a friend the shark starts a second further away, while he calls out its lane.
+    // With a friend the shark starts a second further away, and he warns of the one
+    // heading straight for the player, and only of that one.
     for(const l of lanes)g.items.push({x:98+(g.pal?g.speed:0),lane:l});
     g.gap=g.speed*(1.15+Math.random()*.6);
   }
@@ -383,6 +385,9 @@ function runBeach(g,dt,move){
     if(o.x<RUN.x+5&&o.x+15>RUN.x-5&&Math.abs(LANES[o.lane]-g.swimY)<9){endGame();return}
   }
   g.items=g.items.filter(o=>o.x>-20);
+  const near=sharkAhead(g);
+  if(near&&!near.told){near.told=true;flash('sharkAhead',9999);beep(900,900);render()}
+  if(!near&&msg==='sharkAhead'){flash('run_beach',9999);render()}
 }
 function walk(g,dt){
   if(g.target!==null){const d=g.target-g.x;g.dir=Math.abs(d)<2?0:Math.sign(d);if(!g.dir)g.target=null}
@@ -396,13 +401,15 @@ function runGarden(g,dt){
   if(b.x<4||b.x>92){b.x=Math.max(4,Math.min(92,b.x));b.vx=-b.vx}
   let who=Math.abs(b.x-g.x)<12?g.x:null;
   if(g.pal){ // the friend goes for the ball when it is closer to him
-    const d=b.x-g.palX;
-    if(Math.abs(d)<Math.abs(b.x-g.x)&&Math.abs(d)>2)g.palX+=Math.sign(d)*30*dt;
-    if(who===null&&Math.abs(d)<9)who=g.palX;
+    // Often enough he misjudges it and stops beside the ball, so the player has to be there.
+    const d=b.x+g.palOff-g.palX;
+    if((Math.abs(b.x-g.palX)<Math.abs(b.x-g.x)||g.palOff)&&Math.abs(d)>2)g.palX=Math.max(8,Math.min(88,g.palX+Math.sign(d)*30*dt));
+    if(who===null&&!g.palOff&&Math.abs(d)<9)who=g.palX;
   }
   if(who!==null&&b.vy>0&&b.y>=head&&b.y<head+9){
     b.y=head;b.vy=-Math.sqrt(2*pull*(head-9));
     b.vx=Math.max(-26,Math.min(26,(b.x-who)*1.4+(Math.random()-.5)*34));point(1);
+    g.palOff=Math.random()<Math.min(.65,.4+g.score*.01)?(g.palX<b.x?-13:13):0;
   }
   if(b.y>RUN.floor-3)endGame();
 }
@@ -489,7 +496,9 @@ function buttons(){
 const SILENT=['gone','over','choose','egg','warmer','asleep','rested','sadDream','what','where','cookWhat','cookAdd','cooking'];
 const tts=window.speechSynthesis;
 tts?.getVoices(); // some browsers only start loading the voices when first asked
-let lastSpoken=0;
+let lastSpoken=0,lastTouch=-1e6;
+addEventListener('pointerdown',()=>{lastTouch=performance.now()},true);
+addEventListener('keydown',()=>{lastTouch=performance.now()},true);
 // The animal sets the voice, its age and all five traits bend it, and rage speeds it up.
 function voiceOf(){
   let pitch={chick:1.75,rabbit:1.45,cat:1.1}[pet.kind]+(pet.stage==='baby'?.15:pet.stage==='adult'?-.15:0),rate=1.05,volume=1;
@@ -526,9 +535,12 @@ function chirp(line){
 }
 function speak(line,key){
   const mode=voiceMode();
-  if(mode==='text'||document.hidden||game||($('traits').open&&key!=='sample')||$('naming').open||SILENT.includes(key)||key.startsWith('run_'))return;
+  if(mode==='text'||document.hidden||(game&&key!=='sharkAhead')||($('traits').open&&key!=='sample')||$('naming').open||SILENT.includes(key)||key.startsWith('run_'))return;
   const gap=msg||key==='sample'?0:key==='idle'||key.startsWith('at_')||key==='together'?60:temper()===2?18:36,now=performance.now();
   if(gap&&(now-lastSpoken<gap*1000||tts?.speaking))return;
+  // Only a touch may cut it off mid-word; anything else waits for the sentence to end.
+  const talking=!!tts&&(tts.speaking||tts.pending),touched=now-lastTouch<700;
+  if(talking&&!touched&&tts.pending)return;
   lastSpoken=now;
   const{none,fit}=phoneVoices();
   if(none||mode==='animal'){tts?.cancel();chirp(line);return}
@@ -540,7 +552,8 @@ function speak(line,key){
     u.pitch=Math.max(.1,Math.min(2,p+(v.pitch-1.4)*k));u.rate=r*(1+(v.rate-1)*k);
     if(mode==='robot'){u.volume=1;u.text=u.text.replace(/[^\p{L}\p{N}׳״’'\s]/gu,' ').trim().split(/\s+/).join('. ')} // word. by. word.
   }
-  tts.cancel();tts.speak(u);
+  if(talking&&touched)tts.cancel();
+  tts.speak(u);
 }
 function render(){
   const t=T[prefs.lang],p=pet;
@@ -695,8 +708,10 @@ function drawGame(now){
     if(g.pal){friend(76,17,now);px(66,15,21,2)}
     for(const o of g.items){
       const y=LANES[o.lane];
-      if(o.x>96){if(Math.floor(now/140)%2){sprite(['##','##','##','..','##'],91,y-3);if(g.pal)sprite(['#','#','#','.','#'],89,4)}}
-      else sprite(SHARK,Math.round(o.x),y-3);
+      if(o.x<=96)sprite(SHARK,Math.round(o.x),y-3);
+      if(o===sharkAhead(g)&&Math.floor(now/140)%2){ // the warning sits on the shark itself
+        const x=Math.min(90,Math.round(o.x)-5);px(x-1,y-6,5,10,BG);sprite(['###','###','###','.#.','.#.','...','.#.','.#.'],x,y-5);
+      }
     }
     body(RUN.x,Math.round(g.swimY)+8,now,{...me,stage:'baby',air:g.over});
   }

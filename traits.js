@@ -3,7 +3,7 @@
 // wait (a wish goes unanswered), fun, bad (sad, ill or lost), idle. What it says after being fed,
 // cleaned up for or healed is in THANKS, so the words fit what was really done.
 const TRAITS={
-  short:{he:['קצר רוח',{wait:'נו! אני סופר עד שלוש!',fun:'יאללה, עוד פעם! מהר!',bad:'אוף! עצבים!',idle:'מה עכשיו? מה עכשיו? מה עכשיו?'}],
+  short:{he:['קצר רוח',{wait:'נו! אני סופר עד שלוש!',fun:'יאללה, עוד סיבוב! מהר!',bad:'אוף! עצבים!',idle:'מה עכשיו? מה עכשיו? מה עכשיו?'}],
     en:['Short-tempered',{wait:'Come on! I’m counting to three!',fun:'Again! Quickly!',bad:'Argh! So annoying!',idle:'What now? What now? What now?'}]},
   funny:{he:['מצחיק',{wait:'דפקתי בדלת. מי שם? אף אחד, כי שכחת ממני.',fun:'חחח! נפלתי מצחוק ואין לי ידיים!',bad:'זה היה מצחיק, רק בלי הצחוק.',idle:'למה הפיקסל חצה את המסך? כי הוא היה בקצה.'}],
     en:['Funny',{wait:'Knock knock. Who’s there? Not you, apparently.',fun:'Haha! I fell over laughing!',bad:'That was funny, minus the funny.',idle:'Why did the pixel cross the screen? It was on edge.'}]},
@@ -29,7 +29,7 @@ const TRAITS={
     en:['Spoiled',{wait:'This would never happen at a hotel.',fun:'Finally, something at my level.',bad:'I want to speak to the manager!',idle:'A little massage, perhaps?'}]},
   wise:{he:['פילוסוף',{wait:'מהו זמן, אם לא חיכיון ארוך אליך?',fun:'האושר הוא משחק קצר ביום ארוך.',bad:'גם הכאב הוא מורה. מורה גרוע.',idle:'אם אף אחד לא מסתכל, אני עדיין פיקסלים?'}],
     en:['Philosopher',{wait:'What is time, if not one long wait for you?',fun:'Happiness is a short game on a long day.',bad:'Pain is a teacher too. A bad one.',idle:'If nobody is looking, am I still pixels?'}]},
-  hyper:{he:['היפראקטיבי',{wait:'אני-לא-יכול-לחכות-אני-לא-יכול-לחכות!',fun:'וווווווהוווווו!!!',bad:'אאאאאה! טוב, עבר. מה הלאה?',idle:'רצתי מסביב לחדר ארבעים פעם!'}],
+  hyper:{he:['היפראקטיבי',{wait:'אני-לא-יכול-לחכות-אני-לא-יכול-לחכות!',fun:'וווווווהוווווו!!!',bad:'אאאאאה! טוב, עבר. מה הלאה?',idle:'רצתי מסביב לחדר בלי לעצור!'}],
     en:['Hyperactive',{wait:'I-can’t-wait-I-can’t-wait!',fun:'Wooooohoooooo!!!',bad:'Aaaah! OK, over it. What’s next?',idle:'I ran around the room forty times!'}]},
   polite:{he:['מנומס',{wait:'סליחה על ההטרדה. כשיהיה לך נוח, כמובן.',fun:'איזה תענוג. תודה על ההזמנה!',bad:'סליחה שאני מתלונן, אבל אאוץ׳.',idle:'שלום וברכה. מה שלומך היום?'}],
     en:['Polite',{wait:'Sorry to bother you. Whenever suits you, of course.',fun:'What a pleasure. Thanks for having me!',bad:'Sorry to complain, but ouch.',idle:'Good day to you. How are you today?'}]}
@@ -69,7 +69,7 @@ const THANKS={
     loving:['טעים, כי אתה הכנת.','כיף לי בבית שלנו.','תודה שאתה דואג לי.'],
     scared:['זה לא היה חריף, נכון?','אין יותר מפלצות אבק?','זה נגמר? אפשר לפתוח עיניים?'],
     brave:['אכלתי הכול עד הסוף!','ניצחנו את הלכלוך!','אפילו לא הרגשתי.'],
-    spoiled:['בסדר. קצת מלח היה עוזר.','סוף סוף סטנדרט.','בפעם הבאה עם מדבקה.'],
+    spoiled:['בסדר. קצת מלח היה עוזר.','סוף סוף סטנדרט.','ואיפה המדבקה שלי?'],
     wise:['בטן מלאה, ראש שקט.','סדר בחדר, סדר בראש.','הזמן מרפא. והתרופה עוזרת לו.'],
     hyper:['יש לי אנרגיה! לאן רצים?','נקי! אפשר לרוץ פה!','אני בריא! אני בריא! אני בריא!'],
     polite:['תודה, היה טעים מאוד.','תודה שניקית.','תודה, דוקטור.']},
