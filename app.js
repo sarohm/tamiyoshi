@@ -37,7 +37,7 @@ function step(dt){
   // Asleep is the quiet mode: needs fall slowly, stop at 15 and never do harm.
   const drop=(v,hours)=>p.asleep?Math.max(Math.min(v,15),v-dt*100/(hours*H)*slow):clamp(v-dt*100/(hours*H));
   p.food=drop(p.food,9);
-  p.fun=p.place?clamp(p.fun+dt*100/(20*60)):drop(p.fun,8);
+  p.fun=p.place?clamp(p.fun+dt*100/(20*60)):drop(p.fun,!p.asleep&&need()!=='idle'?4:8); // an unanswered wish makes it sad twice as fast
   p.energy=clamp(p.energy+(p.asleep?dt*100/(6*H):-dt*100/((p.place?5:14)*H)));
   // Too much food or too little sleep makes the pet ill.
   p.stuffed=Math.max(0,p.stuffed-dt/(2*H));
