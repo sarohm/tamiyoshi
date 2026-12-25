@@ -1,14 +1,14 @@
 'use strict';
 const T = {
-  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',out:'לצאת',park:'לפארק',beach:'לים',moon:'לירח',stay:'להישאר בבית',home:'הביתה',where:'לאן הולכים?',chase:'לרדוף אחרי פרפר',swim:'לשחות',float:'לרחף',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',yay:'יש! עוד פעם!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
+  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',where:'איפה משחקים?',inside:'בבית',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:'בא לי לאכול!',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
-    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run:'לקפוץ מעל המכשולים!',over:(n,b)=>`קפצתי מעל ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',gone:'החיה עזבה לחפש מקום אחר. אפשר להתחיל שוב.',grew:'גדלתי!',
+    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',gone:'החיה עזבה לחפש מקום אחר. אפשר להתחיל שוב.',grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
-  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',out:'Go out',park:'Park',beach:'Beach',moon:'Moon',stay:'Stay home',home:'Go home',where:'Where shall we go?',chase:'Chase a butterfly',swim:'Swim',float:'Float',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',yay:'Yes! Again!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
+  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',where:'Where shall we play?',inside:'At home',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:'I want to eat!',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
-    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run:'Jump over the obstacles!',over:(n,b)=>`Jumped over ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',gone:'Your pet left to find another home. You can start again.',grew:'I grew!',
+    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',gone:'Your pet left to find another home. You can start again.',grew:'I grew!',
     age:(d,h)=>`Age: ${d} days, ${h} hours`,note:'Your pet is saved in this browser, and time passes even when the page is closed.'}
 };
 const KEY='tamiyoshi-v2', H=3600, $=id=>document.getElementById(id);
@@ -16,12 +16,12 @@ const clamp=n=>Math.max(0,Math.min(100,n));
 const local=['localhost','127.0.0.1'].includes(location.hostname);
 const speed=local?Math.max(1,Number(new URLSearchParams(location.search).get('speed'))||1):1; // testing only
 
-const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,asleep:false,care:70,crown:false,place:'',friend:false,placeFor:0,sinceOut:0,best:0,last:0,at:Date.now()});
+const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,asleep:false,care:70,crown:false,place:'',friend:false,placeFor:0,sinceOut:0,best:{},last:0,lastGame:'rocks',at:Date.now()});
 let pet, prefs={lang:'he',sound:false};
 function load(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY));
-    if(s&&s.pet&&Number.isFinite(s.pet.at)){pet={...newPet(),...s.pet};prefs={...prefs,...s.prefs};if(!T[prefs.lang])prefs.lang='he';return}
+    if(s&&s.pet&&Number.isFinite(s.pet.at)){pet={...newPet(),...s.pet};if(typeof pet.best!=='object')pet.best={rocks:pet.best||0};prefs={...prefs,...s.prefs};if(!T[prefs.lang])prefs.lang='he';return}
   }catch{}
   pet=newPet();
 }
@@ -44,7 +44,7 @@ function step(dt){
   p.awakeTired=p.asleep?0:p.energy<=0?p.awakeTired+dt:p.awakeTired;
   if(p.awakeTired>=4*H)fallIll('noSleep');
   p.sinceOut=p.place?0:p.sinceOut+dt;
-  if(p.place){p.placeFor+=dt;if(p.placeFor>1800||p.energy<8){p.place='';p.friend=false;flash('backHome',4)}}
+  if(p.place&&!game){p.placeFor+=dt;if(p.placeFor>1800||p.energy<8){p.place='';p.friend=false;flash('backHome',4)}}
   if(!p.asleep&&!p.place){p.poopIn-=dt;p.dirt=clamp(p.dirt+dt*100/(10*H))}
   if(p.poopIn<=0){p.poop=Math.min(4,p.poop+1);p.poopIn=(3+Math.random()*2)*H}
   const bad=p.asleep?0:(p.food<=0)+(p.fun<=0)*.5+(p.poop>=3)*.7+(p.dirt>=100)*.5+(p.sick?1.3:0);
@@ -67,7 +67,7 @@ let msg=null, msgUntil=0, game=null, anim=null;
 const flash=(k,s=2.5)=>{msg=k;msgUntil=performance.now()+s*1000};
 const play=(kind,s=1.6)=>{anim={kind,start:performance.now(),until:performance.now()+s*1000}};
 const later=(k,s)=>{const a=anim;setTimeout(()=>{if(anim===a){flash(k);render()}},s*1000)};
-const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet','chase','swim','float'].includes(anim.kind);
+const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet'].includes(anim.kind);
 const need=()=>pet.sick||pet.health<45?'sick':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
 
 // No button is ever dead. During an animation the press waits for it to end
@@ -78,7 +78,7 @@ function press(k){
   if(busy()){if(k!==anim.by)queued=k;return}
   advance();
   if(!buttons().some(([b])=>b===k))return;
-  const no=['feed','play','out'].includes(k)&&pet.asleep?'shh':!['play','out'].includes(k)?'':pet.sick?'tooSick':pet.energy<(k==='play'?5:10)?'tooTired':'';
+  const no=['feed','play'].includes(k)&&pet.asleep?'shh':k!=='play'?'':pet.sick?'tooSick':pet.energy<8?'tooTired':'';
   if(no){flash(no);play('no',.9);beep(220,180)}
   else{const before=anim;act[k]();if(anim&&anim!==before)anim.by=k}
   save();render();
@@ -88,11 +88,11 @@ const act={
   feed(){const over=pet.food>85;pet.food=clamp(pet.food+25);pet.poopIn-=.4*H;pet.dirt=clamp(pet.dirt+3);play('eat',2.6);
     if(!over){flash('ate');beep(440,440,560);return}
     pet.stuffed++;flash('stuffed');beep(220,180);if(pet.stuffed>=3)fallIll('tooMuch')},
-  play(){startGame()},jump(){jump()},
+  play(){if(pet.place)startGame(pet.place);else{menu=true;msg=null;beep(500)}},inside(){menu=false;startGame('rocks')},
+  jump(){control('jump')},left(){control('left')},right(){control('right')},up(){control('up')},down(){control('down')},
   clean(){play('clean',2.4);anim.poop=pet.poop;anim.dirt=pet.dirt;pet.poop=0;pet.dirt=0;flash('sweeping',1.8);later('cleaned',1.8);beep(300,360,300,360)},
-  out(){menu=true;msg=null;beep(500)},stay(){menu=false},
+  stay(){menu=false},
   park(){travel('park')},beach(){travel('beach')},moon(){travel('moon')},home(){travel('')},
-  chase(){enjoy('chase')},swim(){enjoy('swim')},float(){enjoy('float')},
   sleep(){pet.asleep=true;msg=null;beep(400,300)},
   wake(){pet.asleep=false;if(pet.energy<30)pet.awakeTired+=2*H;msg=null;play('wake',1.2);beep(300,400)},
   chick(){choose('chick')},cat(){choose('cat')},rabbit(){choose('rabbit')},
@@ -104,7 +104,6 @@ const act={
   fresh(){pet=newPet();msg=null;beep(300,450)}
 };
 // Outings: walk off one side, arrive in the new place from the other.
-const PLACES={park:'chase',beach:'swim',moon:'float'};
 let menu=false;
 function travel(to){
   menu=false;msg=null;play('leave',1.3);beep(400,500,600);
@@ -114,47 +113,93 @@ function travel(to){
     if(pet.friend)anim.then=()=>{pet.fun=clamp(pet.fun+10);play('meet',2.8);flash('met',5);beep(700,900,700,900,1100)};
     save()};
 }
-function enjoy(kind){pet.fun=clamp(pet.fun+(pet.friend?18:12));pet.energy=clamp(pet.energy-2);play(kind,4);flash('yay',4);beep(600,750,900,750)}
 function choose(kind){pet.kind=kind;pet.stage='egg';pet.at=Date.now();msg=null;beep(400,600)}
-// Jumping game, drawn on a finer 96x66 grid.
-const RUN={x:18,floor:58,v:117,g:313};
-function startGame(){
-  game={y:0,vy:0,speed:42,score:0,rocks:[],gap:30,ground:0,over:false};
-  flash('run',9999);beep(500,620);
+// Games, drawn on a finer 96x66 grid. Each place has its own; 'rocks' is the one at home.
+const RUN={x:18,floor:58},LANES=[23,39,55];
+const JUMPS={rocks:{v:117,g:313},moon:{v:92,g:160}};
+function startGame(type){
+  game={type,pal:pet.friend&&type!=='rocks',score:0,over:false,items:[],ground:0,gap:30,
+    y:0,vy:0,speed:{rocks:42,moon:36,beach:40,park:0}[type],
+    x:RUN.x,dir:0,target:null,time:25,palX:70,palY:0,palV:0,lane:1,swimY:LANES[1]};
+  flash('run_'+type,9999);beep(500,620);
 }
-function jump(){
-  if(!game)return;
-  if(game.over){ // press again to replay
-    if(Date.now()-game.ended<500)return;
-    if(pet.energy<5||pet.sick){game=null;flash(pet.sick?'tooSick':'tooTired');render();return}
-    startGame();render();return;
+function control(k){
+  const g=game;
+  if(!g)return;
+  if(g.over){ // press again to replay
+    if(Date.now()-g.ended<500)return;
+    if(pet.energy<8||pet.sick){game=null;flash(pet.sick?'tooSick':'tooTired')}else startGame(g.type);
+    render();return;
   }
-  if(game.y>0)return;
-  game.vy=RUN.v;game.y=.01;beep(520);
+  if(k==='jump'&&g.y<=0){g.vy=JUMPS[g.type].v;g.y=.01;beep(520)}
+  if(k==='left'||k==='right'){g.dir=k==='left'?-1:1;g.target=null}
+  if(k==='up'||k==='down'){g.lane=Math.max(0,Math.min(2,g.lane+(k==='up'?-1:1)));beep(k==='up'?480:400)}
 }
+const point=n=>{game.score+=n;beep(740)};
 function runGame(dt){
   const g=game;
   if(!g||g.over)return;
-  if(g.y>0){g.y+=g.vy*dt;g.vy-=RUN.g*dt;if(g.y<=0){g.y=0;g.vy=0}}
   const move=g.speed*dt;g.ground+=move;g.gap-=move;
+  if(g.type==='park')runPark(g,dt);else if(g.type==='beach')runBeach(g,dt,move);else runJump(g,dt,move);
+}
+function runJump(g,dt,move){
+  const moon=g.type==='moon',{v,g:pull}=JUMPS[g.type];
+  if(g.y>0){g.y+=g.vy*dt;g.vy-=pull*dt;if(g.y<=0){g.y=0;g.vy=0}}
   if(g.gap<=0){
-    g.rocks.push({x:98,...[{w:5,h:6},{w:4,h:9},{w:8,h:5}][Math.floor(Math.random()*3)]});
-    g.gap=g.speed*(1.05+Math.random()*.8);
+    g.items.push({x:98,...(moon?{w:9+Math.floor(Math.random()*9),h:0}:[{w:5,h:6},{w:4,h:9},{w:8,h:5}][Math.floor(Math.random()*3)])});
+    g.gap=g.speed*(moon?1.75+Math.random()*.8:1.05+Math.random()*.8);
+  }
+  // Michael runs ahead and always jumps in time, so he shows when to jump.
+  if(g.pal){
+    if(g.palY>0){g.palY+=g.palV*dt;g.palV-=pull*dt;if(g.palY<=0){g.palY=0;g.palV=0}}
+    else if(g.items.some(o=>o.x>44&&o.x-44<g.speed*.25)){g.palV=v;g.palY=.01}
   }
   const reach=pet.stage==='baby'?4:6;
-  for(const o of g.rocks){
+  for(const o of g.items){
     o.x-=move;
-    if(!o.passed&&o.x+o.w<RUN.x-reach){o.passed=true;g.score++;g.speed=Math.min(85,g.speed+1.6);beep(740)}
-    if(o.x<RUN.x+reach&&o.x+o.w>RUN.x-reach&&g.y<o.h-1){endGame();return}
+    if(!o.passed&&o.x+o.w<RUN.x-(moon?0:reach)){o.passed=true;g.speed=Math.min(moon?62:85,g.speed+1.6);point(1)}
+    if(moon?g.y<=0&&o.x+2<RUN.x&&o.x+o.w-2>RUN.x:o.x<RUN.x+reach&&o.x+o.w>RUN.x-reach&&g.y<o.h-1){endGame();return}
   }
-  g.rocks=g.rocks.filter(o=>o.x>-10);
+  g.items=g.items.filter(o=>o.x>-20);
+}
+function runBeach(g,dt,move){
+  const to=LANES[g.lane],d=to-g.swimY;g.swimY+=Math.sign(d)*Math.min(Math.abs(d),120*dt);
+  if(g.gap<=0){
+    const free=Math.floor(Math.random()*3),two=g.score>5&&Math.random()<.45;
+    const lanes=two?[0,1,2].filter(l=>l!==free):[Math.random()<.5?g.lane:free];
+    // With Michael the shark starts a second further away, while he calls out its lane.
+    for(const l of lanes)g.items.push({x:98+(g.pal?g.speed:0),lane:l});
+    g.gap=g.speed*(1.15+Math.random()*.6);
+  }
+  for(const o of g.items){
+    o.x-=move;
+    if(!o.passed&&o.x+17<RUN.x-6){o.passed=true;g.speed=Math.min(82,g.speed+1.3);point(1)}
+    if(o.x<RUN.x+5&&o.x+15>RUN.x-5&&Math.abs(LANES[o.lane]-g.swimY)<9){endGame();return}
+  }
+  g.items=g.items.filter(o=>o.x>-20);
+}
+function runPark(g,dt){
+  g.time-=dt;g.gap-=dt*30;
+  if(g.time<=0){endGame();return}
+  if(g.target!==null){const d=g.target-g.x;g.dir=Math.abs(d)<2?0:Math.sign(d);if(!g.dir)g.target=null}
+  g.x=Math.max(10,Math.min(86,g.x+g.dir*56*dt));
+  if(g.gap<=0){g.items.push({at:14+Math.random()*68,x:0,y:4,t:Math.random()*6});g.gap=28+Math.random()*14}
+  if(g.pal){ // Michael goes for the lowest butterfly on his side
+    const prey=g.items.filter(o=>Math.abs(o.x-g.palX)<Math.abs(o.x-g.x)).sort((a,b)=>b.y-a.y)[0];
+    if(prey&&Math.abs(prey.x-g.palX)>2)g.palX+=Math.sign(prey.x-g.palX)*34*dt;
+  }
+  for(const o of g.items){
+    o.t+=dt;o.y+=13*dt;o.x=o.at+Math.sin(o.t*2.4)*8;
+    if(o.y>RUN.floor-22&&(Math.abs(o.x-g.x)<11||(g.pal&&Math.abs(o.x-g.palX)<9))){o.caught=true;point(1)}
+  }
+  g.items=g.items.filter(o=>!o.caught&&o.y<RUN.floor-4);
 }
 function endGame(){
   const g=game;g.over=true;g.ended=Date.now();
-  pet.last=g.score;pet.best=Math.max(pet.best,g.score);
-  pet.fun=clamp(pet.fun+Math.min(45,12+g.score*4));pet.energy=clamp(pet.energy-4);
-  flash('over',4);beep(300,220,160);save();render();
-  setTimeout(()=>{if(game===g){game=null;if(g.score>2)play('happy');render()}},1600);
+  pet.last=g.score;pet.lastGame=g.type;pet.best[g.type]=Math.max(pet.best[g.type]||0,g.score);
+  pet.fun=clamp(pet.fun+Math.min(45,12+g.score*4)+(g.pal?6:0));pet.energy=clamp(pet.energy-4);
+  flash('over',5);beep(...(g.type==='park'?[600,800,1000]:[300,220,160]));save();render();
+  setTimeout(()=>{if(game===g){game=null;if(g.score>2)play('happy');render()}},2200);
 }
 
 let audio;
@@ -175,10 +220,10 @@ function buttons(){
   if(p.stage==='gone')return[['fresh']];
   if(p.stage==='choose')return KINDS.map(k=>[k]);
   if(p.stage==='egg')return[['warm']];
-  if(game)return[['jump']];
-  if(p.place)return[PLACES[p.place],'feed','home'].map(k=>[k]);
-  if(menu)return['park','beach','moon','stay'].map(k=>[k]);
-  return[['feed'],['play'],['clean'],[p.asleep?'wake':'sleep'],['heal'],['out']];
+  if(game)return({park:prefs.lang==='he'?['right','left']:['left','right'],beach:['up','down']}[game.type]||['jump']).map(k=>[k]);
+  if(p.place)return['play','feed','home'].map(k=>[k]);
+  if(menu)return['park','beach','moon','inside','stay'].map(k=>[k]);
+  return[['feed'],['play'],['clean'],[p.asleep?'wake':'sleep'],['heal']];
 }
 function render(){
   const t=T[prefs.lang],p=pet;
@@ -197,7 +242,7 @@ function render(){
   $('nameLabel').textContent=t.nameQ;$('nameOk').textContent=t.ok;
   if(performance.now()>msgUntil)msg=null;
   const key=p.stage==='gone'?'gone':msg||(p.stage==='choose'?'choose':p.stage==='egg'?'egg':p.asleep?(p.energy>=100?'rested':'asleep'):menu?'where':p.place&&need()==='idle'?(p.friend?'together':'at_'+p.place):need());
-  const line=typeof t[key]==='function'?t[key](p.last,p.best):t[key];
+  const line=typeof t[key]==='function'?t[key](p.last,p.best[p.lastGame]||0,p.lastGame):t[key];
   if($('say').textContent!==line)$('say').textContent=line;
   $('lcd').setAttribute('aria-label',`${p.name||t.title}: ${line}`);
   const alive=['baby','child','adult'].includes(p.stage);
@@ -224,7 +269,7 @@ function body(cx,floor,now,p=pet){
   const size={baby:[7,6],child:[9,8],adult:[10,11]}[p.stage];
   const [rx,ry]=size,t=still.matches?0:now;
   const since=anim?(now-anim.start)/1000:0;
-  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||['leave','arrive','meet','chase'].includes(anim?.kind)?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
+  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||['leave','arrive','meet'].includes(anim?.kind)?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
   const cy=Math.round(floor-ry-2-hop);
   const glance=Math.floor(t/900)%11,side=p.run||p.asleep||anim?0:glance===4?1:glance===8?-1:0;
   if(p.kind==='rabbit')for(const s of[-1,1]){const h=p.stage==='baby'?3:5;oval(cx+s*(rx-4),cy-ry-h+3,2,h,INK);oval(cx+s*(rx-4),cy-ry-h+3,1,h-1,BG)}
@@ -254,18 +299,55 @@ const number=(n,x,y)=>[...String(n)].forEach((d,i)=>sprite(NUM[d],x+i*4,y));
 const ease=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
 const spark=(x,y,big)=>{px(x,y);if(big){px(x-1,y);px(x+1,y);px(x,y-1);px(x,y+1)}};
 
+const SHARK=['.......#.........','......###.......#','..##########...##','.#.#############.','################.','...#########...##','......##........#'];
+const michael=(x,floor,now,extra)=>body(x,floor,now+230,{kind:'chick',stage:'baby',health:100,cap:true,happy:true,...extra});
+const WINGS=[['##...##','###.###','.#####.','.##.##.'],['.#...#.','.##.##.','..###..','..#.#..']];
+const butterfly=(x,y,m)=>sprite(WINGS[Math.floor(m/110)%2],x-3,y);
+function bubble(x,floor,b){oval(x,floor-b+1,b+1,b,MID);oval(x,floor-b+1,b,b-1,BG)}
 function drawGame(now){
-  const g=game,f=RUN.floor;
+  const g=game,f=RUN.floor,m=still.matches?0:now;
+  const me={...pet,run:true,air:g.y>0||g.over,sick:g.over&&g.type!=='park',stage:pet.stage==='baby'?'baby':'child'};
   px(0,0,96,66,BG);
-  const cloud=x=>{px(x+2,12,8,1,MID);px(x,13,13,2,MID)};
-  cloud(96-(g.ground*.2)%115);cloud(96-(g.ground*.2+60)%115);
-  px(0,f,96,1);for(let i=0;i<9;i++)px(96-(g.ground+i*12)%108,f+3+i%2*2,3,1,MID);
-  for(const o of g.rocks){
-    if(o.h===9){px(o.x+1,f-9,2,9);px(o.x-1,f-6,2,1);px(o.x-1,f-8,1,2);px(o.x+3,f-5,2,1);px(o.x+4,f-7,1,2)}
-    else{px(o.x+1,f-o.h,o.w-2,o.h);px(o.x,f-o.h+2,o.w,o.h-2);px(o.x+2,f-o.h+1,1,1,BG)}
+  if(g.type==='rocks'){
+    const cloud=x=>{px(x+2,12,8,1,MID);px(x,13,13,2,MID)};
+    cloud(96-(g.ground*.2)%115);cloud(96-(g.ground*.2+60)%115);
+    px(0,f,96,1);for(let i=0;i<9;i++)px(96-(g.ground+i*12)%108,f+3+i%2*2,3,1,MID);
+    for(const o of g.items){
+      if(o.h===9){px(o.x+1,f-9,2,9);px(o.x-1,f-6,2,1);px(o.x-1,f-8,1,2);px(o.x+3,f-5,2,1);px(o.x+4,f-7,1,2)}
+      else{px(o.x+1,f-o.h,o.w-2,o.h);px(o.x,f-o.h+2,o.w,o.h-2);px(o.x+2,f-o.h+1,1,1,BG)}
+    }
+    body(RUN.x,f-Math.round(g.y),now,me);
   }
-  body(RUN.x,f-Math.round(g.y),now,{...pet,run:true,air:g.y>0||g.over,sick:g.over,stage:pet.stage==='baby'?'baby':'child'});
-  if(g.over){spark(RUN.x+12,f-22,true);spark(RUN.x+16,f-17);spark(RUN.x-11,f-21,true)}
+  if(g.type==='moon'){
+    px(0,0,96,66,INK);
+    for(let i=0;i<14;i++)px(96-(g.ground*.12+i*37)%100,4+i*17%44,1,1,Math.floor(m/400+i)%6?BG:MID);
+    oval(78,12,7,7,BG);px(74,8,5,3,MID);px(78,13,5,3,MID);
+    px(0,f,96,8,BG);for(let i=0;i<7;i++)px(96-(g.ground+i*16)%112,f+3+i%2*2,4,1,MID);
+    for(const o of g.items){px(o.x-2,f-1,3,1,BG);px(o.x+o.w-1,f-1,3,1,BG);px(o.x,f,o.w,5,INK);px(o.x+2,f+5,o.w-4,2,INK)}
+    if(g.pal){const y=f-Math.round(g.palY);bubble(44,y,9);michael(44,y,now,{run:!g.over,air:g.palY>0})}
+    const y=g.over?f+6:f-Math.round(g.y);bubble(RUN.x,y,pet.stage==='baby'?9:12);body(RUN.x,y,now,me);
+  }
+  if(g.type==='beach'){
+    px(0,14,96,52,MID);for(let i=0;i<13;i++)px(96-(g.ground+i*8)%104,14+i%2,5,1);
+    for(let i=0;i<8;i++)px(96-(g.ground*.8+i*23)%100,22+i*19%40,1,1,BG);
+    if(g.pal){michael(76,17,now);px(66,15,21,2)}
+    for(const o of g.items){
+      const y=LANES[o.lane];
+      if(o.x>96){if(Math.floor(now/140)%2){sprite(['##','##','##','..','##'],91,y-3);if(g.pal)sprite(['#','#','#','.','#'],89,4)}}
+      else sprite(SHARK,Math.round(o.x),y-3);
+    }
+    body(RUN.x,Math.round(g.swimY)+8,now,{...me,stage:'baby',air:g.over});
+  }
+  if(g.type==='park'){
+    for(const x of[14,80]){px(x-1,30,3,28);oval(x,20,11,10,INK);oval(x,20,10,9,MID);px(x-4,16,2,1);px(x+3,21,2,1)}
+    px(0,f,96,1);for(let i=0;i<12;i++){px(3+i*8,f-2,1,2);px(5+i*8,f-1)}
+    if(g.pal)michael(Math.round(g.palX),f,now,{run:!g.over});
+    body(Math.round(g.x),f,now,{...me,run:g.dir!==0&&!g.over,happy:true});
+    for(const o of g.items)butterfly(Math.round(o.x),Math.round(o.y),m+o.at*20);
+    px(24,4,Math.max(0,Math.round(48*g.time/25)),2);
+  }
+  if(g.over&&g.type!=='park'&&g.type!=='beach'){const y=g.type==='moon'?BG:INK;px(RUN.x+12,f-22,2,2,y);px(RUN.x+16,f-17,1,1,y);px(RUN.x-11,f-21,2,2,y)}
+  if(g.type==='moon')px(2,2,String(g.score).length*4+3,9,BG);
   number(g.score,4,4);
 }
 
@@ -308,14 +390,6 @@ function drawPlace(place,m){
     for(let x=-8;x<64;x+=8)px(x+Math.floor(m/250)%8,33,4,1,MID);
   }
 }
-function drawFun(kind,s,m,x,floor){
-  if(kind==='chase'){const bx=x+15,by=17+Math.sin(m/150)*4,w=Math.floor(m/90)%2+1;px(bx,by,1,4);px(bx-w,by,w,2);px(bx+1,by,w,2);px(bx-1,by+2);px(bx+1,by+2)}
-  if(kind==='swim'){
-    px(0,30,64,14,MID);for(let i=0;i<10;i++)px((i*8+Math.floor(m/120))%72-8,30+i%2,5,1);
-    for(let i=0;i<6;i++){const q=(s*1.6+i/6)%1;px(x+(i%2?1:-1)*(10+q*8),30-Math.sin(q*Math.PI)*8)}
-  }
-}
-
 let lastDraw=0;
 function draw(now){
   const dt=Math.min(.04,Math.max(0,(now-lastDraw)/1000));lastDraw=now;
@@ -349,33 +423,23 @@ function draw(now){
     if(kind==='heal'){x=22;if(s>1&&s<1.5)x+=Math.floor(m/45)%2?1:-1}
     else if(ill&&!p.asleep&&Math.floor(m/1000)%3===0)x+=Math.floor(m/80)%2;
     if(kind==='no'&&!p.asleep)x+=Math.round(Math.sin(s*22)*3);
-    let ground=floor;
+    const ground=floor;
     if(kind==='leave')x=32+Math.round(48*ease(s/1.3));
     if(kind==='arrive')x=-16+Math.round(48*ease(s/1.3));
-    if(kind==='chase')x=22+Math.round(Math.sin(s*Math.PI/2)*8);
-    if(kind==='swim'){x=32+Math.round(Math.sin(s*Math.PI/2)*14);ground=floor-(p.stage==='baby'?7:3)+Math.round(Math.sin(m/250))}
-    if(kind==='float'){x=32+Math.round(Math.sin(s*1.6)*10);ground=floor-Math.round(Math.abs(Math.sin(s*Math.PI/2))*9)}
     const pal=p.friend&&kind!=='arrive';
     if(pal){
-      if(!kind)x=20+Math.round(Math.sin(m/1300)*2);
+      if(!kind||kind==='happy'||kind==='no')x=20+Math.round(Math.sin(m/1300)*2);
       if(kind==='meet')x=20;
       if(kind==='eat')x=30;
-      if(kind==='chase')x=18+Math.round(Math.sin(s*Math.PI/2)*5);
-      if(kind==='swim')x=18+Math.round(Math.sin(s*Math.PI/2)*5);
-      if(kind==='float')x=19+Math.round(Math.sin(s*1.6)*3);
-      let mx=47,my=floor;
+      let mx=47;const my=floor;
       if(kind==='meet')mx=74-Math.round(27*ease(s/1.2));
       if(kind==='eat')mx=54;
-      if(kind==='chase')mx=50+Math.round(Math.sin(s*Math.PI/2)*5);
-      if(kind==='swim'){mx=48-Math.round(Math.sin(s*Math.PI/2)*5);my=floor-7+Math.round(Math.sin(m/250+2))}
-      if(kind==='float')my=floor-Math.round(Math.abs(Math.sin(s*Math.PI/2+1))*12);
       if(p.place==='moon'){oval(mx,my-9,11,10,MID);oval(mx,my-9,10,9,BG)}
-      body(mx,my,now+230,{kind:'chick',stage:'baby',health:100,cap:true,happy:true});
+      michael(mx,my,now);
       if(kind==='meet'&&s>1.2)for(let i=0;i<2;i++)sprite(HEART,31+i*3,16-((s*.6+i*.5)%1)*14,p.place==='moon'?BG:INK);
     }
     if(p.place==='moon'){const b={baby:9,child:12,adult:15}[p.stage];oval(x,ground-b+1,b+1,b,MID);oval(x,ground-b+1,b,b-1,BG)}
     if(kind!=='grow'||Math.floor(s*8)%2||s>1.4)body(x,ground,now,{...p,sick:ill});
-    drawFun(kind,s,m,x,floor);
     if(!p.place)for(let i=0;i<p.poop;i++)sprite(POOP,[2,55,10,47][i],floor-5);
     if(p.asleep){const k=Math.floor(m/600)%3;for(let i=0;i<=k;i++)sprite(Z,46+i*6,13-i*5)}
     if(kind==='eat'){
@@ -409,11 +473,22 @@ function draw(now){
   requestAnimationFrame(draw);
 }
 
-$('actions').addEventListener('click',e=>press(e.target.closest('button')?.dataset.act));
-// Jump on press, not release: the button, the screen, or Space / Arrow up.
-$('actions').addEventListener('pointerdown',e=>{if(e.target.closest('[data-act="jump"]'))jump()});
-$('lcd').addEventListener('pointerdown',()=>jump());
-addEventListener('keydown',e=>{if(game&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();if(!e.repeat)jump()}});
+$('actions').addEventListener('click',e=>{if(!(game&&e.detail))press(e.target.closest('button')?.dataset.act)});
+// Games react on press, not release: the buttons, the screen, or the arrow keys.
+$('actions').addEventListener('pointerdown',e=>{const k=e.target.closest('button')?.dataset.act;if(game&&k)control(k)});
+$('lcd').addEventListener('pointerdown',e=>{
+  if(!game)return;
+  const b=$('lcd').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*96,y=(e.clientY-b.top)/b.height*66;
+  if(game.over||!['park','beach'].includes(game.type))control('jump');
+  else if(game.type==='park')game.target=x;
+  else control(y<game.swimY?'up':'down');
+});
+addEventListener('keydown',e=>{
+  if(!game||e.repeat)return;
+  const jumping=['rocks','moon'].includes(game.type);
+  const k=jumping?{Space:'jump',ArrowUp:'jump'}[e.code]:{ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.code];
+  if(k&&buttons().some(([b])=>b===k)){e.preventDefault();control(k)}
+});
 $('lang').onclick=()=>{prefs.lang=prefs.lang==='he'?'en':'he';save();render()};
 $('sound').onclick=()=>{prefs.sound=!prefs.sound;beep(600,800);save();render()};
 $('naming').addEventListener('cancel',e=>e.preventDefault());

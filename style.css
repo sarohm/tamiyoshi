@@ -10,7 +10,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .tools button{background:none;border:0;padding:10px 8px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .device{background:var(--blue);border-radius:110px 110px 80px 80px/90px 90px 70px 70px;padding:44px 32px 34px;box-shadow:inset 0 -10px 0 var(--deep)}
 .screen{background:var(--lcd);border:8px solid var(--ink);border-radius:14px;overflow:hidden}
-canvas{display:block;aspect-ratio:64/44;touch-action:manipulation;width:100%;image-rendering:pixelated}
+canvas{display:block;user-select:none;-webkit-user-select:none;aspect-ratio:64/44;touch-action:manipulation;width:100%;image-rendering:pixelated}
 #say{color:#fff;text-align:center;min-height:2.8em;margin:12px 0 8px;display:grid;place-items:center}
 .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .buttons button{flex:1 1 28%;min-height:50px;background:var(--yellow);border:0;border-radius:25px;font-weight:700;box-shadow:0 4px 0 #b98b00}
