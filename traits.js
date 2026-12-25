@@ -34,3 +34,9 @@ const TRAITS={
     en:['Polite',{wait:'Sorry to bother you. Whenever suits you, of course.',done:'Thank you, that was very kind of you.',fun:'What a pleasure. Thanks for having me!',bad:'Sorry to complain, but ouch.',idle:'Good day to you. How are you today?'}]}
 };
 const PICKS=5;
+// How each trait bends the voice: [pitch added, rate multiplied, loudness multiplied].
+const VOICES={
+  short:[-.08,1.18,1],funny:[.12,1.06,1],drama:[-.1,.88,1],greedy:[-.1,.97,1],lazy:[-.15,.78,.9],
+  curious:[.12,1.06,1],shy:[.1,.9,.6],cheeky:[-.04,1.08,1],loving:[.08,.92,.9],scared:[.18,1.14,.8],
+  brave:[-.16,1,1],spoiled:[.1,.9,1],wise:[-.18,.82,.95],hyper:[.14,1.28,1],polite:[0,.94,.85]
+};

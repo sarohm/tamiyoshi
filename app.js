@@ -452,6 +452,13 @@ const SILENT=['gone','over','choose','egg','warmer','asleep','rested','sadDream'
 const tts=window.speechSynthesis;
 tts?.getVoices(); // some browsers only start loading the voices when first asked
 let lastSpoken=0;
+// The animal sets the voice, its age and all five traits bend it, and rage speeds it up.
+function voiceOf(){
+  let pitch={chick:1.75,rabbit:1.45,cat:1.1}[pet.kind]+(pet.stage==='baby'?.15:pet.stage==='adult'?-.15:0),rate=1.05,volume=1;
+  for(const k of pet.traits){const[p,r,v]=VOICES[k];pitch+=p;rate*=r;volume*=v}
+  if(temper()===2)rate*=1.15;
+  return{pitch:Math.max(.5,Math.min(2,pitch)),rate:Math.max(.65,Math.min(1.7,rate)),volume:Math.max(.45,volume)};
+}
 function speak(line,key){
   if(prefs.voice===false||document.hidden||game||$('traits').open||$('naming').open||SILENT.includes(key)||key.startsWith('run_'))return;
   const gap=msg?0:key==='idle'||key.startsWith('at_')||key==='together'?60:temper()===2?18:36,now=performance.now();
@@ -459,12 +466,11 @@ function speak(line,key){
   lastSpoken=now;
   const lang=prefs.lang==='he'?/^(he|iw)\b/i:/^en\b/i,all=tts?.getVoices()||[],fit=all.filter(v=>lang.test(v.lang.replace('_','-')));
   if(!tts||(all.length&&!fit.length)){ // no voice for this language: it babbles, a note per syllable or so
-    const was=prefs.sound;prefs.sound=true;beep(...Array.from({length:Math.min(9,Math.ceil(line.length/4))},()=>500+Math.random()*450));prefs.sound=was;return;
+    const was=prefs.sound;prefs.sound=true;beep(...Array.from({length:Math.min(9,Math.ceil(line.length/4))},()=>(300+Math.random()*250)*voiceOf().pitch));prefs.sound=was;return;
   }
   const u=new SpeechSynthesisUtterance(line.replace(/[-…]|\.{3}/g,' '));
   u.voice=fit.find(v=>v.localService)||fit[0]||null;u.lang=u.voice?.lang||(prefs.lang==='he'?'he-IL':'en-US');
-  u.pitch=Math.min(2,{chick:1.9,cat:1.5,rabbit:1.7}[pet.kind]+(pet.stage==='baby'?.2:pet.stage==='adult'?-.2:0));
-  u.rate=(temper()===2?1.25:1.05)*(has('hyper')?1.25:has('lazy')?.8:1);
+  Object.assign(u,voiceOf());
   tts.cancel();tts.speak(u);
 }
 function render(){
