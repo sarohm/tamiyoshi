@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תמיושי</title>
+<meta name="description" content="חיית פיקסלים קטנה שמגדלים בטלפון.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6c9d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='9' rx='6' ry='7' fill='%232746c7'/%3E%3Cpath d='M5 8h2v2H5zM9 8h2v2H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <div class="tools">
+      <button id="sound" type="button"></button>
+      <button id="lang" type="button"></button>
+    </div>
+  </header>
+  <section class="device">
+    <div class="screen"><canvas id="lcd" width="64" height="44" role="img"></canvas></div>
+    <p id="say" role="status" aria-live="polite"></p>
+    <div id="actions" class="buttons"></div>
+  </section>
+  <dl id="meters"></dl>
+  <p id="age"></p>
+  <p id="note"></p>
+  <button id="alerts" class="wide" type="button" hidden></button>
+  <button id="install" class="wide" type="button" hidden></button>
+</main>
+<dialog id="naming">
+  <form method="dialog">
+    <label for="name" id="nameLabel"></label>
+    <input id="name" maxlength="12" autocomplete="off" dir="auto" required>
+    <button id="nameOk"></button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
