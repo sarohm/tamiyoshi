@@ -17,7 +17,7 @@ canvas{display:block;user-select:none;-webkit-user-select:none;aspect-ratio:64/4
 .buttons button:active{transform:translateY(3px);box-shadow:0 1px 0 #b98b00}
 #meters{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:22px 4px 12px}
 #meters>div{display:grid;gap:4px}dt{font-size:14px}dd{margin:0}
-.bar{height:12px;background:#fff;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}.bar.low i{background:#c62f2f}
+.bar{height:12px;background:#fff;border-radius:6px;overflow:hidden}.bar i{display:block;transition:width 1s linear;height:100%;background:var(--blue)}.bar.low i{background:#c62f2f}
 #age{margin:0 4px 6px;font-weight:700}#note{margin:0 4px;font-size:14px}
 dialog{border:0;border-radius:20px;padding:24px;width:min(320px,90vw);color:inherit}
 dialog::backdrop{background:#1c1b2eaa}
@@ -25,3 +25,4 @@ form{display:grid;gap:12px}
 input{font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;width:100%}
 form button{background:var(--yellow);border:0;border-radius:24px;padding:12px;font-weight:700}
 .wide{display:block;width:100%;margin-top:16px;padding:13px;border:2px solid var(--ink);border-radius:26px;background:none;font-weight:700}.wide[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
