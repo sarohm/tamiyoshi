@@ -614,6 +614,12 @@ function drawLego(kind,s,floor){
   else if(!['eat','heal','clean'].includes(kind))pet.lego.forEach((l,i)=>drawBuilt(l,SPOTS[i],floor));
   if(kind==='lego'){const x=SPOTS[pet.lego.length-1]+8;[[-9,9],[9,14],[0,6]].forEach(([a,b],i)=>spark(x+a,b,(Math.floor(s*8)+i)%2))}
 }
+function drawSlide(x,f){
+  px(x,f-20,2,20);px(x+6,f-20,2,20);for(let i=0;i<4;i++)px(x,f-4-i*4,8,1); // ladder
+  px(x-1,f-21,10,2);
+  for(let i=0;i<17;i++){px(x+8+i,f-19+i,1,2);px(x+8+i,f-17+i,1,2,MID)}
+}
+function drawBench(x,f){px(x,f-9,14,2);px(x,f-5,14,2);px(x+1,f-9,1,9);px(x+12,f-9,1,9)}
 function drawAmbulance(x,f,now){
   px(x+8,f-19,20,16);px(x+9,f-18,18,14,BG);        // back
   px(x,f-12,9,9);px(x+1,f-11,8,7,BG);px(x+2,f-10,4,3,MID); // cab
@@ -677,12 +683,13 @@ function drawPlace(place,m){
 }
 let lastDraw=0;
 function draw(now){
+  requestAnimationFrame(draw); // first, so one bad frame cannot freeze the pet
   const dt=Math.min(.04,Math.max(0,(now-lastDraw)/1000));lastDraw=now;
   if(anim&&now>anim.until){const a=anim;anim=null;a.then?.();render();if(queued&&!busy()){const k=queued;queued=null;press(k)}}
   runGame(dt);
   const lcd=$('lcd'),wide=game?96:64;
   if(lcd.width!==wide){lcd.width=wide;lcd.height=game?66:44}
-  if(game){drawGame(now);requestAnimationFrame(draw);return}
+  if(game){drawGame(now);return}
   const p=pet,floor=38,m=still.matches?0:now,kind=anim?.kind,s=anim?(now-anim.start)/1000:0;
   px(0,0,64,44,BG);
   if(p.asleep){oval(10,9,4,4,INK);oval(12,8,4,4,BG);[[24,5],[33,10],[20,14],[57,24]].forEach(([x,y],i)=>spark(x,y,Math.floor(m/700)%4===i))}
@@ -788,7 +795,6 @@ function draw(now){
     if(ill&&kind!=='heal')sprite(['.#.','###','.#.'],56,4);
   }
   if(p.asleep){c.fillStyle='rgba(38,48,28,.28)';c.fillRect(0,0,64,44)}
-  requestAnimationFrame(draw);
 }
 
 $('actions').addEventListener('click',e=>{if(!(game&&e.detail))press(e.target.closest('button')?.dataset.act)});
