@@ -43,7 +43,7 @@ function step(dt){
     :p.sleptFor>48*H?clamp(p.fun-dt*100/(24*H))
     :drop(p.fun,!p.asleep&&need()!=='idle'?4:8); // an unanswered wish makes it sad twice as fast
   p.sadFor=p.fun<=0?p.sadFor+dt:0;
-  p.energy=clamp(p.energy+(p.asleep?dt*100/(2*H):-dt*100/((p.place?5:14)*H)));
+  p.energy=clamp(p.energy+(p.asleep?dt*100/600:-dt*100/((p.place?5:14)*H)));
   // Too much food or too little sleep makes the pet ill.
   p.stuffed=Math.max(0,p.stuffed-dt/(2*H));
   p.awakeTired=p.asleep?0:p.energy<=0?p.awakeTired+dt:p.awakeTired;
