@@ -1,43 +1,37 @@
 'use strict';
 const T = {
-  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',tidy:'לסדר',lego:'לגו',hop:'לקפוץ',what:'במה משחקים?',building:'בונה בלגו...',built:()=>`בניתי ${builtName('he')}!`,noRoom:'אין מקום לעוד לגו. קודם לסדר.',tidying:'מסדרים...',tidied:'הכול מסודר.',tidyAlready:'אין מה לסדר.',messy:'אפשר לסדר את הלגו?',where:'לאן יוצאים?',skate:'לסקייטפארק',garden:'לגינת דה מודינה',at_garden:'כיף בגינת דה מודינה!',run_garden:'לא לתת לכדור ליפול!',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:()=>`פגשתי את ${friendName('he')}!`,wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:()=>`כיף פה עם ${friendName('he')}!`,backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
+  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',ambulance:'ניגו ניגו! האמבולנס בדרך!',leg:'נשברה לי הרגל!',scrape:'השתפשפה לי הברך!',bump:'יש לי מכה בראש!',bite:'הכריש נשך אותי!',cut:'יש לי שריטה!',air:'קשה לי לנשום!',cast:'גבס',wash:'חיטוי',ice:'קרח',stitch:'תפרים',plaster:'פלסטר',oxygen:'חמצן',wrongCure:'לא, זה לא יעזור לי.',cured:'אהה, זה עזר!',treated:'הרבה יותר טוב. תודה, דוקטור!',tidy:'לסדר',lego:'לגו',hop:'לקפוץ',what:'במה משחקים?',turn:'לסובב',drop:'להפיל',run_bricks:'לבנות שורות מלאות!',built:()=>`יצא לי ${builtName('he')}!`,noRoom:'אין מקום לעוד לגו. קודם לסדר.',tidying:'מסדרים...',tidied:'הכול מסודר.',tidyAlready:'אין מה לסדר.',messy:'אפשר לסדר את הלגו?',where:'לאן יוצאים?',skate:'לסקייטפארק',garden:'לגינת דה מודינה',at_garden:'כיף בגינת דה מודינה!',run_garden:'לא לתת לכדור ליפול!',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:()=>`פגשתי את ${friendName('he')}!`,wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:()=>`כיף פה עם ${friendName('he')}!`,backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:'בא לי לאכול!',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
-    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',skate:'נקודות בסקייט',garden:'הקפצות',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',sad:'אני ממש עצוב... תשחק איתי?',sadDream:'ששש... אני חולם חלום עצוב.',gone:()=>`${pet.name||'תמיושי'} מת${pet.cause==='sad'?' מעצב':''}. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
+    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',skate:'נקודות בסקייט',garden:'הקפצות',bricks:'נקודות בלגו',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',sad:'אני ממש עצוב... תשחק איתי?',sadDream:'ששש... אני חולם חלום עצוב.',gone:()=>`${pet.name||'תמיושי'} מת${pet.cause==='sad'?' מעצב':''}. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
-  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',tidy:'Tidy up',lego:'Bricks',hop:'Jumping',what:'What shall we play?',building:'Building with bricks...',built:()=>`I built a ${builtName('en')}!`,noRoom:'No room for more bricks. Tidy up first.',tidying:'Tidying up...',tidied:'All tidy.',tidyAlready:'Nothing to tidy.',messy:'Could you tidy up the bricks?',where:'Where shall we go?',skate:'Skate park',garden:'De Modena garden',at_garden:'De Modena garden is fun!',run_garden:'Keep the ball in the air!',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:()=>`I met ${friendName('en')}!`,wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:()=>`It’s fun here with ${friendName('en')}!`,backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
+  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',ambulance:'Nee-naw! The ambulance is coming!',leg:'I broke my leg!',scrape:'I scraped my knee!',bump:'I bumped my head!',bite:'The shark bit me!',cut:'I have a scratch!',air:'I can’t breathe well!',cast:'Cast',wash:'Disinfect',ice:'Ice',stitch:'Stitches',plaster:'Plaster',oxygen:'Oxygen',wrongCure:'No, that won’t help me.',cured:'Ahh, that helped!',treated:'Much better. Thank you, doctor!',tidy:'Tidy up',lego:'Bricks',hop:'Jumping',what:'What shall we play?',turn:'Turn',drop:'Drop',run_bricks:'Fill whole rows!',built:()=>`I built a ${builtName('en')}!`,noRoom:'No room for more bricks. Tidy up first.',tidying:'Tidying up...',tidied:'All tidy.',tidyAlready:'Nothing to tidy.',messy:'Could you tidy up the bricks?',where:'Where shall we go?',skate:'Skate park',garden:'De Modena garden',at_garden:'De Modena garden is fun!',run_garden:'Keep the ball in the air!',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:()=>`I met ${friendName('en')}!`,wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:()=>`It’s fun here with ${friendName('en')}!`,backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:'I want to eat!',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
-    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',skate:'Skate points',garden:'Headers',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',sad:'I’m so sad... will you play with me?',sadDream:'Shh... I’m having a sad dream.',gone:()=>`${pet.name||'Tamiyoshi'} has died${pet.cause==='sad'?' of sadness':''}. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
+    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',skate:'Skate points',garden:'Headers',bricks:'Brick points',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',sad:'I’m so sad... will you play with me?',sadDream:'Shh... I’m having a sad dream.',gone:()=>`${pet.name||'Tamiyoshi'} has died${pet.cause==='sad'?' of sadness':''}. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
     age:(d,h)=>`Age: ${d} days, ${h} hours`,note:'Your pet is saved in this browser, and time passes even when the page is closed.'}
 };
 // Each place has its own friend, who is there half the time.
 const FRIENDS={park:{he:'הלל',en:'Hillel'},beach:{he:'יהונתן',en:'Yonatan'},moon:{he:'שניר',en:'Snir'},skate:{he:'מיכאל',en:'Michael'},garden:{he:'מיכאל',en:'Michael'}};
 const friendName=l=>FRIENDS[pet.place]?.[l]||'';
-// What the pet can build. # dark, + mid, o light. Built from the bottom row up.
-const MODELS=[
-  {he:'בית',en:'house',rows:['.........##..','......#..##..','....##+##.#..','..##+++++##..','#############','.#ooooooooo#.','.#o##ooo##o#.','.#o##o#o##o#.','.#ooo#+#ooo#.','.###########.']},
-  {he:'רובוט',en:'robot',rows:['......#......','...#######...','...#o#o#o#...','...#######...','.....###.....','.###########.','.#.#+++++#.#.','.#.#+###+#.#.','.#.#+++++#.#.','...#######...','...##...##...','..###...###..']},
-  {he:'רקטה',en:'rocket',rows:['......#......','.....###.....','....#ooo#....','....#o#o#....','....#ooo#....','....#+++#....','....#+++#....','..###+++###..','..#.#+++#.#..','..#.#####.#..','.....+++.....','......+......']},
-  {he:'מכונית',en:'car',rows:['...#######...','..#oo#ooo#...','.#ooo#oooo#..','#############','#+++++++++++#','#############','..##.....##..','..##.....##..']},
-  {he:'דינוזאור',en:'dinosaur',rows:['.......#####.','.......#o####','.......######','.......###...','#.....#####..','##...######..','#########.#..','.########....','..######.....','...##.##.....','...#...#.....','...##..##....']},
-  {he:'טירה',en:'castle',rows:['#.#.#...#.#.#','#####...#####','#+++##.##+++#','#+o+#####+o+#','#+++++++++++#','#++++###++++#','#++++###++++#','#++++###++++#','#############']},
-  {he:'סירה',en:'boat',rows:['......#......','.....+#......','....++#o.....','...+++#oo....','..++++#ooo...','......#......','#############','.#+++++++++#.','..#########..']},
-  {he:'ברווז',en:'duck',rows:['...####......','..#oo#o#.....','###oooo#.....','###oooo#....#','..#ooo#...##.','..#oooo####o#','.#oo++++ooo#.','.#ooo++oooo#.','..#########..']}
-];
-const SPOTS=[1,50,26];
-const builtName=l=>MODELS[pet.lego.at(-1)??0][l];
+// Bricks is a falling-block game; the pile left at the end is what the pet built.
+const COLS=8,ROWS=14;
+const PIECES=[[[-1,0],[0,0],[1,0],[2,0]],[[0,0],[1,0],[0,1],[1,1]],[[-1,0],[0,0],[1,0],[0,1]],[[-1,0],[0,0],[1,0],[1,1]],[[-1,0],[0,0],[1,0],[-1,1]],[[0,0],[1,0],[-1,1],[0,1]],[[-1,0],[0,0],[0,1],[1,1]]];
+const TONES='#+o';
+const BUILT={he:['מגדל','ג׳ירפה','רקטה','טירה','רובוט','מגדלור','מפלצת'],en:['tower','giraffe','rocket','castle','robot','lighthouse','monster']};
+const SPOTS=[1,47];
+const builtName=l=>BUILT[l][pet.lego.at(-1)?.name||0];
 const KEY='tamiyoshi-v2', H=3600, $=id=>document.getElementById(id);
 const clamp=n=>Math.max(0,Math.min(100,n));
 const local=['localhost','127.0.0.1'].includes(location.hostname);
 const speed=local?Math.max(1,Number(new URLSearchParams(location.search).get('speed'))||1):1; // testing only
 
-const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,holding:0,asleep:false,care:70,crown:false,lego:[],legoFor:0,sleptFor:0,sadFor:0,cause:'',place:'',friend:false,placeFor:0,sinceOut:0,best:{},last:0,lastGame:'rocks',at:Date.now()});
+const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,holding:0,asleep:false,care:70,crown:false,bandage:0,ward:[],cured:[],wardFor:0,lego:[],legoFor:0,sleptFor:0,sadFor:0,cause:'',place:'',friend:false,placeFor:0,sinceOut:0,best:{},last:0,lastGame:'rocks',at:Date.now()});
 let pet, prefs={lang:'he',sound:false};
 function load(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY));
-    if(s&&s.pet&&Number.isFinite(s.pet.at)){pet={...newPet(),...s.pet};if(typeof pet.best!=='object')pet.best={rocks:pet.best||0};prefs={...prefs,...s.prefs};if(!T[prefs.lang])prefs.lang='he';return}
+    if(s&&s.pet&&Number.isFinite(s.pet.at)){pet={...newPet(),...s.pet};pet.lego=pet.lego.filter(l=>l.rows);if(typeof pet.best!=='object')pet.best={rocks:pet.best||0};prefs={...prefs,...s.prefs};if(!T[prefs.lang])prefs.lang='he';return}
   }catch{}
   pet=newPet();
 }
@@ -64,6 +58,8 @@ function step(dt){
   p.stuffed=Math.max(0,p.stuffed-dt/(2*H));
   p.awakeTired=p.asleep?0:p.energy<=0?p.awakeTired+dt:p.awakeTired;
   if(p.awakeTired>=4*H)fallIll('noSleep');
+  p.bandage=Math.max(0,p.bandage-dt);
+  if(p.ward.length&&(p.wardFor+=dt)>1800)discharge(); // left alone, it is sent home after half an hour
   p.sinceOut=p.place?0:p.sinceOut+dt;
   if(p.place&&!game){p.placeFor+=dt;if(p.placeFor>1800||p.energy<8){p.place='';p.friend=false;flash('backHome',4)}}
   if(!p.asleep&&!p.place){p.poopIn-=dt;if(p.poopIn<=0)p.holding+=dt;p.dirt=clamp(p.dirt+dt*100/(10*H));p.legoFor=p.lego.length?p.legoFor+dt:0}
@@ -75,7 +71,7 @@ function step(dt){
   const bad=p.asleep?0:(p.food<=0)+(p.fun<=0)*.5+(p.poop>=3)*.7+(p.dirt>=100)*.5+(p.sick?1.3:0);
   p.health=clamp(p.health+(bad?-dt*100/(72*H)*Math.min(1,bad):dt*100/(36*H)));
   p.care+=((p.food+p.fun+p.health)/3-p.care)*Math.min(1,dt/(24*H));
-  if(p.health<=0||p.sadFor>=48*H){p.cause=p.health<=0?'':'sad';p.was=p.stage;p.stage='gone';p.place='';p.friend=false;p.asleep=false;game=null;return}
+  if(p.health<=0||p.sadFor>=48*H){p.cause=p.health<=0?'':'sad';p.was=p.stage;p.stage='gone';p.place='';p.ward=[];p.friend=false;p.asleep=false;game=null;return}
   const next=p.age>=3*24*H?'adult':p.age>=H?'child':'baby';
   if(next!==p.stage){p.stage=next;if(next==='adult')p.crown=p.care>65;play('grow',2);flash('grew',4)}
 }
@@ -94,8 +90,8 @@ const flash=(k,s=2.5)=>{msg=k;msgUntil=performance.now()+s*1000};
 const play=(kind,s=1.6)=>{anim={kind,start:performance.now(),until:performance.now()+s*1000}};
 const tire=n=>{pet.energy=clamp(pet.energy-n)};
 const later=(k,s)=>{const a=anim;setTimeout(()=>{if(anim===a){flash(k);render()}},s*1000)};
-const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet','toilet','lego','tidy'].includes(anim.kind);
-const need=()=>pet.health<25?'dying':pet.sick||pet.health<45?'sick':pet.fun<=0?'sad':pet.poopIn<=0&&!pet.place?'needToilet':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.legoFor>1800?'messy':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
+const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet','toilet','lego','tidy','ambulance','cure','treat'].includes(anim.kind);
+const need=()=>pet.ward.length?pet.ward[0]:pet.health<25?'dying':pet.sick||pet.health<45?'sick':pet.fun<=0?'sad':pet.poopIn<=0&&!pet.place?'needToilet':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.legoFor>1800?'messy':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
 
 // No button is ever dead. During an animation the press waits for it to end
 // (a second press of the same button is dropped); otherwise the pet does it or says why not.
@@ -120,10 +116,7 @@ const act={
   lego(){
     menu=false;
     if(pet.lego.length>=SPOTS.length){flash('noRoom',4);play('no',.9);beep(220,180);return}
-    const last=pet.lego.at(-1);let n;do n=Math.floor(Math.random()*MODELS.length);while(n===last);
-    pet.lego.push(n);pet.legoFor=0;tire(8);pet.fun=clamp(pet.fun+20);
-    play('lego',6);flash('building',4.4);later('built',4.4);
-    for(let i=0;i<10;i++)setTimeout(()=>beep(360+i*40),500+i*380);
+    startGame('bricks');
   },
   tidy(){
     if(!pet.lego.length){flash('tidyAlready');play('no',.9);beep(220,180);return}
@@ -164,8 +157,9 @@ function choose(kind){pet.kind=kind;pet.stage='egg';pet.at=Date.now();msg=null;b
 const RUN={x:18,floor:58},LANES=[23,39,55];
 const JUMPS={rocks:{v:117,g:313},moon:{v:92,g:160},skate:{v:117,g:313}};
 function startGame(type){
-  game={type,pal:pet.friend&&type!=='rocks',score:0,over:false,items:[],ground:0,gap:30,
-    y:0,vy:0,speed:{rocks:42,moon:36,beach:40,park:0,garden:0,skate:42}[type],
+  game={type,pal:pet.friend&&!!pet.place,score:0,over:false,items:[],ground:0,gap:30,
+    y:0,vy:0,speed:{rocks:42,moon:36,beach:40,park:0,garden:0,skate:42,bricks:0}[type],
+    board:Array.from({length:ROWS},()=>Array(COLS).fill('.')),piece:null,fall:0,laid:0,
     ball:{x:48,y:8,vx:Math.random()<.5?-9:9,vy:0},
     air:false,trick:0,pal2:{y:0,vy:0,air:false,trick:0},
     x:type==='garden'?48:RUN.x,dir:0,target:null,time:25,palX:70,palY:0,palV:0,lane:1,swimY:LANES[1]};
@@ -174,11 +168,13 @@ function startGame(type){
 function control(k){
   const g=game;
   if(!g)return;
-  if(g.over){ // press again to replay
+  if(g.over){ // press again to replay, unless the ambulance is on its way
+    if(g.hurt||g.type==='bricks')return;
     if(Date.now()-g.ended<500)return;
     if(pet.energy<8||pet.sick){game=null;flash(pet.sick?'tooSick':'tooTired')}else startGame(g.type);
     render();return;
   }
+  if(g.type==='bricks'){moveBrick(g,k);return}
   if(g.type==='skate'){
     if(k==='jump'&&!g.air){g.vy=JUMPS.skate.v;g.air=true;beep(520)}
     if(k==='trick'&&g.air&&!g.trick){g.trick=TRICK;beep(660,880)}
@@ -189,11 +185,42 @@ function control(k){
   if(k==='up'||k==='down'){g.lane=Math.max(0,Math.min(2,g.lane+(k==='up'?-1:1)));beep(k==='up'?480:400)}
 }
 const point=n=>{game.score+=n;beep(740)};
+const fits=(g,cells,x,y)=>cells.every(([a,b])=>x+a>=0&&x+a<COLS&&y+b<ROWS&&(y+b<0||g.board[y+b][x+a]==='.'));
+function moveBrick(g,k){
+  const p=g.piece;
+  if(!p)return;
+  if(k==='left'||k==='right'){const d=k==='left'?-1:1;if(fits(g,p.cells,p.x+d,p.y)){p.x+=d;beep(420)}}
+  if(k==='turn'&&p.kind!==1){
+    const cells=p.cells.map(([a,b])=>[-b,a]),d=[0,1,-1,2,-2].find(d=>fits(g,cells,p.x+d,p.y));
+    if(d!==undefined){p.cells=cells;p.x+=d;beep(560)}
+  }
+  if(k==='drop'){while(fits(g,p.cells,p.x,p.y+1))p.y++;layBrick(g)}
+}
+function layBrick(g){
+  const p=g.piece;let out=false;
+  for(const[a,b]of p.cells){if(p.y+b<0)out=true;else g.board[p.y+b][p.x+a]=p.tone}
+  g.piece=null;g.laid++;g.score++;
+  const kept=g.board.filter(row=>row.includes('.')),full=ROWS-kept.length;
+  if(full){g.board=[...Array.from({length:full},()=>Array(COLS).fill('.')),...kept];g.score+=full*10;beep(600,800,1000)}else beep(240);
+  if(out)endGame();
+}
+function runBricks(g,dt){
+  if(!g.piece){
+    const kind=Math.floor(Math.random()*PIECES.length);
+    g.piece={kind,cells:PIECES[kind],x:3,y:0,tone:TONES[g.laid%3]};g.fall=0;
+    if(!fits(g,g.piece.cells,3,0)){g.piece=null;endGame()}
+    return;
+  }
+  g.fall+=dt;
+  if(g.fall<Math.max(.14,.65-g.laid*.008))return;
+  g.fall=0;
+  if(fits(g,g.piece.cells,g.piece.x,g.piece.y+1))g.piece.y++;else layBrick(g);
+}
 function runGame(dt){
   const g=game;
   if(!g||g.over)return;
   const move=g.speed*dt;g.ground+=move;g.gap-=move;
-  if(g.type==='park')runPark(g,dt);else if(g.type==='garden')runGarden(g,dt);else if(g.type==='beach')runBeach(g,dt,move);else if(g.type==='skate')runSkate(g,dt,move);else runJump(g,dt,move);
+  if(g.type==='bricks')runBricks(g,dt);else if(g.type==='park')runPark(g,dt);else if(g.type==='garden')runGarden(g,dt);else if(g.type==='beach')runBeach(g,dt,move);else if(g.type==='skate')runSkate(g,dt,move);else runJump(g,dt,move);
 }
 function runJump(g,dt,move){
   const moon=g.type==='moon',{v,g:pull}=JUMPS[g.type];
@@ -303,12 +330,40 @@ function runPark(g,dt){
   }
   g.items=g.items.filter(o=>!o.caught&&o.y<RUN.floor-4);
 }
+// Falling off the board, a shark or a crater means an ambulance, a doctor and a plaster.
+for(const tool of['cast','wash','ice','stitch','plaster','oxygen'])act[tool]=()=>cure(tool);
+const RISKY=['skate','beach','moon'];
+// The player is the doctor: what hurts depends on where it happened, and each injury has one cure.
+const CURES={leg:'cast',scrape:'wash',bump:'ice',bite:'stitch',cut:'plaster',air:'oxygen'};
+const INJURIES={skate:['leg','scrape','bump'],beach:['bite','air','cut'],moon:['air','bump','leg']};
+function rescue(){
+  play('ambulance',3.8);flash('ambulance',3.8);
+  for(let i=0;i<7;i++)setTimeout(()=>beep(i%2?600:800),i*480);
+  const hurt=[...INJURIES[pet.place]];
+  if(Math.random()<.5)hurt.push(hurt.shift());
+  anim.then=()=>{pet.place='';pet.friend=false;queued=null;menu=false;pet.ward=hurt;pet.cured=[];pet.wardFor=0;save()};
+}
+function discharge(){pet.ward=[];pet.cured=[];pet.bandage=2*H;pet.health=clamp(pet.health+15);flash('backHome')}
+function cure(tool){
+  if(CURES[pet.ward[0]]!==tool){pet.fun=clamp(pet.fun-3);flash('wrongCure');play('no',.9);beep(220,180);return}
+  play('cure',1.9);anim.tool=tool;flash('cured',1.9);beep(500,650,800);
+  anim.then=()=>{
+    pet.cured.push(tool);
+    if(pet.ward.length>1){pet.ward.shift();msg=null}
+    else{play('treat',2.6);flash('treated',2.6);beep(520,660,780,1040);queued=null;anim.then=()=>{discharge();save()}}
+    save();
+  };
+}
 function endGame(){
-  const g=game;g.over=true;g.ended=Date.now();
+  const g=game;g.over=true;g.hurt=RISKY.includes(g.type);if(g.hurt)pet.health=Math.max(Math.min(pet.health,30),pet.health-10);g.ended=Date.now();
+  if(g.type==='bricks'){
+    pet.lego.push({rows:g.board.map(r=>r.join('')).filter(r=>/[^.]/.test(r)),name:Math.floor(Math.random()*BUILT.he.length)});
+    pet.legoFor=0;tire(4);
+  }
   pet.last=g.score;pet.lastGame=g.type;pet.best[g.type]=Math.max(pet.best[g.type]||0,g.score);
   pet.fun=clamp(pet.fun+Math.min(45,12+g.score*4)+(g.pal?6:0));pet.energy=clamp(pet.energy-4);
   flash('over',5);beep(...(g.type==='park'?[600,800,1000]:[300,220,160]));save();render();
-  setTimeout(()=>{if(game===g){game=null;if(g.score>2)play('happy');render()}},2200);
+  setTimeout(()=>{if(game===g){game=null;if(g.hurt)rescue();else if(g.type==='bricks'){play('lego',4);flash('built',4);beep(520,660,880)}else if(g.score>2)play('happy');render()}},g.hurt?1800:2200);
 }
 
 let audio;
@@ -330,7 +385,8 @@ function buttons(){
   if(p.stage==='gone')return[['fresh']];
   if(p.stage==='choose')return KINDS.map(k=>[k]);
   if(p.stage==='egg')return[['warm']];
-  if(game)return({park:SIDES[prefs.lang],garden:SIDES[prefs.lang],beach:['up','down'],skate:['jump','trick']}[game.type]||['jump']).map(k=>[k]);
+  if(game)return({park:SIDES[prefs.lang],garden:SIDES[prefs.lang],beach:['up','down'],bricks:prefs.lang==='he'?['right','turn','left','drop']:['left','turn','right','drop'],skate:['jump','trick']}[game.type]||['jump']).map(k=>[k]);
+  if(p.ward.length)return Object.values(CURES).map(k=>[k]);
   if(p.place)return['play','feed','home'].map(k=>[k]);
   if(menu==='play')return['lego','hop','stay'].map(k=>[k]);
   if(menu)return['park','beach','moon','skate','garden','stay'].map(k=>[k]);
@@ -380,7 +436,7 @@ function body(cx,floor,now,p=pet){
   const size={baby:[7,6],child:[9,8],adult:[10,11]}[p.stage];
   const [rx,ry]=size,t=still.matches?0:now;
   const since=anim?(now-anim.start)/1000:0;
-  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||(['leave','arrive','meet'].includes(anim?.kind)||(anim?.kind==='lego'&&since>4.4))?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
+  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||(['leave','arrive','meet'].includes(anim?.kind)||anim?.kind==='lego')?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
   const cy=Math.round(floor-ry-2-hop);
   const glance=Math.floor(t/900)%11,side=p.run||p.asleep||anim?0:glance===4?1:glance===8?-1:0;
   if(p.kind==='rabbit')for(const s of[-1,1]){const h=p.stage==='baby'?3:5;oval(cx+s*(rx-4),cy-ry-h+3,2,h,INK);oval(cx+s*(rx-4),cy-ry-h+3,1,h-1,BG)}
@@ -395,6 +451,14 @@ function body(cx,floor,now,p=pet){
   oval(cx,cy,rx,ry,INK);oval(cx,cy,rx-1,ry-1,BG);
   if(p.kind==='chick')for(const s of[-1,1])px(s<0?cx-rx-2:cx+rx,cy+1,3,3);
   if(p.kind==='cat')for(const s of[-1,1])for(const y of[2,4])px(s<0?cx-rx-1:cx+rx-1,cy+y,3,1);
+  if(p.bandage>0){px(cx+1,cy-ry+1,7,4);px(cx+2,cy-ry+2,5,2,BG);px(cx+4,cy-ry+2,1,2,MID)}
+  for(const c of p.cured&&(p.ward?.length||anim?.kind==='treat')?p.cured:[]){ // what the doctor has put on so far
+    if(c==='cast'){px(cx+1,floor-5,7,5);px(cx+2,floor-4,5,3,BG)}
+    if(c==='ice'){px(cx-6,cy-ry-3,7,4);px(cx-5,cy-ry-2,5,2,MID)}
+    if(c==='plaster'){px(cx+1,cy-ry+1,7,4);px(cx+2,cy-ry+2,5,2,BG);px(cx+4,cy-ry+2,1,2,MID)}
+    if(c==='stitch'){px(cx-rx+2,cy+2,5,1);for(let i=0;i<3;i++)px(cx-rx+2+i*2,cy+1,1,3)}
+    if(c==='wash')for(const[a,b]of[[-5,4],[-3,5],[-4,3]])px(cx+a,cy+b,1,1,MID);
+  }
   if(p.crown)sprite(['#.#.#','#####'],cx-2,cy-ry-(p.kind==='chick'?5:2));
   const ex=side*3,ey=cy-2,blink=!still.matches&&Math.floor(now/160)%22===0;
   for(const s of[-1,1]){
@@ -480,6 +544,19 @@ function drawGame(now){
     }
     body(RUN.x,Math.round(g.swimY)+8,now,{...me,stage:'baby',air:g.over});
   }
+  if(g.type==='bricks'){
+    const X=54,Y=5;
+    px(X-2,Y,1,ROWS*4+1);px(X+COLS*4+1,Y,1,ROWS*4+1);px(X-2,Y+ROWS*4+1,COLS*4+4,1);
+    for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const c=g.board[j][i];if(c==='.')px(X+i*4+2,Y+j*4+2,1,1,MID);else brick(X+i*4,Y+j*4,4,c)}
+    if(g.piece){
+      const p=g.piece;let y=p.y;while(fits(g,p.cells,p.x,y+1))y++;
+      for(const[a,b]of p.cells)if(y+b>=0)px(X+(p.x+a)*4+1,Y+(y+b)*4+1,2,2,MID); // where it will land
+      for(const[a,b]of p.cells)if(p.y+b>=0)brick(X+(p.x+a)*4,Y+(p.y+b)*4,4,p.tone);
+    }
+    px(0,Y+ROWS*4+1,X-2,1);
+    [[4,'#'],[9,'o'],[38,'+'],[43,'#']].forEach(([x,c])=>brick(x,Y+ROWS*4-3,4,c));
+    body(25,Y+ROWS*4+1,now,{...me,run:false,air:false,sick:false,happy:true});
+  }
   if(g.type==='garden'){
     for(let i=0;i<12;i++){px(i*8+3,f-13,2,13,MID)}px(0,f-10,96,1,MID);px(0,f-5,96,1,MID); // fence
     drawSlide(66,f);drawBench(4,f);
@@ -498,7 +575,7 @@ function drawGame(now){
     for(const o of g.items)butterfly(Math.round(o.x),Math.round(o.y),m+o.at*20);
     px(24,4,Math.max(0,Math.round(48*g.time/25)),2);
   }
-  if(g.over&&!['park','beach','garden'].includes(g.type)){const y=g.type==='moon'?BG:INK;px(RUN.x+12,f-22,2,2,y);px(RUN.x+16,f-17,1,1,y);px(RUN.x-11,f-21,2,2,y)}
+  if(g.over&&!['park','beach','garden','bricks'].includes(g.type)){const y=g.type==='moon'?BG:INK;px(RUN.x+12,f-22,2,2,y);px(RUN.x+16,f-17,1,1,y);px(RUN.x-11,f-21,2,2,y)}
   if(g.type==='moon'||g.type==='skate')px(2,2,String(g.score).length*4+3,9,BG);
   number(g.score,4,4);
 }
@@ -521,34 +598,50 @@ function drawBroom(x,floor){
 const DUST=['.#.#.','#.#.#','.###.','#.#.#'],STAIN=['.##..','####.','.####','..#..'],CRUMBS=['#..#.','..#..'],WEB=['#######','#.#..#.','##..#..','#..#...','#.#....','##.....','#......'];
 const DIRT=[[22,36,CRUMBS],[12,34,DUST,MID],[41,36,CRUMBS],[52,14,STAIN,MID],[34,34,DUST,MID],[9,19,STAIN,MID],[58,34,DUST,MID],[27,8,STAIN,MID],[0,0,WEB]];
 function drawDirt(level,from=-9){DIRT.slice(0,Math.floor(level/11)).forEach(([x,y,rows,col])=>{if(x>=from)sprite(rows,x,y,col)})}
-function drawModel(n,x,y,from=0){ // y is the ground; rows above `from` are not built yet
-  const rows=MODELS[n].rows;
-  rows.forEach((row,j)=>{if(j>=from)[...row].forEach((ch,i)=>{if(ch!=='.')px(x+i,y-rows.length+j,1,1,{'#':INK,'+':MID,o:BG}[ch])})});
+// One brick: dark, mid or light, each with an outline so the pile reads as separate bricks.
+function brick(x,y,size,tone){
+  px(x,y,size,size,tone==='+'?MID:INK);
+  if(size>2&&tone!=='#')px(x+1,y+1,size-2,size-2,tone==='+'?INK:BG);
+  if(size>2&&tone==='#')px(x+1,y+1,1,1,MID);
+  if(size===2&&tone==='o')px(x,y,1,1,BG);
 }
+function drawBuilt({rows},x,floor,end=floor){rows.forEach((row,j)=>floor-(rows.length-j)*2<end&&[...row].forEach((c,i)=>{if(c!=='.')brick(x+i*2,floor-(rows.length-j)*2,2,c)}))}
 function drawLego(kind,s,floor){
-  if(kind==='lego'){
-    const n=pet.lego.at(-1),rows=MODELS[n].rows,built=Math.max(0,Math.min(rows.length,Math.floor((s-.5)/3.8*rows.length)));
-    pet.lego.slice(0,-1).forEach((m,i)=>{if(i!==1)drawModel(m,SPOTS[i],floor)});
-    drawModel(n,46,floor,rows.length-built);
-    if(built<rows.length&&s>.4){ // the next brick drops into place
-      const f=((s-.5)/3.8*rows.length)%1,y=floor-built-2-(1-Math.abs(f))*14;
-      px(49+built*5%7,y-2,4,2);px(50+built*5%7,y-3,1,1);px(52+built*5%7,y-3,1,1);
-    }
-    [[37,1],[41,2],[61,1],[34,2]].forEach(([x,k])=>px(x,floor-k,3,k,k>1?INK:MID));
-    if(s>4.4)[[43,18],[60,20],[52,16]].forEach(([a,b],i)=>spark(a,b,(Math.floor(s*8)+i)%2));
-  }else if(kind==='tidy'){
-    anim.lego.forEach((m,i)=>{
-      const f=Math.max(0,Math.min(1,(s-.3-i*.6)/.7));
-      if(f<1)drawModel(m,Math.round(SPOTS[i]+(46-SPOTS[i])*f),Math.round(floor-Math.sin(f*Math.PI)*14+f*2));
-    });
-  }else pet.lego.forEach((m,i)=>drawModel(m,SPOTS[i],floor));
+  if(kind==='tidy')anim.lego.forEach((l,i)=>{
+    const f=Math.max(0,Math.min(1,(s-.3-i*.8)/.9));
+    if(f<1)drawBuilt(l,Math.round(SPOTS[i]+(44-SPOTS[i])*f),Math.round(floor-Math.sin(f*Math.PI)*12+f*l.rows.length*2),floor);
+  });
+  else if(!['eat','heal','clean'].includes(kind))pet.lego.forEach((l,i)=>drawBuilt(l,SPOTS[i],floor));
+  if(kind==='lego'){const x=SPOTS[pet.lego.length-1]+8;[[-9,9],[9,14],[0,6]].forEach(([a,b],i)=>spark(x+a,b,(Math.floor(s*8)+i)%2))}
 }
-function drawSlide(x,f){
-  px(x,f-20,2,20);px(x+6,f-20,2,20);for(let i=0;i<4;i++)px(x,f-4-i*4,8,1); // ladder
-  px(x-1,f-21,10,2);
-  for(let i=0;i<17;i++){px(x+8+i,f-19+i,1,2);px(x+8+i,f-17+i,1,2,MID)}
+function drawAmbulance(x,f,now){
+  px(x+8,f-19,20,16);px(x+9,f-18,18,14,BG);        // back
+  px(x,f-12,9,9);px(x+1,f-11,8,7,BG);px(x+2,f-10,4,3,MID); // cab
+  px(x+17,f-15,3,9);px(x+14,f-12,9,3);              // cross
+  px(x+8,f-6,20,1,MID);
+  for(const w of[4,22]){oval(x+w,f-3,3,3,INK);px(x+w,f-3,1,1,BG)}
+  px(x+11,f-21,5,2,Math.floor(now/140)%2?INK:MID);
+  if(Math.floor(now/140)%2){px(x+8,f-23,2,1);px(x+17,f-23,2,1);px(x+13,f-24,1,2)}
 }
-function drawBench(x,f){px(x,f-9,14,2);px(x,f-5,14,2);px(x+1,f-9,1,9);px(x+12,f-9,1,9)}
+function drawHospital(f){
+  px(0,24,64,1,MID);
+  px(4,4,11,11);px(5,5,9,9,BG);px(9,6,1,7);px(8,6,3,7);px(6,8,7,3);  // sign
+  px(22,5,12,10,MID);px(23,6,10,8,BG);px(27,6,1,8,MID);px(23,9,10,1,MID); // window
+  px(59,8,1,30);px(56,8,4,1);px(55,9,4,7);px(56,10,2,3,BG);           // drip
+}
+function drawBed(f){px(28,f-7,29,4);px(29,f-6,27,2,BG);px(56,f-13,2,13);px(28,f-3,2,3);px(48,f-6,8,1,MID)}
+// The doctor's hand brings the tool in from the left.
+function drawTool(tool,x,y,s){
+  px(x-14,y-1,9,5);px(x-14,y,8,3,BG);px(x-6,y-2,4,7);px(x-5,y-1,2,5,BG); // glove
+  if(tool==='cast'){px(x-2,y-2,8,6);px(x-1,y-1,6,4,BG);px(x+1,y-1,1,4,MID);px(x+3,y-1,1,4,MID)}
+  if(tool==='wash'){px(x-2,y-3,5,8);px(x-1,y-1,3,5,MID);px(x-1,y-5,4,2);if(Math.floor(s*8)%2)for(const[a,b]of[[4,-5],[6,-3],[6,-7]])px(x+a,y+b)}
+  if(tool==='ice'){px(x-2,y-2,7,7);px(x-1,y-1,5,5,BG);px(x,y);px(x+2,y+2);px(x+2,y,1,1,MID)}
+  if(tool==='stitch'){px(x-2,y+1,8,1);px(x+5,y);const w=Math.floor(s*6)%2;for(let i=0;i<4;i++)px(x-2-i,y+3+(i+w)%2,1,1)}
+  if(tool==='plaster'){px(x-2,y-1,9,5);px(x-1,y,7,3,BG);px(x+1,y,3,3,MID)}
+  if(tool==='oxygen'){px(x-2,y-2,6,7);px(x-1,y-1,4,5,BG);px(x+4,y,1,3);if(Math.floor(s*5)%2)for(const b of[-1,1,3])px(x+6,y+b,2,1,MID)}
+}
+// A blinking arrow and mark show where it hurts now.
+const SORE={leg:[4,-3],scrape:[-5,-5],bump:[-4,-19],bite:[-9,-9],cut:[5,-16],air:[0,-6]};
 function drawPlace(place,m){
   const f=38;
   if(place==='moon'){
@@ -612,16 +705,17 @@ function draw(now){
     body(44,y,now,{...p,stage:p.was||'child',sick:false,health:100,asleep:true});
     const top=y-size*2-(p.kind==='rabbit'?10:9);px(40,top,9,1);px(39,top+1,1,1);px(49,top+1,1,1);px(40,top+2,9,1);
   }else{
-    if(p.place)drawPlace(p.place,m);
+    const ward=p.ward.length>0||kind==='treat';
+    if(ward)drawHospital(floor);
+    else if(p.place)drawPlace(p.place,m);
     else if(kind==='clean'&&s<1.7)drawDirt(anim.dirt,-4+76*ease(s/1.7));
     else drawDirt(p.dirt);
-    if(!p.place&&kind!=='toilet')drawLego(kind,s,floor);
-    const ill=kind==='heal'?(anim.bad?s>1:s<2.2):p.sick;
+    if(!p.place&&kind!=='toilet'&&!ward)drawLego(kind,s,floor);
+    const ill=kind==='heal'?(anim.bad?s>1:s<2.2):kind==='ambulance'||(ward&&kind!=='treat')||p.sick;
     let x=game||p.asleep||anim?32:32+Math.round(Math.sin(m/2600)*9);
     if(kind==='heal'){x=22;if(s>1&&s<1.5)x+=Math.floor(m/45)%2?1:-1}
     else if(ill&&!p.asleep&&Math.floor(m/1000)%3===0)x+=Math.floor(m/80)%2;
     if(kind==='no'&&!p.asleep)x+=Math.round(Math.sin(s*22)*3);
-    if(kind==='lego')x=24+(s>.5&&s<4.4?Math.floor(s*5)%2*2:0);
     if(kind==='tidy')x=22;
     let ground=floor;
     if(kind==='toilet'){
@@ -634,6 +728,9 @@ function draw(now){
     if(kind==='arrive')x=-16+Math.round(48*ease(s/1.3));
     const deck=p.place==='skate';if(deck)ground=floor-4;
     const pal=p.friend&&kind!=='arrive';
+    let hidden=false;
+    if(kind==='ambulance'){x=14+Math.round(24*ease((s-1.3)/.7));hidden=s>2}
+    if(ward){x=43+(kind==='no'?Math.round(Math.sin(s*22)*3):0);ground=floor-7;drawBed(floor)}
     if(pal){
       if(!kind||kind==='happy'||kind==='no')x=20+Math.round(Math.sin(m/1300)*2);
       if(kind==='meet')x=20;
@@ -645,9 +742,13 @@ function draw(now){
       friend(mx,my,now);if(deck)board(mx,floor,0,now);
       if(kind==='meet'&&s>1.2)for(let i=0;i<2;i++)sprite(HEART,31+i*3,16-((s*.6+i*.5)%1)*14,p.place==='moon'?BG:INK);
     }
-    if(deck)board(x,floor,0,now);
-    if(p.place==='moon'){const b={baby:9,child:12,adult:15}[p.stage];oval(x,ground-b+1,b+1,b,MID);oval(x,ground-b+1,b,b-1,BG)}
-    if(kind!=='grow'||Math.floor(s*8)%2||s>1.4)body(x,ground,now,{...p,sick:ill});
+    if(deck&&kind!=='ambulance')board(x,floor,0,now);
+    if(p.place==='moon'&&!hidden){const b={baby:9,child:12,adult:15}[p.stage];oval(x,ground-b+1,b+1,b,MID);oval(x,ground-b+1,b,b-1,BG)}
+    if(!hidden&&(kind!=='grow'||Math.floor(s*8)%2||s>1.4))body(x,ground,now,{...p,sick:ill,happy:kind==='treat',cured:kind==='cure'&&s>1.1?[...p.cured,anim.tool]:p.cured});
+    if(kind==='ambulance')drawAmbulance(Math.round(s<2.2?66-38*ease(s/1.2):28-64*ease((s-2.2)/1.4)),floor,now);
+    if(ward&&kind!=='treat'&&p.ward.length&&Math.floor(m/350)%2&&!(kind==='cure'&&s>1.1)){const[a,b]=SORE[p.ward[0]],k={baby:.75,child:1,adult:1.25}[p.stage],y=Math.round(ground+b*k);px(18,y,6,2);for(let i=0;i<4;i++)px(24+i,y-3+i,1,8-i*2);spark(Math.round(43+a*k),y,true)}
+    if(kind==='cure'){const[a,b]=SORE[p.ward[0]],reach=ease(s/.7)-ease((s-1.3)/.5);drawTool(anim.tool,Math.round(-10+(43+a-8+10)*reach),Math.round(ground+b),s)}
+    if(kind==='treat')for(let i=0;i<3;i++)sprite(HEART,[8,20,30][i],24-((s*.6+i*.33)%1)*16);
     if(kind==='tidy'){ // the toy box stands in front
       px(42,floor-10,21,10);px(43,floor-9,19,8,MID);px(41,floor-11,23,2);px(50,floor-7,5,2);
       if(s>2.6)[[40,20],[52,18],[62,22]].forEach(([a,b],i)=>spark(a,b,(Math.floor(s*8)+i)%2));
@@ -657,7 +758,7 @@ function draw(now){
       if(s>2.6&&s<3.6)for(let i=0;i<6;i++){const a=s*9+i*1.05;px(43+Math.cos(a)*8,27+Math.sin(a)*2-(s-2.6)*3,2,1,MID)}
       if(s>3.4)[[5,18],[24,14],[27,26],[4,28]].forEach(([a,b],i)=>spark(a,b,(Math.floor(m/130)+i)%2));
     }
-    if(!p.place)for(let i=0;i<p.poop;i++)sprite(POOP,[2,55,10,47][i],floor-5);
+    if(!p.place&&!ward)for(let i=0;i<p.poop;i++)sprite(POOP,[2,55,10,47][i],floor-5);
     if(p.asleep){const k=Math.floor(m/600)%3;for(let i=0;i<=k;i++)sprite(Z,46+i*6,13-i*5)}
     if(kind==='eat'){
       const drop=Math.min(1,s/.5),bites=Math.max(0,Math.floor((s-.6)/.4)),food=FOOD[p.kind];
@@ -696,14 +797,15 @@ $('actions').addEventListener('pointerdown',e=>{const k=e.target.closest('button
 $('lcd').addEventListener('pointerdown',e=>{
   if(!game)return;
   const b=$('lcd').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*96,y=(e.clientY-b.top)/b.height*66;
-  if(game.over||!['park','beach','garden'].includes(game.type))control(game.type==='skate'&&game.air?'trick':'jump');
+  if(game.type==='bricks')control('turn');
+  else if(game.over||!['park','beach','garden'].includes(game.type))control(game.type==='skate'&&game.air?'trick':'jump');
   else if(game.type!=='beach')game.target=x;
   else control(y<game.swimY?'up':'down');
 });
 addEventListener('keydown',e=>{
-  if(!game||e.repeat)return;
+  if(!game||(e.repeat&&!(game.type==='bricks'&&['ArrowLeft','ArrowRight'].includes(e.code))))return;
   const jumping=['rocks','moon','skate'].includes(game.type),j=game.type==='skate'&&game.air&&!game.over?'trick':'jump';
-  const k=jumping?{Space:j,ArrowUp:'jump',ArrowDown:'trick'}[e.code]:{ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.code];
+  const k=game.type==='bricks'?{ArrowLeft:'left',ArrowRight:'right',ArrowUp:'turn',ArrowDown:'drop',Space:'drop'}[e.code]:jumping?{Space:j,ArrowUp:'jump',ArrowDown:'trick'}[e.code]:{ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.code];
   if(k&&buttons().some(([b])=>b===k)){e.preventDefault();control(k)}
 });
 $('lang').onclick=()=>{prefs.lang=prefs.lang==='he'?'en':'he';save();render()};
