@@ -3,12 +3,12 @@ const T = {
   he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',where:'איפה משחקים?',inside:'בבית',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:'בא לי לאכול!',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
-    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',gone:'החיה עזבה לחפש מקום אחר. אפשר להתחיל שוב.',grew:'גדלתי!',
+    ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',gone:()=>`${pet.name||'תמיושי'} מת. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
   en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',where:'Where shall we play?',inside:'At home',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:'I want to eat!',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
-    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',gone:'Your pet left to find another home. You can start again.',grew:'I grew!',
+    ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',gone:()=>`${pet.name||'Tamiyoshi'} has died. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
     age:(d,h)=>`Age: ${d} days, ${h} hours`,note:'Your pet is saved in this browser, and time passes even when the page is closed.'}
 };
 const KEY='tamiyoshi-v2', H=3600, $=id=>document.getElementById(id);
@@ -48,9 +48,9 @@ function step(dt){
   if(!p.asleep&&!p.place){p.poopIn-=dt;p.dirt=clamp(p.dirt+dt*100/(10*H))}
   if(p.poopIn<=0){p.poop=Math.min(4,p.poop+1);p.poopIn=(3+Math.random()*2)*H}
   const bad=p.asleep?0:(p.food<=0)+(p.fun<=0)*.5+(p.poop>=3)*.7+(p.dirt>=100)*.5+(p.sick?1.3:0);
-  p.health=clamp(p.health+(bad?-dt*100/(48*H)*bad:dt*100/(36*H)));
+  p.health=clamp(p.health+(bad?-dt*100/(72*H)*Math.min(1,bad):dt*100/(36*H)));
   p.care+=((p.food+p.fun+p.health)/3-p.care)*Math.min(1,dt/(24*H));
-  if(p.health<=0){p.stage='gone';p.asleep=false;game=null;return}
+  if(p.health<=0){p.was=p.stage;p.stage='gone';p.place='';p.friend=false;p.asleep=false;game=null;return}
   const next=p.age>=3*24*H?'adult':p.age>=H?'child':'baby';
   if(next!==p.stage){p.stage=next;if(next==='adult')p.crown=p.care>65;play('grow',2);flash('grew',4)}
 }
@@ -68,7 +68,7 @@ const flash=(k,s=2.5)=>{msg=k;msgUntil=performance.now()+s*1000};
 const play=(kind,s=1.6)=>{anim={kind,start:performance.now(),until:performance.now()+s*1000}};
 const later=(k,s)=>{const a=anim;setTimeout(()=>{if(anim===a){flash(k);render()}},s*1000)};
 const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet'].includes(anim.kind);
-const need=()=>pet.sick||pet.health<45?'sick':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
+const need=()=>pet.health<25?'dying':pet.sick||pet.health<45?'sick':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
 
 // No button is ever dead. During an animation the press waits for it to end
 // (a second press of the same button is dropped); otherwise the pet does it or says why not.
@@ -412,8 +412,13 @@ function draw(now){
     if(p.warmth>50)sprite(['#...#...#','.#.#.#.#.','..#...#..'],28+w,23);
     if(kind==='shake')for(const x of[17,46])for(let i=0;i<5;i++)px(x+(Math.floor(m/120)+i)%2,14+i*3,1,2,MID);
   }else if(p.stage==='gone'){
-    px(44,22,2,16);px(36,20,18,7);px(37,21,16,5,BG);px(39,23,10,1);px(48,22,1,3);
-    for(let i=0;i<4;i++)px(6+i*8,34+i%2*2,2,1);
+    // A small stone with a flower, and the pet floating above with a halo.
+    px(7,27,13,11);px(8,25,11,2);px(9,24,9,1);px(8,27,11,10,BG);px(9,25,9,2,BG);sprite(HEART,11,28);
+    px(24,35,1,3);px(25,36);sprite(['##.##','#...#','.#.#.','##.##'],22,31);
+    const y=(p.was==='adult'?37:34)+Math.round(Math.sin(m/700)*2),size={baby:6,child:8,adult:11}[p.was]||8;
+    for(const q of[-1,1])for(let i=0;i<4;i++)px(q<0?44-size-6+i:44+size+3-i,y-size-6+i,4,2,MID);
+    body(44,y,now,{...p,stage:p.was||'child',sick:false,health:100,asleep:true});
+    const top=y-size*2-(p.kind==='rabbit'?10:9);px(40,top,9,1);px(39,top+1,1,1);px(49,top+1,1,1);px(40,top+2,9,1);
   }else{
     if(p.place)drawPlace(p.place,m);
     else if(kind==='clean'&&s<1.7)drawDirt(anim.dirt,-4+76*ease(s/1.7));
