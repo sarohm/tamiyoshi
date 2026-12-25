@@ -1,11 +1,11 @@
 'use strict';
 const T = {
-  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',where:'לאן יוצאים?',inside:'בבית',skate:'לסקייטפארק',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, להחליק על המעקים ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
+  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',where:'לאן יוצאים?',inside:'בבית',skate:'לסקייטפארק',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:'בא לי לאכול!',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
     ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',skate:'נקודות בסקייט',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',sad:'אני ממש עצוב... תשחק איתי?',sadDream:'ששש... אני חולם חלום עצוב.',gone:()=>`${pet.name||'תמיושי'} מת${pet.cause==='sad'?' מעצב':''}. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
-  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',where:'Where shall we go?',inside:'At home',skate:'Skate park',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, grind the rails and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
+  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',where:'Where shall we go?',inside:'At home',skate:'Skate park',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:'I want to eat!',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
     ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',skate:'Skate points',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',sad:'I’m so sad... will you play with me?',sadDream:'Shh... I’m having a sad dream.',gone:()=>`${pet.name||'Tamiyoshi'} has died${pet.cause==='sad'?' of sadness':''}. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
@@ -43,7 +43,7 @@ function step(dt){
     :p.sleptFor>48*H?clamp(p.fun-dt*100/(24*H))
     :drop(p.fun,!p.asleep&&need()!=='idle'?4:8); // an unanswered wish makes it sad twice as fast
   p.sadFor=p.fun<=0?p.sadFor+dt:0;
-  p.energy=clamp(p.energy+(p.asleep?dt*100/(6*H):-dt*100/((p.place?5:14)*H)));
+  p.energy=clamp(p.energy+(p.asleep?dt*100/(2*H):-dt*100/((p.place?5:14)*H)));
   // Too much food or too little sleep makes the pet ill.
   p.stuffed=Math.max(0,p.stuffed-dt/(2*H));
   p.awakeTired=p.asleep?0:p.energy<=0?p.awakeTired+dt:p.awakeTired;
@@ -96,7 +96,7 @@ function press(k){
 const act={
   warm(){pet.warmth+=8;play('shake',.5);flash('warmer');beep(300);if(pet.warmth>=100)hatch()},
   feed(){const over=pet.food>85;pet.food=clamp(pet.food+25);pet.poopIn-=.4*H;pet.dirt=clamp(pet.dirt+3);play('eat',2.6);
-    if(!over){flash('ate');beep(440,440,560);return}
+    if(!over){pet.energy=clamp(pet.energy+8);flash('ate');beep(440,440,560);return}
     pet.stuffed++;flash('stuffed');beep(220,180);if(pet.stuffed>=3)fallIll('tooMuch')},
   play(){if(pet.place)startGame(pet.place);else{menu=true;msg=null;beep(500)}},inside(){menu=false;startGame('rocks')},
   jump(){control('jump')},left(){control('left')},right(){control('right')},up(){control('up')},down(){control('down')},trick(){control('trick')},
@@ -184,10 +184,15 @@ function runJump(g,dt,move){
   g.items=g.items.filter(o=>o.x>-20);
 }
 // Skate park: cones must be cleared, rails can be landed on. A trick in the air
-// takes a moment, and landing before it is finished is a fall.
+// takes a moment, and landing before it is finished is a fall. Ramps are ridden up
+// without jumping and throw the skater high.
 const TRICK=.34,over=(o,x,reach)=>o.x<x+reach&&o.x+o.w>x-reach;
 function ride(k,x,reach,g,dt){
-  const rail=g.items.find(o=>o.rail&&over(o,x,reach)&&k.y>=o.h-2),base=rail?rail.h:0;
+  const rail=g.items.find(o=>o.rail&&over(o,x,reach)&&k.y>=o.h-2),ramp=g.items.find(o=>o.ramp&&o.x<=x&&o.x+o.w>x);
+  const base=ramp?ramp.h*(x-ramp.x)/ramp.w:rail?rail.h:0;
+  if(!k.air&&k.ramp&&!ramp){k.air=true;k.vy=120;if(k===g){beep(440,660,880);point(1)}}
+  k.ramp=!k.air&&!!ramp;
+  if(k.ramp)k.y=base;
   if(k.trick){k.trick=Math.max(0,k.trick-dt);if(!k.trick&&k===g)point(2)}
   if(k.air){
     k.y+=k.vy*dt;k.vy-=JUMPS.skate.g*dt;
@@ -196,18 +201,19 @@ function ride(k,x,reach,g,dt){
       if(k===g){if(k.trick)return false;if(rail&&!rail.ridden){rail.ridden=true;point(2)}}
     }
   }else if(k.y>base){k.air=true;k.vy=0}
-  return !g.items.some(o=>over(o,x,reach)&&k.y<o.h-2);
+  return !g.items.some(o=>!o.ramp&&over(o,x,reach)&&k.y<o.h-2);
 }
 function runSkate(g,dt,move){
   if(g.gap<=0){
-    const o=Math.random()<.45?{rail:true,w:26+Math.floor(Math.random()*14),h:8}:{w:5,h:7};
-    g.items.push({x:98,...o});g.gap=o.w+g.speed*(1.15+Math.random()*.8);
+    const d=Math.random(),o=d<.3?{ramp:true,w:18,h:10}:d<.6?{rail:true,w:26+Math.floor(Math.random()*14),h:8}:{w:5,h:7};
+    g.items.push({x:98,...o});g.gap=o.w+g.speed*((o.ramp?1.75:1.15)+Math.random()*.8);
   }
   for(const o of g.items){o.x-=move;if(!o.passed&&o.x+o.w<RUN.x-6){o.passed=true;g.speed=Math.min(80,g.speed+1.4);point(1)}}
   if(g.pal){ // Michael skates ahead, always in time, and throws in tricks
     const k=g.pal2;
-    if(!k.air&&g.items.some(o=>o.x>50&&o.x-50<g.speed*.22)){k.air=true;k.vy=JUMPS.skate.v;if(Math.random()<.5)k.trick=TRICK}
-    ride(k,46,4,g,dt);
+    if(!k.air&&g.items.some(o=>!o.ramp&&o.x>50&&o.x-50<g.speed*.22)){k.air=true;k.vy=JUMPS.skate.v;if(Math.random()<.5)k.trick=TRICK}
+    const flew=k.air;ride(k,46,4,g,dt);
+    if(!flew&&k.air&&k.vy>117)k.trick=TRICK;
   }
   if(!ride(g,RUN.x,5,g,dt))endGame();
   g.items=g.items.filter(o=>o.x>-50);
@@ -392,13 +398,14 @@ function drawGame(now){
     px(0,f,96,1);for(let i=0;i<7;i++)px(96-(g.ground+i*16)%112,f+3+i%2*2,5,1,MID);
     for(const o of g.items){
       const x=Math.round(o.x);
-      if(o.rail){px(x,f-o.h,o.w,2);px(x+2,f-o.h,2,o.h);px(x+o.w-4,f-o.h,2,o.h)}
+      if(o.ramp){for(let j=0;j<o.w;j++){const h=Math.round(o.h*(j+1)/o.w);px(x+j,f-h,1,h,MID);px(x+j,f-h,1,2)}px(x+o.w-1,f-o.h,1,o.h)}
+      else if(o.rail){px(x,f-o.h,o.w,2);px(x+2,f-o.h,2,o.h);px(x+o.w-4,f-o.h,2,o.h)}
       else{px(x+2,f-7,1,2);px(x+1,f-5,3,2);px(x,f-3,5,2);px(x-1,f-1,7,1);px(x+1,f-4,3,1,BG)}
     }
     const skater=(k,x,who)=>{
       const y=f-Math.round(k.y);
       who(y-(k.trick?8:4));board(x,y,k.trick,now);
-      if(!k.air&&k.y>0&&!g.over)for(let i=0;i<4;i++)px(x-9-i*2,y-(Math.floor(now/50)+i*2)%4); // grinding sparks
+      if(!k.air&&k.y>0&&!k.ramp&&!g.over)for(let i=0;i<4;i++)px(x-9-i*2,y-(Math.floor(now/50)+i*2)%4); // grinding sparks
     };
     if(g.pal)skater(g.pal2,46,y=>michael(46,y,now,{run:true,air:true}));
     if(g.over){body(RUN.x,f,now,me);board(RUN.x+20,f,0,now)}
