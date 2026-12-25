@@ -1,22 +1,38 @@
 'use strict';
 const T = {
-  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',where:'לאן יוצאים?',inside:'בבית',skate:'לסקייטפארק',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:'פגשתי את מיכאל!',wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:'כיף פה עם מיכאל!',backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
+  he: {title:'תמיושי',lang:'English',soundOn:'צליל פועל',soundOff:'צליל כבוי',feed:'להאכיל',play:'לשחק',clean:'לנקות',sleep:'לישון',wake:'להעיר',heal:'תרופה',warm:'לחמם',jump:'לקפוץ!',park:'לפארק',beach:'לים',moon:'לירח',stay:'חזרה',home:'הביתה',out:'לצאת',tidy:'לסדר',lego:'לגו',hop:'לקפוץ',what:'במה משחקים?',building:'בונה בלגו...',built:()=>`בניתי ${builtName('he')}!`,noRoom:'אין מקום לעוד לגו. קודם לסדר.',tidying:'מסדרים...',tidied:'הכול מסודר.',tidyAlready:'אין מה לסדר.',messy:'אפשר לסדר את הלגו?',where:'לאן יוצאים?',skate:'לסקייטפארק',trick:'טריק!',at_skate:'איזה סקייטפארק!',run_skate:'לקפוץ, לעלות על רמפות ולעשות טריקים באוויר!',toilet:'שירותים',needToilet:'אני צריך שירותים!',sitting:'רגע... אני באמצע.',relief:'אחחח, הרבה יותר טוב.',noNeed:'אני לא צריך עכשיו.',accident:'אופס... לא הספקתי.',left:'שמאלה',right:'ימינה',up:'למעלה',down:'למטה',at_park:'איזה כיף בפארק!',at_beach:'המים נעימים!',at_moon:'אני על הירח!',met:()=>`פגשתי את ${friendName('he')}!`,wrongMed:'לא הייתי חולה! עכשיו אני כן.',shh:'ששש... אני ישן.',tooSick:'כואב לי. קודם תרופה.',tooTired:'אין לי כוח. קודם לישון.',together:()=>`כיף פה עם ${friendName('he')}!`,backHome:'חזרנו הביתה.',outing:'בא לי לצאת לטייל!',rested:'ישנתי מספיק. אפשר להעיר אותי.',fresh:'להתחיל מחדש',chick:'אפרוח',cat:'חתול',rabbit:'ארנב',choose:'איזו חיה תרצה לגדל?',install:'להתקין בטלפון',stuffed:'אוף, אכלתי יותר מדי.',tooMuch:'אכלתי יותר מדי ועכשיו כואבת לי הבטן.',noSleep:'לא ישנתי מספיק ונהייתי חולה.',
     food:'שובע',fun:'שמחה',energy:'אנרגיה',health:'בריאות',nameQ:'בקעה חיה! איך קוראים לה?',ok:'זה השם',
     egg:'יש כאן ביצה. חימום עוזר לה לבקוע.',warmer:'הביצה זזה קצת.',idle:'הכול טוב.',hungry:'בא לי לאכול!',bored:'בא לי לשחק!',tired:'בא לי לישון!',dirty:'אפשר לנקות פה?',sick:'כואב לי. אפשר תרופה?',alerts:'להפעיל התראות',alertsNo:'ההתראות חסומות בהגדרות הדפדפן',asleep:'ששש, ישנים.',
     ate:'טעים!',cleaned:'נקי.',healed:'כבר יותר טוב.',run_rocks:'לקפוץ מעל המכשולים!',run_moon:'לקפוץ מעל המכתשים!',run_park:'לתפוס פרפרים!',run_beach:'להתחמק מהכרישים!',over:(n,b,g)=>({rocks:'מכשולים שעברתי',moon:'מכתשים שעברתי',skate:'נקודות בסקייט',park:'פרפרים שתפסנו',beach:'כרישים שהתחמקתי מהם'})[g]+`: ${n}. השיא: ${b}`,shot:'איי! רק דקירה קטנה.',sweeping:'מטאטאים...',dying:'אני מרגיש ממש רע. בבקשה תעזור לי!',sad:'אני ממש עצוב... תשחק איתי?',sadDream:'ששש... אני חולם חלום עצוב.',gone:()=>`${pet.name||'תמיושי'} מת${pet.cause==='sad'?' מעצב':''}. חיינו יחד ${Math.floor(pet.age/86400)} ימים ו־${Math.floor(pet.age%86400/3600)} שעות.`,grew:'גדלתי!',
     age:(d,h)=>`גיל: ${d} ימים ו־${h} שעות`,note:'החיה נשמרת בדפדפן הזה, והזמן עובר גם כשהדף סגור.'},
-  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',where:'Where shall we go?',inside:'At home',skate:'Skate park',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:'I met Michael!',wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:'It’s fun here with Michael!',backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
+  en: {title:'Tamiyoshi',lang:'עברית',soundOn:'Sound on',soundOff:'Sound off',feed:'Feed',play:'Play',clean:'Clean',sleep:'Sleep',wake:'Wake',heal:'Medicine',warm:'Warm it',jump:'Jump!',park:'Park',beach:'Beach',moon:'Moon',stay:'Back',home:'Go home',out:'Go out',tidy:'Tidy up',lego:'Bricks',hop:'Jumping',what:'What shall we play?',building:'Building with bricks...',built:()=>`I built a ${builtName('en')}!`,noRoom:'No room for more bricks. Tidy up first.',tidying:'Tidying up...',tidied:'All tidy.',tidyAlready:'Nothing to tidy.',messy:'Could you tidy up the bricks?',where:'Where shall we go?',skate:'Skate park',trick:'Trick!',at_skate:'What a skate park!',run_skate:'Jump, ride the ramps and do tricks in the air!',toilet:'Toilet',needToilet:'I need the toilet!',sitting:'One moment... I’m busy.',relief:'Ahh, much better.',noNeed:'I don’t need to go.',accident:'Oops... I couldn’t hold it.',left:'Left',right:'Right',up:'Up',down:'Down',at_park:'The park is so much fun!',at_beach:'The water is lovely!',at_moon:'I’m on the moon!',met:()=>`I met ${friendName('en')}!`,wrongMed:'I wasn’t ill! Now I am.',shh:'Shh... I’m asleep.',tooSick:'I feel ill. Medicine first.',tooTired:'I’m worn out. Sleep first.',together:()=>`It’s fun here with ${friendName('en')}!`,backHome:'We’re back home.',outing:'I want to go out!',rested:'I’ve slept enough. You can wake me.',fresh:'Start again',chick:'Chick',cat:'Cat',rabbit:'Rabbit',choose:'Which animal would you like to raise?',install:'Install on phone',stuffed:'Oof, I ate too much.',tooMuch:'I ate far too much and now my tummy hurts.',noSleep:'I didn’t get enough sleep and now I’m ill.',
     food:'Food',fun:'Fun',energy:'Energy',health:'Health',nameQ:'It hatched! What is its name?',ok:'That’s the name',
     egg:'There is an egg here. Warming it helps it hatch.',warmer:'The egg moved a little.',idle:'All is well.',hungry:'I want to eat!',bored:'I want to play!',tired:'I want to sleep!',dirty:'Could you clean up in here?',sick:'I feel ill. Can I have medicine?',alerts:'Turn on alerts',alertsNo:'Alerts are blocked in the browser settings',asleep:'Shh, sleeping.',
     ate:'Tasty!',cleaned:'All clean.',healed:'Feeling better.',run_rocks:'Jump over the obstacles!',run_moon:'Jump over the craters!',run_park:'Catch the butterflies!',run_beach:'Dodge the sharks!',over:(n,b,g)=>({rocks:'Obstacles cleared',moon:'Craters cleared',skate:'Skate points',park:'Butterflies caught',beach:'Sharks dodged'})[g]+`: ${n}. Best: ${b}`,shot:'Ouch! Just a little jab.',sweeping:'Sweeping...',dying:'I feel really bad. Please help me!',sad:'I’m so sad... will you play with me?',sadDream:'Shh... I’m having a sad dream.',gone:()=>`${pet.name||'Tamiyoshi'} has died${pet.cause==='sad'?' of sadness':''}. We had ${Math.floor(pet.age/86400)} days and ${Math.floor(pet.age%86400/3600)} hours together.`,grew:'I grew!',
     age:(d,h)=>`Age: ${d} days, ${h} hours`,note:'Your pet is saved in this browser, and time passes even when the page is closed.'}
 };
+// Each place has its own friend, who is there half the time.
+const FRIENDS={park:{he:'הלל',en:'Hillel'},beach:{he:'יהונתן',en:'Yonatan'},moon:{he:'שניר',en:'Snir'},skate:{he:'מיכאל',en:'Michael'}};
+const friendName=l=>FRIENDS[pet.place]?.[l]||'';
+// What the pet can build. # dark, + mid, o light. Built from the bottom row up.
+const MODELS=[
+  {he:'בית',en:'house',rows:['.........##..','......#..##..','....##+##.#..','..##+++++##..','#############','.#ooooooooo#.','.#o##ooo##o#.','.#o##o#o##o#.','.#ooo#+#ooo#.','.###########.']},
+  {he:'רובוט',en:'robot',rows:['......#......','...#######...','...#o#o#o#...','...#######...','.....###.....','.###########.','.#.#+++++#.#.','.#.#+###+#.#.','.#.#+++++#.#.','...#######...','...##...##...','..###...###..']},
+  {he:'רקטה',en:'rocket',rows:['......#......','.....###.....','....#ooo#....','....#o#o#....','....#ooo#....','....#+++#....','....#+++#....','..###+++###..','..#.#+++#.#..','..#.#####.#..','.....+++.....','......+......']},
+  {he:'מכונית',en:'car',rows:['...#######...','..#oo#ooo#...','.#ooo#oooo#..','#############','#+++++++++++#','#############','..##.....##..','..##.....##..']},
+  {he:'דינוזאור',en:'dinosaur',rows:['.......#####.','.......#o####','.......######','.......###...','#.....#####..','##...######..','#########.#..','.########....','..######.....','...##.##.....','...#...#.....','...##..##....']},
+  {he:'טירה',en:'castle',rows:['#.#.#...#.#.#','#####...#####','#+++##.##+++#','#+o+#####+o+#','#+++++++++++#','#++++###++++#','#++++###++++#','#++++###++++#','#############']},
+  {he:'סירה',en:'boat',rows:['......#......','.....+#......','....++#o.....','...+++#oo....','..++++#ooo...','......#......','#############','.#+++++++++#.','..#########..']},
+  {he:'ברווז',en:'duck',rows:['...####......','..#oo#o#.....','###oooo#.....','###oooo#....#','..#ooo#...##.','..#oooo####o#','.#oo++++ooo#.','.#ooo++oooo#.','..#########..']}
+];
+const SPOTS=[1,50,26];
+const builtName=l=>MODELS[pet.lego.at(-1)??0][l];
 const KEY='tamiyoshi-v2', H=3600, $=id=>document.getElementById(id);
 const clamp=n=>Math.max(0,Math.min(100,n));
 const local=['localhost','127.0.0.1'].includes(location.hostname);
 const speed=local?Math.max(1,Number(new URLSearchParams(location.search).get('speed'))||1):1; // testing only
 
-const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,holding:0,asleep:false,care:70,crown:false,sleptFor:0,sadFor:0,cause:'',place:'',friend:false,placeFor:0,sinceOut:0,best:{},last:0,lastGame:'rocks',at:Date.now()});
+const newPet=()=>({stage:'choose',kind:'chick',sick:false,stuffed:0,awakeTired:0,name:'',warmth:0,food:55,fun:50,energy:85,health:100,age:0,poop:0,dirt:0,poopIn:.5*H,holding:0,asleep:false,care:70,crown:false,lego:[],legoFor:0,sleptFor:0,sadFor:0,cause:'',place:'',friend:false,placeFor:0,sinceOut:0,best:{},last:0,lastGame:'rocks',at:Date.now()});
 let pet, prefs={lang:'he',sound:false};
 function load(){
   try{
@@ -50,7 +66,7 @@ function step(dt){
   if(p.awakeTired>=4*H)fallIll('noSleep');
   p.sinceOut=p.place?0:p.sinceOut+dt;
   if(p.place&&!game){p.placeFor+=dt;if(p.placeFor>1800||p.energy<8){p.place='';p.friend=false;flash('backHome',4)}}
-  if(!p.asleep&&!p.place){p.poopIn-=dt;if(p.poopIn<=0)p.holding+=dt;p.dirt=clamp(p.dirt+dt*100/(10*H))}
+  if(!p.asleep&&!p.place){p.poopIn-=dt;if(p.poopIn<=0)p.holding+=dt;p.dirt=clamp(p.dirt+dt*100/(10*H));p.legoFor=p.lego.length?p.legoFor+dt:0}
   // It asks for the toilet, holds on for an hour, and then has an accident.
   if(p.holding>=H){
     p.poop=Math.min(4,p.poop+1);p.fun=clamp(p.fun-35);emptied();
@@ -76,9 +92,10 @@ function advance(){
 let msg=null, msgUntil=0, game=null, anim=null;
 const flash=(k,s=2.5)=>{msg=k;msgUntil=performance.now()+s*1000};
 const play=(kind,s=1.6)=>{anim={kind,start:performance.now(),until:performance.now()+s*1000}};
+const tire=n=>{pet.energy=clamp(pet.energy-n)};
 const later=(k,s)=>{const a=anim;setTimeout(()=>{if(anim===a){flash(k);render()}},s*1000)};
-const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet','toilet'].includes(anim.kind);
-const need=()=>pet.health<25?'dying':pet.sick||pet.health<45?'sick':pet.fun<=0?'sad':pet.poopIn<=0&&!pet.place?'needToilet':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
+const busy=()=>!!anim&&['heal','clean','eat','hatch','leave','arrive','meet','toilet','lego','tidy'].includes(anim.kind);
+const need=()=>pet.health<25?'dying':pet.sick||pet.health<45?'sick':pet.fun<=0?'sad':pet.poopIn<=0&&!pet.place?'needToilet':pet.food<25?'hungry':pet.poop>1||pet.dirt>60?'dirty':pet.legoFor>1800?'messy':pet.energy<20?'tired':pet.fun<25?'bored':pet.sinceOut>5*H&&!pet.place?'outing':'idle';
 
 // No button is ever dead. During an animation the press waits for it to end
 // (a second press of the same button is dropped); otherwise the pet does it or says why not.
@@ -88,7 +105,7 @@ function press(k){
   if(busy()){if(k!==anim.by)queued=k;return}
   advance();
   if(!buttons().some(([b])=>b===k))return;
-  const no=['feed','play','toilet'].includes(k)&&pet.asleep?'shh':k!=='play'?'':pet.sick?'tooSick':pet.energy<8?'tooTired':'';
+  const no=['feed','play','out','toilet','tidy'].includes(k)&&pet.asleep?'shh':!['play','out'].includes(k)?'':pet.sick?'tooSick':pet.energy<8?'tooTired':'';
   if(no){flash(no);play('no',.9);beep(220,180)}
   else{const before=anim;act[k]();if(anim&&anim!==before)anim.by=k}
   save();render();
@@ -98,9 +115,23 @@ const act={
   feed(){const over=pet.food>85;pet.food=clamp(pet.food+25);pet.poopIn-=.4*H;pet.dirt=clamp(pet.dirt+3);play('eat',2.6);
     if(!over){pet.energy=clamp(pet.energy+8);flash('ate');beep(440,440,560);return}
     pet.stuffed++;flash('stuffed');beep(220,180);if(pet.stuffed>=3)fallIll('tooMuch')},
-  play(){if(pet.place)startGame(pet.place);else{menu=true;msg=null;beep(500)}},inside(){menu=false;startGame('rocks')},
+  play(){if(pet.place)startGame(pet.place);else{menu='play';msg=null;beep(500)}},out(){menu='out';msg=null;beep(500)},
+  hop(){menu=false;startGame('rocks')},
+  lego(){
+    menu=false;
+    if(pet.lego.length>=SPOTS.length){flash('noRoom',4);play('no',.9);beep(220,180);return}
+    const last=pet.lego.at(-1);let n;do n=Math.floor(Math.random()*MODELS.length);while(n===last);
+    pet.lego.push(n);pet.legoFor=0;tire(8);pet.fun=clamp(pet.fun+20);
+    play('lego',6);flash('building',4.4);later('built',4.4);
+    for(let i=0;i<10;i++)setTimeout(()=>beep(360+i*40),500+i*380);
+  },
+  tidy(){
+    if(!pet.lego.length){flash('tidyAlready');play('no',.9);beep(220,180);return}
+    play('tidy',3.4);anim.lego=pet.lego;pet.lego=[];pet.legoFor=0;tire(6);
+    flash('tidying',2.6);later('tidied',2.6);beep(500,450,400,350);
+  },
   jump(){control('jump')},left(){control('left')},right(){control('right')},up(){control('up')},down(){control('down')},trick(){control('trick')},
-  clean(){play('clean',2.4);anim.poop=pet.poop;anim.dirt=pet.dirt;pet.poop=0;pet.dirt=0;flash('sweeping',1.8);later('cleaned',1.8);beep(300,360,300,360)},
+  clean(){play('clean',2.4);anim.poop=pet.poop;anim.dirt=pet.dirt;pet.poop=0;pet.dirt=0;tire(5);flash('sweeping',1.8);later('cleaned',1.8);beep(300,360,300,360)},
   toilet(){
     if(pet.poopIn>1.2*H){flash('noNeed');play('no',.9);beep(220,180);return}
     emptied();pet.fun=clamp(pet.fun+5);play('toilet',4.4);flash('sitting',2.6);later('relief',2.6);
@@ -121,9 +152,9 @@ const act={
 // Outings: walk off one side, arrive in the new place from the other.
 let menu=false;
 function travel(to){
-  menu=false;msg=null;play('leave',1.3);beep(400,500,600);
+  menu=false;msg=null;tire(3);play('leave',1.3);beep(400,500,600);
   anim.then=()=>{pet.place=to;pet.placeFor=0;play('arrive',1.3);
-    pet.friend=!!to&&Math.random()<.5; // Michael the chick is there half the time
+    pet.friend=!!to&&Math.random()<.5;
     if(!to)flash('backHome');
     if(pet.friend)anim.then=()=>{pet.fun=clamp(pet.fun+10);play('meet',2.8);flash('met',5);beep(700,900,700,900,1100)};
     save()};
@@ -170,7 +201,7 @@ function runJump(g,dt,move){
     g.items.push({x:98,...(moon?{w:9+Math.floor(Math.random()*9),h:0}:[{w:5,h:6},{w:4,h:9},{w:8,h:5}][Math.floor(Math.random()*3)])});
     g.gap=g.speed*(moon?1.75+Math.random()*.8:1.05+Math.random()*.8);
   }
-  // Michael runs ahead and always jumps in time, so he shows when to jump.
+  // The friend runs ahead and always jumps in time, so he shows when to jump.
   if(g.pal){
     if(g.palY>0){g.palY+=g.palV*dt;g.palV-=pull*dt;if(g.palY<=0){g.palY=0;g.palV=0}}
     else if(g.items.some(o=>o.x>44&&o.x-44<g.speed*.25)){g.palV=v;g.palY=.01}
@@ -209,7 +240,7 @@ function runSkate(g,dt,move){
     g.items.push({x:98,...o});g.gap=o.w+g.speed*((o.ramp?1.75:1.15)+Math.random()*.8);
   }
   for(const o of g.items){o.x-=move;if(!o.passed&&o.x+o.w<RUN.x-6){o.passed=true;g.speed=Math.min(80,g.speed+1.4);point(1)}}
-  if(g.pal){ // Michael skates ahead, always in time, and throws in tricks
+  if(g.pal){ // The friend skates ahead, always in time, and throws in tricks
     const k=g.pal2;
     if(!k.air&&g.items.some(o=>!o.ramp&&o.x>50&&o.x-50<g.speed*.22)){k.air=true;k.vy=JUMPS.skate.v;if(Math.random()<.5)k.trick=TRICK}
     const flew=k.air;ride(k,46,4,g,dt);
@@ -223,7 +254,7 @@ function runBeach(g,dt,move){
   if(g.gap<=0){
     const free=Math.floor(Math.random()*3),two=g.score>5&&Math.random()<.45;
     const lanes=two?[0,1,2].filter(l=>l!==free):[Math.random()<.5?g.lane:free];
-    // With Michael the shark starts a second further away, while he calls out its lane.
+    // With a friend the shark starts a second further away, while he calls out its lane.
     for(const l of lanes)g.items.push({x:98+(g.pal?g.speed:0),lane:l});
     g.gap=g.speed*(1.15+Math.random()*.6);
   }
@@ -240,7 +271,7 @@ function runPark(g,dt){
   if(g.target!==null){const d=g.target-g.x;g.dir=Math.abs(d)<2?0:Math.sign(d);if(!g.dir)g.target=null}
   g.x=Math.max(10,Math.min(86,g.x+g.dir*56*dt));
   if(g.gap<=0){g.items.push({at:14+Math.random()*68,x:0,y:4,t:Math.random()*6});g.gap=28+Math.random()*14}
-  if(g.pal){ // Michael goes for the lowest butterfly on his side
+  if(g.pal){ // The friend goes for the lowest butterfly on his side
     const prey=g.items.filter(o=>Math.abs(o.x-g.palX)<Math.abs(o.x-g.x)).sort((a,b)=>b.y-a.y)[0];
     if(prey&&Math.abs(prey.x-g.palX)>2)g.palX+=Math.sign(prey.x-g.palX)*34*dt;
   }
@@ -278,8 +309,9 @@ function buttons(){
   if(p.stage==='egg')return[['warm']];
   if(game)return({park:prefs.lang==='he'?['right','left']:['left','right'],beach:['up','down'],skate:['jump','trick']}[game.type]||['jump']).map(k=>[k]);
   if(p.place)return['play','feed','home'].map(k=>[k]);
-  if(menu)return['park','beach','moon','skate','inside','stay'].map(k=>[k]);
-  return[['feed'],['play'],['clean'],[p.asleep?'wake':'sleep'],['heal'],['toilet']];
+  if(menu==='play')return['lego','hop','stay'].map(k=>[k]);
+  if(menu)return['park','beach','moon','skate','stay'].map(k=>[k]);
+  return[['feed'],['play'],['out'],['clean'],[p.asleep?'wake':'sleep'],['heal'],['toilet'],['tidy']];
 }
 function render(){
   const t=T[prefs.lang],p=pet;
@@ -287,7 +319,7 @@ function render(){
   if(spec!==shown){
     shown=spec;
     const focused=document.activeElement?.dataset?.act,box=$('actions');
-    box.replaceChildren(...buttons().map(([k])=>{const b=document.createElement('button');b.type='button';b.dataset.act=k;b.textContent=k==='play'&&!p.place?t.out:t[k];return b}));
+    box.replaceChildren(...buttons().map(([k])=>{const b=document.createElement('button');b.type='button';b.dataset.act=k;b.textContent=t[k];return b}));
     if(focused)(box.querySelector(`[data-act="${focused}"]`)||box.querySelector('button'))?.focus();
   }
   document.documentElement.lang=prefs.lang;document.documentElement.dir=prefs.lang==='he'?'rtl':'ltr';
@@ -297,7 +329,7 @@ function render(){
   const perm=window.Notification?.permission;$('alerts').hidden=perm!=='default';$('alerts').textContent=t.alerts;if(perm==='denied')$('note').textContent+=' '+t.alertsNo+'.';
   $('nameLabel').textContent=t.nameQ;$('nameOk').textContent=t.ok;
   if(performance.now()>msgUntil)msg=null;
-  const key=p.stage==='gone'?'gone':msg||(p.stage==='choose'?'choose':p.stage==='egg'?'egg':p.asleep?(p.sadFor>0?'sadDream':p.energy>=100?'rested':'asleep'):menu?'where':p.place&&need()==='idle'?(p.friend?'together':'at_'+p.place):need());
+  const key=p.stage==='gone'?'gone':msg||(p.stage==='choose'?'choose':p.stage==='egg'?'egg':p.asleep?(p.sadFor>0?'sadDream':p.energy>=100?'rested':'asleep'):menu==='play'?'what':menu?'where':p.place&&need()==='idle'?(p.friend?'together':'at_'+p.place):need());
   const line=typeof t[key]==='function'?t[key](p.last,p.best[p.lastGame]||0,p.lastGame):t[key];
   if($('say').textContent!==line)$('say').textContent=line;
   $('lcd').setAttribute('aria-label',`${p.name||t.title}: ${line}`);
@@ -325,12 +357,15 @@ function body(cx,floor,now,p=pet){
   const size={baby:[7,6],child:[9,8],adult:[10,11]}[p.stage];
   const [rx,ry]=size,t=still.matches?0:now;
   const since=anim?(now-anim.start)/1000:0;
-  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||['leave','arrive','meet'].includes(anim?.kind)?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
+  const hop=p.run?0:anim?.kind==='happy'||(anim?.kind==='heal'&&!anim.bad&&since>2.5)||anim?.kind==='wake'||(['leave','arrive','meet'].includes(anim?.kind)||(anim?.kind==='lego'&&since>4.4))?Math.abs(Math.sin(t/110))*5:p.asleep?Math.floor(t/1400)%2:Math.floor(t/500)%2;
   const cy=Math.round(floor-ry-2-hop);
   const glance=Math.floor(t/900)%11,side=p.run||p.asleep||anim?0:glance===4?1:glance===8?-1:0;
   if(p.kind==='rabbit')for(const s of[-1,1]){const h=p.stage==='baby'?3:5;oval(cx+s*(rx-4),cy-ry-h+3,2,h,INK);oval(cx+s*(rx-4),cy-ry-h+3,1,h-1,BG)}
   if(p.kind==='cat')for(const s of[-1,1])for(let i=0;i<5;i++)px(s<0?cx-rx+1:cx+rx-1-i,cy-ry-3+i,i+1,1);
-  if(p.cap){px(cx-3,cy-ry-3,7,1);px(cx-4,cy-ry-2,9,3);px(cx-9,cy-ry,5,1)}
+  if(p.hat==='skate'){px(cx-3,cy-ry-3,7,1);px(cx-4,cy-ry-2,9,3);px(cx-9,cy-ry,5,1)} // cap
+  else if(p.hat==='park'){px(cx-3,cy-ry-4,7,1);px(cx-4,cy-ry-3,9,3);px(cx-3,cy-ry-3,7,1,BG);px(cx-8,cy-ry,17,1)} // sun hat
+  else if(p.hat==='beach'){px(cx-6,cy-3,13,1);px(cx-6,cy+1,13,1);px(cx+8,cy-ry-3,1,ry+4);px(cx+6,cy-ry-3,2,1)} // mask and snorkel
+  else if(p.hat==='moon')for(const q of[-1,1]){px(cx+q*3,cy-ry-1,1,2);px(cx+q*3-(q<0?1:0),cy-ry-3,2,2)} // antennas
   else if(p.kind==='chick'){px(cx,cy-ry-3,1,3);px(cx-2,cy-ry-2,1,2);px(cx+2,cy-ry-2,1,2)}
   const leg=floor-cy-ry,stride=p.run?(p.air?2:Math.floor(now/90)%2+1):0;
   px(cx-5,cy+ry,3,leg-(stride===1?2:0));px(cx+3,cy+ry,3,leg-(stride===2?2:0));
@@ -356,7 +391,7 @@ const ease=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
 const spark=(x,y,big)=>{px(x,y);if(big){px(x-1,y);px(x+1,y);px(x,y-1);px(x,y+1)}};
 
 const SHARK=['.......#.........','......###.......#','..##########...##','.#.#############.','################.','...#########...##','......##........#'];
-const michael=(x,floor,now,extra)=>body(x,floor,now+230,{kind:'chick',stage:'baby',health:100,cap:true,happy:true,...extra});
+const friend=(x,floor,now,extra)=>body(x,floor,now+230,{kind:'chick',stage:'baby',health:100,hat:pet.place,happy:true,...extra});
 const WINGS=[['##...##','###.###','.#####.','.##.##.'],['.#...#.','.##.##.','..###..','..#.#..']];
 const butterfly=(x,y,m)=>sprite(WINGS[Math.floor(m/110)%2],x-3,y);
 function bubble(x,floor,b){oval(x,floor-b+1,b+1,b,MID);oval(x,floor-b+1,b,b-1,BG)}
@@ -389,7 +424,7 @@ function drawGame(now){
     oval(78,12,7,7,BG);px(74,8,5,3,MID);px(78,13,5,3,MID);
     px(0,f,96,8,BG);for(let i=0;i<7;i++)px(96-(g.ground+i*16)%112,f+3+i%2*2,4,1,MID);
     for(const o of g.items){px(o.x-2,f-1,3,1,BG);px(o.x+o.w-1,f-1,3,1,BG);px(o.x,f,o.w,5,INK);px(o.x+2,f+5,o.w-4,2,INK)}
-    if(g.pal){const y=f-Math.round(g.palY);bubble(44,y,9);michael(44,y,now,{run:!g.over,air:g.palY>0})}
+    if(g.pal){const y=f-Math.round(g.palY);bubble(44,y,9);friend(44,y,now,{run:!g.over,air:g.palY>0})}
     const y=g.over?f+6:f-Math.round(g.y);bubble(RUN.x,y,pet.stage==='baby'?9:12);body(RUN.x,y,now,me);
   }
   if(g.type==='skate'){
@@ -407,14 +442,14 @@ function drawGame(now){
       who(y-(k.trick?8:4));board(x,y,k.trick,now);
       if(!k.air&&k.y>0&&!k.ramp&&!g.over)for(let i=0;i<4;i++)px(x-9-i*2,y-(Math.floor(now/50)+i*2)%4); // grinding sparks
     };
-    if(g.pal)skater(g.pal2,46,y=>michael(46,y,now,{run:true,air:true}));
+    if(g.pal)skater(g.pal2,46,y=>friend(46,y,now,{run:true,air:true}));
     if(g.over){body(RUN.x,f,now,me);board(RUN.x+20,f,0,now)}
     else skater(g,RUN.x,y=>body(RUN.x,y,now,{...me,air:true}));
   }
   if(g.type==='beach'){
     px(0,14,96,52,MID);for(let i=0;i<13;i++)px(96-(g.ground+i*8)%104,14+i%2,5,1);
     for(let i=0;i<8;i++)px(96-(g.ground*.8+i*23)%100,22+i*19%40,1,1,BG);
-    if(g.pal){michael(76,17,now);px(66,15,21,2)}
+    if(g.pal){friend(76,17,now);px(66,15,21,2)}
     for(const o of g.items){
       const y=LANES[o.lane];
       if(o.x>96){if(Math.floor(now/140)%2){sprite(['##','##','##','..','##'],91,y-3);if(g.pal)sprite(['#','#','#','.','#'],89,4)}}
@@ -425,7 +460,7 @@ function drawGame(now){
   if(g.type==='park'){
     for(const x of[14,80]){px(x-1,30,3,28);oval(x,20,11,10,INK);oval(x,20,10,9,MID);px(x-4,16,2,1);px(x+3,21,2,1)}
     px(0,f,96,1);for(let i=0;i<12;i++){px(3+i*8,f-2,1,2);px(5+i*8,f-1)}
-    if(g.pal)michael(Math.round(g.palX),f,now,{run:!g.over});
+    if(g.pal)friend(Math.round(g.palX),f,now,{run:!g.over});
     body(Math.round(g.x),f,now,{...me,run:g.dir!==0&&!g.over,happy:true});
     for(const o of g.items)butterfly(Math.round(o.x),Math.round(o.y),m+o.at*20);
     px(24,4,Math.max(0,Math.round(48*g.time/25)),2);
@@ -453,6 +488,28 @@ function drawBroom(x,floor){
 const DUST=['.#.#.','#.#.#','.###.','#.#.#'],STAIN=['.##..','####.','.####','..#..'],CRUMBS=['#..#.','..#..'],WEB=['#######','#.#..#.','##..#..','#..#...','#.#....','##.....','#......'];
 const DIRT=[[22,36,CRUMBS],[12,34,DUST,MID],[41,36,CRUMBS],[52,14,STAIN,MID],[34,34,DUST,MID],[9,19,STAIN,MID],[58,34,DUST,MID],[27,8,STAIN,MID],[0,0,WEB]];
 function drawDirt(level,from=-9){DIRT.slice(0,Math.floor(level/11)).forEach(([x,y,rows,col])=>{if(x>=from)sprite(rows,x,y,col)})}
+function drawModel(n,x,y,from=0){ // y is the ground; rows above `from` are not built yet
+  const rows=MODELS[n].rows;
+  rows.forEach((row,j)=>{if(j>=from)[...row].forEach((ch,i)=>{if(ch!=='.')px(x+i,y-rows.length+j,1,1,{'#':INK,'+':MID,o:BG}[ch])})});
+}
+function drawLego(kind,s,floor){
+  if(kind==='lego'){
+    const n=pet.lego.at(-1),rows=MODELS[n].rows,built=Math.max(0,Math.min(rows.length,Math.floor((s-.5)/3.8*rows.length)));
+    pet.lego.slice(0,-1).forEach((m,i)=>{if(i!==1)drawModel(m,SPOTS[i],floor)});
+    drawModel(n,46,floor,rows.length-built);
+    if(built<rows.length&&s>.4){ // the next brick drops into place
+      const f=((s-.5)/3.8*rows.length)%1,y=floor-built-2-(1-Math.abs(f))*14;
+      px(49+built*5%7,y-2,4,2);px(50+built*5%7,y-3,1,1);px(52+built*5%7,y-3,1,1);
+    }
+    [[37,1],[41,2],[61,1],[34,2]].forEach(([x,k])=>px(x,floor-k,3,k,k>1?INK:MID));
+    if(s>4.4)[[43,18],[60,20],[52,16]].forEach(([a,b],i)=>spark(a,b,(Math.floor(s*8)+i)%2));
+  }else if(kind==='tidy'){
+    anim.lego.forEach((m,i)=>{
+      const f=Math.max(0,Math.min(1,(s-.3-i*.6)/.7));
+      if(f<1)drawModel(m,Math.round(SPOTS[i]+(46-SPOTS[i])*f),Math.round(floor-Math.sin(f*Math.PI)*14+f*2));
+    });
+  }else pet.lego.forEach((m,i)=>drawModel(m,SPOTS[i],floor));
+}
 function drawPlace(place,m){
   const f=38;
   if(place==='moon'){
@@ -513,11 +570,14 @@ function draw(now){
     if(p.place)drawPlace(p.place,m);
     else if(kind==='clean'&&s<1.7)drawDirt(anim.dirt,-4+76*ease(s/1.7));
     else drawDirt(p.dirt);
+    if(!p.place&&kind!=='toilet')drawLego(kind,s,floor);
     const ill=kind==='heal'?(anim.bad?s>1:s<2.2):p.sick;
     let x=game||p.asleep||anim?32:32+Math.round(Math.sin(m/2600)*9);
     if(kind==='heal'){x=22;if(s>1&&s<1.5)x+=Math.floor(m/45)%2?1:-1}
     else if(ill&&!p.asleep&&Math.floor(m/1000)%3===0)x+=Math.floor(m/80)%2;
     if(kind==='no'&&!p.asleep)x+=Math.round(Math.sin(s*22)*3);
+    if(kind==='lego')x=24+(s>.5&&s<4.4?Math.floor(s*5)%2*2:0);
+    if(kind==='tidy')x=22;
     let ground=floor;
     if(kind==='toilet'){
       const on=ease((s-.3)/.6)-ease((s-2.9)/.6);
@@ -537,12 +597,16 @@ function draw(now){
       if(kind==='meet')mx=74-Math.round(27*ease(s/1.2));
       if(kind==='eat')mx=54;
       if(p.place==='moon'){oval(mx,my-9,11,10,MID);oval(mx,my-9,10,9,BG)}
-      michael(mx,my,now);if(deck)board(mx,floor,0,now);
+      friend(mx,my,now);if(deck)board(mx,floor,0,now);
       if(kind==='meet'&&s>1.2)for(let i=0;i<2;i++)sprite(HEART,31+i*3,16-((s*.6+i*.5)%1)*14,p.place==='moon'?BG:INK);
     }
     if(deck)board(x,floor,0,now);
     if(p.place==='moon'){const b={baby:9,child:12,adult:15}[p.stage];oval(x,ground-b+1,b+1,b,MID);oval(x,ground-b+1,b,b-1,BG)}
     if(kind!=='grow'||Math.floor(s*8)%2||s>1.4)body(x,ground,now,{...p,sick:ill});
+    if(kind==='tidy'){ // the toy box stands in front
+      px(42,floor-10,21,10);px(43,floor-9,19,8,MID);px(41,floor-11,23,2);px(50,floor-7,5,2);
+      if(s>2.6)[[40,20],[52,18],[62,22]].forEach(([a,b],i)=>spark(a,b,(Math.floor(s*8)+i)%2));
+    }
     if(kind==='toilet'){ // the bowl hides the pet's feet
       px(33,30,21,2);px(35,32,17,3);px(36,32,15,2,BG);px(38,35,11,3);px(39,34,9,3,BG);
       if(s>2.6&&s<3.6)for(let i=0;i<6;i++){const a=s*9+i*1.05;px(43+Math.cos(a)*8,27+Math.sin(a)*2-(s-2.6)*3,2,1,MID)}
