@@ -1,4 +1,4 @@
-# תמיושי · Tamiyoshi
+# טמיושי · Tamiyoshi
 
 חיית פיקסלים שמגדלים בטלפון: https://sarohm.github.io/tamiyoshi/
 
