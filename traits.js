@@ -30,7 +30,7 @@ const TRAITS={
   wise:{he:['פילוסוף',{wait:'מהו זמן, אם לא חיכיון ארוך אליך?',fun:'האושר הוא משחק קצר ביום ארוך.',bad:'גם הכאב הוא מורה. מורה גרוע.',idle:'אם אף אחד לא מסתכל, אני עדיין פיקסלים?'}],
     en:['Philosopher',{wait:'What is time, if not one long wait for you?',fun:'Happiness is a short game on a long day.',bad:'Pain is a teacher too. A bad one.',idle:'If nobody is looking, am I still pixels?'}]},
   hyper:{he:['היפראקטיבי',{wait:'אני-לא-יכול-לחכות-אני-לא-יכול-לחכות!',fun:'וווווווהוווווו!!!',bad:'אאאאאה! טוב, עבר. מה הלאה?',idle:'רצתי מסביב לחדר בלי לעצור!'}],
-    en:['Hyperactive',{wait:'I-can’t-wait-I-can’t-wait!',fun:'Wooooohoooooo!!!',bad:'Aaaah! OK, over it. What’s next?',idle:'I ran around the room forty times!'}]},
+    en:['Hyperactive',{wait:'I-can’t-wait-I-can’t-wait!',fun:'Wooooohoooooo!!!',bad:'Aaaah! OK, over it. What’s next?',idle:'I ran around the room without stopping!'}]},
   polite:{he:['מנומס',{wait:'סליחה על ההטרדה. כשיהיה לך נוח, כמובן.',fun:'איזה תענוג. תודה על ההזמנה!',bad:'סליחה שאני מתלונן, אבל אאוץ׳.',idle:'שלום וברכה. מה שלומך היום?'}],
     en:['Polite',{wait:'Sorry to bother you. Whenever suits you, of course.',fun:'What a pleasure. Thanks for having me!',bad:'Sorry to complain, but ouch.',idle:'Good day to you. How are you today?'}]}
 };
@@ -85,7 +85,7 @@ const THANKS={
     loving:['Tasty, because you made it.','I love our home.','Thanks for caring about me.'],
     scared:['That wasn’t spicy, was it?','No more dust monsters?','Is it over? Can I look?'],
     brave:['I ate every last bit!','We beat the dirt!','Didn’t feel a thing.'],
-    spoiled:['Fine. A little salt would help.','Finally, some standards.','Next time with a sticker.'],
+    spoiled:['Fine. A little salt would help.','Finally, some standards.','And where’s my sticker?'],
     wise:['Full tummy, quiet mind.','Tidy room, tidy mind.','Time heals. Medicine helps it along.'],
     hyper:['I’ve got energy! Where do we run?','Clean! I can run in here!','I’m well! I’m well! I’m well!'],
     polite:['Thank you, that was delicious.','Thank you for cleaning.','Thank you, doctor.']}

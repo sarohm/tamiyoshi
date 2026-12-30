@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="he_IL">
+<link rel="alternate" hreflang="en" href="https://sarohm.github.io/tamiyoshi/en/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6c9d0">
@@ -28,7 +29,7 @@
     <div class="tools">
       <button id="voice" type="button"></button>
       <button id="sound" type="button"></button>
-      <button id="lang" type="button"></button>
+      <button id="lang" class="lang" type="button"></button>
     </div>
   </header>
   <section class="device">
@@ -43,6 +44,7 @@
   <button id="install" class="wide" type="button" hidden></button>
 </main>
 <dialog id="naming">
+  <button class="lang" type="button"></button>
   <form method="dialog">
     <label for="name" id="nameLabel"></label>
     <input id="name" maxlength="12" autocomplete="off" dir="auto" required>
@@ -50,6 +52,7 @@
   </form>
 </dialog>
 <dialog id="traits" aria-labelledby="traitsQ">
+  <button class="lang" type="button"></button>
   <p id="traitsQ" role="status"></p>
   <div id="traitList"></div>
   <button id="traitsAny" type="button"></button>
