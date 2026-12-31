@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..,../..,../..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:waveshare_esp32s3_touch_lcd_128",
+  "hardwareFolders": "/Users/saronpaz/Library/Arduino15/packages/esp32/hardware/esp32/3.3.7,/Users/saronpaz/Library/Arduino15/packages/esp32/hardware/esp32/3.3.7",
+  "otherLibrariesFolders": "/Users/saronpaz/Documents/Arduino/libraries",
+  "sketchLocation": "/Users/saronpaz/Claude/Projects/bitzi/firmware/tamiyoshi"
+}
