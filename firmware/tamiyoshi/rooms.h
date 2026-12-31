@@ -52,6 +52,7 @@
       stirX = fx; stirY = fy; spent = false; held_ = -1; leaving = !inWard() && startY > 205; float best = 34;
       for (int i = 0; i < propN; i++) if (!props[i].used) { float d = hyp(props[i].x - fx, props[i].y - fy); if (d < best) { best = d; held_ = i; } }
       if (held_ >= 0) leaving = false; else if (startX < 24 || startX > 216) leaving = !inWard();
+      if (screen == COOKING && step_().how == BAKE && !leaving) { spent = true; takeOut(); }
       return;
     }
     if (phase == 1) {
@@ -66,7 +67,7 @@
   void drop_(int i) {
     Prop &o = props[i];
     if (inWard()) { float x, y; wound(p.ward[0], x, y); if (hyp(o.x - x * 3, o.y - y * 3) > 40) return; heals = o.kind; if (o.kind != p.ward[0]) { o.x = o.hx; o.y = o.hy; p.fun = clamp(p.fun - 3); play(NO, 900); flash(L("לא, זה לא יעזור לי.", "No, that won't help me.")); return; } o.x = o.hx; o.y = o.hy; play(CURE, 1700); flash(L("אהה, זה עזר!", "Ahh, that helped!"), 1700); return; }
-    if (screen == COOKING) { if (step_().how == PUT && hyp(o.x - 120, o.y - 148) < 56) { o.used = true; if (++put_ == propN) stepDone(); } return; }
+    if (screen == COOKING) { if (step_().how == POUR) letGo(); else if (step_().how == PUT && hyp(o.x - 120, o.y - 148) < 56) { o.used = true; if (++put_ == propN) stepDone(); } return; }
     if (screen == BATH) { if (o.kind == 0 && hyp(o.x - 174, o.y - 130) < 50) { sit(); return; } if (o.kind == 1 && hyp(o.x - props[0].x, o.y - props[0].y) < 48) { takeSponge(); return; } }
     if (screen == BEDSIDE && o.x > 105 && hyp(o.x - 160, o.y - 140) < 62) { screen = HOME; bed(); return; }
     if (screen == TIDYING && hyp(o.x - 120, o.y - 178) < 50) { o.used = true; if (++put_ == propN) { p.legoN = 0; p.legoFor = 0; p.energy = clamp(p.energy - 6); screen = HOME; dirtySave = true; play(HAPPY, 2000); flash(L("הכול מסודר.", "All tidy."), 2000); react(CLEANED); } }
@@ -76,7 +77,8 @@
       if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; } else if (!p.dishAsked) { openCards(MEALS); }
     }
     if (inWard() && propN != 6) { enter(HOME); static const uint8_t at[6][2] = {{30, 118}, {44, 168}, {88, 204}, {152, 204}, {196, 168}, {210, 118}}; for (int i = 0; i < 6; i++) prop(i, at[i][0], at[i][1]); }
-    if (screen == COOKING && serveAt && now >= serveAt) { serveAt = 0; hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = held; roamAt = now; flash(L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); }
+    if (screen == COOKING && !anim) simmer(dt);
+    if (screen == COOKING && serveAt && now >= serveAt) { serveAt = 0; hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = held; roamAt = now; flash(mess >= 2 ? L("אמ... מה זה?", "Um... what is that?") : L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); }
     if (screen == CARDS && !leafing) cardPos += (cardTo - cardPos) * fminf(1, dt * 12);
     for (int i = 0; i < propN; i++) if (i != held_ && !props[i].used) { float q = fminf(1, dt * 9); props[i].x += (props[i].hx - props[i].x) * q; props[i].y += (props[i].hy - props[i].y) * q; }
     bool must = screen == TRAITING || (screen == CARDS && deck == MEALS && !p.dishAsked); // a new pet waits for these answers
@@ -84,7 +86,7 @@
   }
 
   // ---- What is done in each room.
-  void startCooking(uint8_t dish) { enter(COOKING); meal = dish; beginStep(0); }
+  void startCooking(uint8_t dish) { enter(COOKING); meal = dish; mess = 0; beginStep(0); }
   void startBath() { enter(BATH); prop(0, 92, 142); prop(1, 44, 96); flash(L("לשירותים או להתרחץ?", "The toilet or a wash?"), 2600); }
   void sit() { if (p.poopIn > 1.2f * H) { play(NO, 900); flash(L("אני לא צריך עכשיו.", "I don't need to go.")); return; } screen = HOME; emptied(); p.fun = clamp(p.fun + 5); play(TOILET, 4400); flash(L("רגע... אני באמצע.", "One moment... I'm busy."), 2600); afterwards(L("אחחח, הרבה יותר טוב.", "Ahh, much better."), 2600); dirtySave = true; }
   void takeSponge() { enter(HOME); hand = SPONGE; handX = 120; handY = 196; roamAt = now; flash(L("תשפשף אותי!", "Rub me all over!"), 2500); }

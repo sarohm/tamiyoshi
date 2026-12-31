@@ -25,17 +25,18 @@ static bool pick(int card) { for (int i = 0; i < 12 && t.card() != card; i++) { 
 static bool room(int r) { pull(); return t.where() == CARDS && pick(r); }
 static void drag(int i, int x, int y) { int a, b, c; bool u; t.propAt(i, a, b, c, u); down(a, b); move(x, y, .35); up(); }
 enum { KITCHEN = 20, TOYBOX, BATHROOM, BEDROOM, CABINET, OUTSIDE, LUNCH, MEAL = 40, LEGO_BOX = 9 };
-static void cook(int dish, bool pictures = false) { // makes it the way a person would, a step at a time
-  room(KITCHEN); run(.2); pick(MEAL + dish); run(.3); int step = -1, go = 0; bool half = false; auto snap = [&](const char *w) { char b[24]; snprintf(b, 24, "k-%d-%d%s", dish, t.at_, w); if (pictures) shot(b); };
+static void cook(int dish, bool pictures = false, bool badly = false) { // makes it the way a person would, a step at a time, or as clumsily as one can
+  room(KITCHEN); run(.2); pick(MEAL + dish); run(.3); int step = -1, go = 0, n = 0; bool half = false; auto snap = [&](const char *w) { char b[24]; snprintf(b, 24, "k%s-%d-%d%s", badly ? "x" : "", dish, t.at_, w); if (pictures) shot(b); };
   for (; t.where() == COOKING && go < 90; go++) {
-    auto &s = t.step_(); if (t.at_ != step) { step = t.at_; half = false; run(!pictures ? .3 : s.how == Tamiyoshi::READY ? .5 : 1); snap(""); if (t.where() != COOKING) break; }
+    auto &s = t.step_(); if (t.at_ != step) { step = t.at_; half = false; n = 0; run(!pictures || badly ? .3 : s.how == Tamiyoshi::READY ? .5 : 1); snap(""); if (t.where() != COOKING) break; }
     if (s.how == Tamiyoshi::READY) { run(.5); continue; }
     if (s.how == Tamiyoshi::PUT) { for (int i = 0; i < t.propCount() && t.at_ == step; i++) if (!t.props[i].used) drag(i, 120, 145); }
-    else if (s.how == Tamiyoshi::RUB || s.how == Tamiyoshi::STIR) { down(155, 145); for (int i = 0; i < 14 && t.at_ == step; i++) move(120 + cosf(i * .7) * 38, 146 + sinf(i * .7) * 22, .07); if (!half) snap("h"); half = true; up(); }
-    else if (s.how == Tamiyoshi::CUT) { flick(120, 100, 0, 70); if (!half) snap("h"); half = true; run(.3); }
-    else if (s.how == Tamiyoshi::TOSS) { flick(120, 160, 0, -60); if (t.at_ == step && !half) { run(.1); snap("h"); } half = true; run(.9); }
-    else if (s.how == Tamiyoshi::ROLL) { down(120, 185); move(120, 100, .4); if (!half) snap("h"); half = true; up(); }
-    else { int x, y, c; bool u; t.propAt(0, x, y, c, u); down(x, y); for (int i = 0; i < 12 && t.at_ == step; i++) { move(i % 2 ? 150 : 90, 100, .2); if (i == 3) snap("h"); } up(); }
+    else if (s.how == Tamiyoshi::BAKE) { run(badly ? 7 : 3); snap("h"); tap(120, 150); }
+    else if (s.how == Tamiyoshi::RUB || s.how == Tamiyoshi::STIR) { bool wild = badly && s.how == Tamiyoshi::STIR && t.mess < 2; down(wild ? 70 : 155, 145); for (int i = 0; i < (wild ? 5 : 14) && t.at_ == step; i++) if (wild) move(i % 2 ? 70 : 170, 145, .06); else move(120 + cosf(i * .7) * 38, 146 + sinf(i * .7) * 22, .07); if (!half) snap("h"); half = true; up(); }
+    else if (s.how == Tamiyoshi::CUT) { int x = 90 + 30 * (badly && n < 3 ? 0 : badly ? n - 3 : n); n++; flick(x, 100, 0, 70); if (!half) snap("h"); half = true; run(.3); }
+    else if (s.how == Tamiyoshi::TOSS) { if (dish == 3 && !badly) { run(1.8); if (!half) snap("b"); } flick(120, 160, 0, -60); if (t.at_ == step && !half) { run(.1); snap("h"); } half = true; if (!badly) run(.3); }
+    else if (s.how == Tamiyoshi::ROLL) { down(120, 185); if (badly && t.mess < 2) move(120, 60, .1); else move(120, 100, .4); if (!half) snap("h"); half = true; up(); }
+    else { int x, y, c; bool u; t.propAt(0, x, y, c, u); down(x, y); for (int i = 0; i < 30 && t.at_ == step && (badly || t.done_ < 1); i++) { move(i % 2 ? 140 : 100, 100, .2); if (i == 5) snap("h"); } up(); }
   }
 }
 static void bite() { down(120, 200); move(120, 172, .3); run(2); up(); run(.3); }
@@ -103,7 +104,8 @@ int main(int n, char **v) {
   down(120, 14); move(120, 70, .2); up(); run(.1); check(t.where() == MIRROR, "pulled down: how it is doing"); shot("s-status"); tap(120, 120); check(t.where() == HOME, "a touch closes it"); down(8, 120); move(70, 120, .2); up(); check(t.where() == CARDS, "from the side: the rooms"); for (int i = 0; i < 6; i++) { run(.8); char b[20]; snprintf(b, 20, "c-room-%d", t.card() - KITCHEN); shot(b); flick(170, 120, -90, 0); } run(41); check(t.where() == HOME, "cards close by themselves"); calm();
   // food
   t.p.food = 20; run(1); shot("18-hungry"); run(6); shot("19-hungry-quiet"); tap(192, 50); run(.4); check(t.where() == CARDS && t.card() >= MEAL, "the wish opens the menu"); for (int i = 0; i < 6; i++) { char b[20]; snprintf(b, 20, "c-meal-%d", t.card() - MEAL); shot(b); flick(170, 120, -90, 0); run(.7); } run(41);
-  for (int m = 0; m < 6; m++) { ready(); cook(m, true); check(t.hand == FOOD && t.meal == m, DISHES[m].en); run(16); calm(); }
+  for (int m = 0; m < 6; m++) { ready(); cook(m, true); check(t.hand == FOOD && t.meal == m && !t.mess, DISHES[m].en); run(16); calm(); }
+  for (int m = 0; m < 6; m++) { ready(); t.p.dish = m; t.p.food = 40; cook(m, true, true); char b[20]; snprintf(b, 20, "kx-%d-hand", m); run(.2); shot(b); check(t.hand == FOOD && t.mess >= 2, "it can be spoiled"); down(120, 200); move(120, 172, .3); run(.6); up(); run(.2); snprintf(b, 20, "kx-%d-yuck", m); shot(b); check(t.p.food <= 40 && t.anim == REFUSE, "and is not eaten"); run(5); calm(); } t.p.dish = dish;
   ready(); room(KITCHEN); run(.2); pick(MEAL + 4); run(.4); drag(1, 220, 30); run(.6); check(t.put_ == 0, "a thing let go elsewhere goes back"); down(120, 224); move(120, 160, .2); up(); check(t.where() == HOME, "cooking can be left"); calm();
   t.p.food = 20; cook((dish + 1) % 6); check(t.hand == FOOD, "a made meal is in the hand"); run(.3); shot("20-food"); was = t.p.food; down(120, 200); move(120, 172, .3); run(.5); up(); run(.3); shot("k-refused"); check(t.p.food <= was, "it refuses what is not its favourite"); calm(); t.p.food = 20; cook(dish); was = t.p.food; bite(); check(t.p.food > was + 15, "and eats its favourite"); shot("k-ate"); run(3); calm();
   // washing, toilet, medicine, bed
@@ -118,6 +120,7 @@ int main(int n, char **v) {
   shot("l-lego"); t.p.legoFor = 2000; run(1); shot("l-messy"); check(t.need() == MESSY, "bricks left out are a mess"); room(TOYBOX); run(.6); pick(LEGO_BOX); run(.3); check(t.where() == TIDYING, "tidying"); shot("l-tidy"); for (int i = 0; i < t.propCount() && t.where() == TIDYING; i++) { drag(i, 120, 180); if (i == 3) shot("l-tidy-2"); } check(!t.p.legoN, "all in the box"); calm();
   room(TOYBOX); run(.3); pick(ROCKS); run(.2); printf("     rocks: %d\n", bot(40, "rocks")); check(t.round().score > 2, "jumping can be played"); run(4); calm();
   }
+  if (part) check(!t.cutOff, "every sentence so far fits");
   // the places
   static const char *name[] = {"home", "park", "beach", "moon", "skate", "garden", "laser"}; int hurts = 0; bool pictured = false;
   for (int g = PARK; g <= LASER; g++) { if (!in(g <= MOON ? 2 : 3)) continue; bool met = false, alone = false, drawn = false; int best = 0;

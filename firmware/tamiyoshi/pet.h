@@ -259,7 +259,8 @@ private:
       if (soaped > 1300) { soaped = 0; hand = EMPTY; p.dirt = 0; p.poop = 0; p.energy = clamp(p.energy - 5); p.anger = fmaxf(0, p.anger - 20); play(HAPPY, 2000); flash(L("איזה כיף, אני נקי!", "Yay, I'm clean!")); react(CLEANED); dirtySave = true; } return;
     }
     if (hand == FOOD) {
-      if (hyp(handX - midX * 3, handY - (midY + size * .3f) * 3) < 34 && now - biteAt > 330) { if (!p.place && meal != p.dish) { hand = EMPTY; refuseMeal(); return; } biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
+      if (hyp(handX - midX * 3, handY - (midY + size * .3f) * 3) < 34 && now - biteAt > 330) { if (mess >= 2) { hand = EMPTY; p.fun = clamp(p.fun - 3); p.anger = clamp(p.anger + 5); dirtySave = true; play(REFUSE, 1500); snprintf(buf, sizeof buf, L("איכס! %s", "Yuck! %s"), L(flaw.he, flaw.en)); flash(buf, 4000); return; }
+        if (!p.place && meal != p.dish) { hand = EMPTY; refuseMeal(); return; } biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
     } else if (hyp(handX / 3 - midX, handY / 3 - midY) < size * .85f) { near_ += dt; if (near_ > .45f) { hand = EMPTY; heal(); } }
     else near_ = 0;
   }
@@ -384,7 +385,7 @@ private:
     if ((a == A_PLAY || a == A_OUT) && p.sick) { refuse(L("כואב לי. קודם תרופה.", "I feel ill. Medicine first.")); return; }
     if ((a == A_PLAY || a == A_OUT) && p.energy < 8) { refuse(L("אין לי כוח. קודם לישון.", "I'm worn out. Sleep first.")); return; }
     switch (a) {
-      case A_FEED: if (!p.place) { openCards(MEALS); break; } meal = p.dish; hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
+      case A_FEED: if (!p.place) { openCards(MEALS); break; } meal = p.dish; mess = 1; hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
       case A_PLAY: if (p.place) start(p.place); else openCards(GAMES); break;
       case A_OUT: openCards(PLACES); break;
       case A_TIDY: if (p.legoN) startTidying(); else refuse(L("אין מה לסדר.", "Nothing to tidy.")); break;
@@ -407,7 +408,7 @@ private:
   void feed() {
     bool over = p.food > 85;
     p.food = clamp(p.food + 25); p.poopIn -= .4f * H; p.dirt = clamp(p.dirt + 3); play(EAT, 1500); dirtySave = true;
-    if (!over) { p.energy = clamp(p.energy + 8); flash(L("טעים!", "Yummy!")); react(FED); return; }
+    if (!over) { p.energy = clamp(p.energy + 8); if (!mess) p.fun = clamp(p.fun + 5); flash(mess ? L("טעים!", "Yummy!") : L("מושלם! ממש טעים!", "Perfect! So yummy!")); react(FED); return; }
     p.stuffed++; flash(L("אוף, אכלתי יותר מדי.", "Oof, I ate too much.")); if (p.stuffed >= 3) ill(L("אכלתי יותר מדי וכואבת לי הבטן.", "I ate too much. My tummy hurts."));
   }
   void finish() {
@@ -633,7 +634,7 @@ private:
   void bigBody(uint8_t kind, uint32_t t) {
     float R = size, s = (now - animAt) / 1000.f; bool sleep = p.asleep, ouch = anim == HEAL && s < 1.6f, sickly = !ouch && (p.sick || p.health < 45) && alive();
     bool soft = feel == PETTED || feel == HUGGED, joy = !sleep && (anim == HAPPY || anim == TREAT || feel == TICKLED || feel == BELLY || (anim == HEAL && !bad && !ouch));
-    int mad = alive() && !joy && !soft && !sleep ? temper() : 0; Need w = alive() ? need() : IDLE; bool low = w != IDLE && !joy && !soft && !sleep;
+    int mad = alive() && !joy && !soft && !sleep ? temper() : 0; Need w = alive() ? need() : IDLE; bool low = (w != IDLE || anim == REFUSE) && !joy && !soft && !sleep;
     float cx = midX, cy = midY, breath = sinf(t / (sleep ? 900.f : 520.f)) * .6f, rx = R + breath * .5f, ry = R * .9f + breath;
     if (joy) cy -= fabsf(sinf(t / 110.f)) * 2.5f;
     if (feel == TICKLED) cx += sinf(t / 35.f) * 1.3f;

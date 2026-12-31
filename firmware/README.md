@@ -22,7 +22,7 @@ The screen is the pet's body: it fills the glass, looks at your finger, and lean
 
 | Room | What to do |
 | --- | --- |
-| Kitchen | Every dish is made in its own way: stretch, top and bake a pizza, fill a pita, roll and slice sushi, toss pancakes, stir soup, chop a salad. Then bring it to its mouth. It only eats its favourite. |
+| Kitchen | Every dish is made in its own way: stretch, top and bake a pizza, fill a pita, roll and slice sushi, toss pancakes, stir soup, chop a salad. Watch out: burn it, spill it, squash it or pour too much and it is spoiled. Then bring it to its mouth. It only eats its favourite. |
 | Toys | Bricks or jumping. What it builds stays on the floor until you drag the bricks into the box. |
 | Bathroom | Drag it to the toilet, or drag the sponge to it and scrub. |
 | Bedroom | Drag it to bed. |
