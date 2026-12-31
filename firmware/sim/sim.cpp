@@ -82,19 +82,20 @@ static void sentences() { // every sentence there is, on the smallest and the la
   for (int e = 0; e < 2; e++) { t.english = e; int was = t.cutOff;
     auto one = [&](const Line &l) { const char *q = e ? l.en : l.he; if (!q) return; t.msg = nullptr; t.flash(q); t.screen = HOME; int before = t.cutOff; t.frame(clk += 1); if (t.cutOff > before) printf("  too long: %s\n", q); };
     for (auto &r : TRAITS) for (auto &l : r) one(l); for (auto &r : RANTS) for (auto &m : r) for (auto &l : m) one(l);
-    for (int a = 0; a < DISH_COUNT; a++) for (int b = 0; b < DISH_COUNT; b++) if (a != b) { t.meal = a; t.p.dish = b; t.refuseMeal(); int before = t.cutOff; t.frame(clk += 1); if (t.cutOff > before) printf("  too long: %s\n", t.buf); }
+    for (int a = 0; a < DISH_COUNT; a++) for (int b = 0; b < DISH_COUNT; b++) if (a != b) { t.meal = a; t.p.dish = b; t.p.found = b % 2; t.p.tried = rnd(); t.refuseMeal(); int before = t.cutOff; t.frame(clk += 1); if (t.cutOff > before) printf("  too long: %s\n", t.buf); }
+    for (int a = 0; a < DISH_COUNT; a++) { t.meal = t.p.dish = a; t.p.found = false; t.p.food = 20; t.feed(); t.frame(clk += 1); if (t.cutOff > was) printf("  too long: %s\n", t.buf); }
     check(t.cutOff == was, e ? "every English sentence fits" : "every Hebrew sentence fits"); }
 }
 static int part = 0; // 0 plays everything; 1 to 4 play one part, so they can run side by side
 static bool in(int i) { return !part || part == i; }
-static void grownPet() { if (!part) return; t.p.stage = CHILD; t.p.kind = CAT; t.p.age = 2 * H; t.p.traits = 31; t.p.dishAsked = true; t.p.dish = 0; ready(); run(3); }
+static void grownPet() { if (!part) return; t.p.stage = CHILD; t.p.kind = CAT; t.p.age = 2 * H; t.p.traits = 31; t.p.found = true; t.p.dish = 0; ready(); run(3); }
 int main(int n, char **v) {
   setbuf(stdout, nullptr); dir = v[1]; t.rnd32 = rnd; if (n > 3 && !strcmp(v[2], "random")) return randomly(atoi(v[3])); bool he = n > 2 && !strcmp(v[2], "he"); if (he) t.english = false; if (n > 3) part = atoi(v[3]);
   t.begin(nullptr, 0); int dish = 0; float was = 0; if (!in(1)) grownPet(); else {
   run(1); shot("01-chick"); down(180, 120); move(60, 120, .2); up(); run(1); check(t.p.kind == CAT && t.p.stage == CHOOSE, "a swipe shows the next animal"); tap(120, 140); run(1); check(t.p.stage == EGG && t.p.kind == CAT, "a tap picks it"); shot("04-egg");
   down(80, 150); for (int i = 0; i < 16 && t.p.stage == EGG; i++) { move(160, 150, .4); move(80, 150, .4); } check(t.p.stage == BABY, "rubbing hatches the egg"); run(.4); shot("06-hatch"); up(); run(2.5);
   check(t.where() == TRAITING, "a new pet asks what it is like"); shot("t-1"); down(120, 130); move(175, 130, .2); shot("t-2-yes"); up(); run(.1); check(t.picked != 0, "right is yes"); uint16_t had = t.picked; int at = t.traitNow(); flick(120, 130, -60, 0); check(t.picked == had && t.traitNow() != at, "left is no"); shot("t-3");
-  for (int i = 0; i < 4; i++) { flick(120, 130, 60, 0); run(.1); } check(Tamiyoshi::countBits(t.p.traits) == 5, "five traits"); run(3); check(t.where() == CARDS, "then its favourite food"); shot("t-4-dish"); dish = t.card() - MEAL; tap(120, 120); run(.4); shot("t-5"); check(t.p.dishAsked && t.p.dish == dish, "the favourite is kept");
+  for (int i = 0; i < 4; i++) { flick(120, 130, 60, 0); run(.1); } check(Tamiyoshi::countBits(t.p.traits) == 5, "five traits"); run(3); shot("t-5"); check(t.where() == HOME && !t.p.found, "its favourite food is a secret"); dish = t.p.dish;
   calm(); run(2); shot("07-idle"); check(!t.roaming(), "it fills the screen by default");
   down(120, 60); move(120, 110, .6); move(120, 60, .6); move(120, 110, .6); check(t.feels() == PETTED, "slow strokes are petting"); calm();
   down(90, 170); for (int i = 0; i < 6; i++) { move(150, 170, .12); move(90, 170, .12); } check(t.feels() == TICKLED, "quick rubbing tickles"); calm();
@@ -107,6 +108,11 @@ int main(int n, char **v) {
   for (int m = 0; m < 6; m++) { ready(); cook(m, true); check(t.hand == FOOD && t.meal == m && !t.mess, DISHES[m].en); run(16); calm(); }
   for (int m = 0; m < 6; m++) { ready(); t.p.dish = m; t.p.food = 40; cook(m, true, true); char b[20]; snprintf(b, 20, "kx-%d-hand", m); run(.2); shot(b); check(t.hand == FOOD && t.mess >= 2, "it can be spoiled"); down(120, 200); move(120, 172, .3); run(.6); up(); run(.2); snprintf(b, 20, "kx-%d-yuck", m); shot(b); check(t.p.food <= 40 && t.anim == REFUSE, "and is not eaten"); run(5); calm(); } t.p.dish = dish;
   ready(); room(KITCHEN); run(.2); pick(MEAL + 4); run(.4); drag(1, 220, 30); run(.6); check(t.put_ == 0, "a thing let go elsewhere goes back"); down(120, 224); move(120, 160, .2); up(); check(t.where() == HOME, "cooking can be left"); calm();
+  { // finding the favourite by trying
+    t.p.found = false; t.p.tried = 0; t.p.dish = dish; t.p.food = 20; run(1); shot("f-hungry"); down(120, 14); move(120, 70, .2); up(); run(.1); shot("f-mirror"); tap(120, 120); run(.3);
+    int tries = 0; for (int m = (dish + 1) % 6; !t.p.found && tries < 7; m = (m + 1) % 6) { ready(); t.p.food = 20; cook(m); bite(); tries++; if (tries == 1) { shot("f-nope"); check(t.p.tried == 1 << m && t.p.food < 25, "a wrong guess is remembered"); run(4); ready(); t.p.food = 20; cook(m); bite(); shot("f-again"); room(KITCHEN); run(.2); while (t.card() != MEAL + m) { flick(170, 120, -90, 0); run(.6); } shot("f-card"); down(120, 224); run(41); up(); } if (t.p.found) { check(m == dish && tries == 6, "the favourite is found by trying"); shot("f-found"); } run(5); calm(); }
+    check(t.p.found, "found"); room(KITCHEN); run(.2); while (t.card() != MEAL + dish) { flick(170, 120, -90, 0); run(.6); } shot("f-card-found"); run(41); calm(); down(120, 14); move(120, 70, .2); up(); run(.1); shot("f-mirror-found"); tap(120, 120); run(.3);
+    Pet old = t.p; old.secret = false; Tamiyoshi *u = new Tamiyoshi; u->rnd32 = rnd; u->begin(&old, clk); check(u->p.dish != old.dish && u->p.dish < DISH_COUNT && !u->p.found && u->p.traits == old.traits, "an older pet gets a new secret and keeps the rest"); delete u; }
   t.p.food = 20; cook((dish + 1) % 6); check(t.hand == FOOD, "a made meal is in the hand"); run(.3); shot("20-food"); was = t.p.food; down(120, 200); move(120, 172, .3); run(.5); up(); run(.3); shot("k-refused"); check(t.p.food <= was, "it refuses what is not its favourite"); calm(); t.p.food = 20; cook(dish); was = t.p.food; bite(); check(t.p.food > was + 15, "and eats its favourite"); shot("k-ate"); run(3); calm();
   // washing, toilet, medicine, bed
   t.p.dirt = 85; t.p.poop = 2; run(1); check(room(BATHROOM), "bathroom"); run(.2); shot("b-bath"); drag(1, 100, 150); check(t.hand == SPONGE, "the sponge onto the pet"); down(120, 200); for (int i = 0; i < 40 && t.hand == SPONGE; i++) { move(160, 90 + i % 5 * 18, .2); move(80, 100 + i % 5 * 18, .2); if (i == 2) shot("b-foam"); } up(); check(t.p.dirt < 1 && !t.p.poop, "washed"); calm();
@@ -132,7 +138,7 @@ int main(int n, char **v) {
   if (part != 1 && part != 4) check(hurts > 1, "falls end in hospital, cures end them");
   if (in(4)) {
   for (int g = PARK; g <= LASER; g++) { t.start(g); run(3.4); check(!t.round().over, "there is time to read what to do"); run(g == LASER ? 1.2 : .3); shot((std::string("v-") + name[g]).c_str()); run(1.2); shot((std::string("v-") + name[g] + "-2").c_str()); t.game.on = false; t.anim = NONE; t.msg = nullptr; t.p.wardN = 0; calm(); } // what a player sees before touching
-  room(OUTSIDE); run(.3); pick(PARK); run(6); t.p.food = 30; pull(); run(.3); shot("c-lunch"); pick(LUNCH); was = t.p.food; run(.2); bite(); check(t.p.food > was + 15, "a packed lunch"); calm(); pull(); pick(INDOORS); run(5); calm();
+  room(OUTSIDE); run(.3); pick(PARK); run(6); t.p.food = 30; pull(); run(.3); shot("c-lunch"); pick(LUNCH); was = t.p.food; run(.4); shot("f-apple"); bite(); check(t.p.food > was + 15, "a packed lunch"); calm(); pull(); pick(INDOORS); run(5); calm();
   for (int k = 0; k < 3; k++) { t.p.kind = k; t.p.stage = ADULT; t.p.age = 80 * H; t.p.crown = true; calm(); while ((clk / 1000) % 30 != 20) run(.5); shot(k == 0 ? "38-chick" : k == 1 ? "39-cat" : "40-rabbit"); }
   sentences(); t.english = !he; calm();
   t.p.energy = 0; t.p.asleep = false; t.speedup = 600; run(20); t.speedup = 1; check(t.p.stage == GONE && t.p.cause == 2, "three hours with no energy is the end"); run(1); shot("44-gone"); tap(120, 120); check(t.p.stage == GONE, "a tap does not start again"); down(80, 150); for (int i = 0; i < 6 && t.p.stage == GONE; i++) { move(160, 150, .3); move(80, 150, .3); } up(); check(t.p.stage == CHOOSE, "stroking does");

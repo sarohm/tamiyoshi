@@ -47,7 +47,7 @@ struct Pet {
   float warmth, food, fun, energy, health, age, dirt, poopIn, holding, care, anger, stuffed;
   float awakeTired, spentFor, sleptFor, sadFor, placeFor, sinceOut;
   int32_t best[2];
-  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; // added later; moon and best above are only read from older saves
+  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; bool secret, found; uint8_t tried; // added later; moon, best and dishAsked above are only read from older saves
 };
 static const size_t OLD_SAVE = offsetof(Pet, place);
 
@@ -75,6 +75,7 @@ public:
     now = last = ms;
     if (saved && saved->magic == SAVE_MAGIC && saved->stage <= GONE && saved->kind <= RABBIT && saved->dish < DISH_COUNT) p = *saved;
     else fresh();
+    if (!p.secret && p.stage != CHOOSE) { p.dish = (p.dish + 1 + (int)(rnd() * (DISH_COUNT - 1)) % (DISH_COUNT - 1)) % DISH_COUNT; p.secret = true; p.found = false; p.tried = 0; dirtySave = true; } // a pet from before its favourite was a secret gets a new one
     if (p.moon) { p.moon = false; p.place = MOON; } if (p.place > LASER) p.place = INDOORS;
     if (p.best[0] || p.best[1]) { p.bests[ROCKS] = p.best[0]; p.bests[MOON] = p.best[1]; p.best[0] = p.best[1] = 0; }
   }
@@ -175,7 +176,7 @@ private:
   void fresh() {
     memset(&p, 0, sizeof p); p.magic = SAVE_MAGIC; p.stage = CHOOSE;
     p.food = 55; p.fun = 50; p.energy = 85; p.health = 100; p.poopIn = .5f * H; p.care = 70;
-    p.dish = (uint8_t)(rnd() * DISH_COUNT) % DISH_COUNT; anim = NONE; msg = later = nullptr; screen = HOME; hand = EMPTY; game.on = false; propN = 0; rubbed = 0;
+    p.dish = (uint8_t)(rnd() * DISH_COUNT) % DISH_COUNT; p.secret = true; anim = NONE; msg = later = nullptr; screen = HOME; hand = EMPTY; game.on = false; propN = 0; rubbed = 0;
   }
   void warm(float n) { p.warmth += n; play(SHAKE, 500); flash(p.warmth > 60 ? L("משהו זז בפנים!", "Something moved inside!") : L("הביצה זזה קצת.", "The egg moved a little.")); }
   void sense(Feel f, uint32_t ms) { feel = f; feelUntil = now + ms; }
@@ -260,12 +261,16 @@ private:
     }
     if (hand == FOOD) {
       if (hyp(handX - midX * 3, handY - (midY + size * .3f) * 3) < 34 && now - biteAt > 330) { if (mess >= 2) { hand = EMPTY; p.fun = clamp(p.fun - 3); p.anger = clamp(p.anger + 5); dirtySave = true; play(REFUSE, 1500); snprintf(buf, sizeof buf, L("איכס! %s", "Yuck! %s"), L(flaw.he, flaw.en)); flash(buf, 4000); return; }
-        if (!p.place && meal != p.dish) { hand = EMPTY; refuseMeal(); return; } biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
+        if (meal != APPLE && meal != p.dish) { hand = EMPTY; refuseMeal(); return; } biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
     } else if (hyp(handX / 3 - midX, handY / 3 - midY) < size * .85f) { near_ += dt; if (near_ > .45f) { hand = EMPTY; heal(); } }
     else near_ = 0;
   }
   float soaped = 0, soapX = 0, soapY = 0;
   void refuseMeal() { // it won't touch it, and is as hungry as before
+    if (!p.found) { // still a guessing game: no hard feelings
+      bool again = p.tried >> meal & 1; p.tried |= 1 << meal; p.anger = clamp(p.anger + (again ? 10 : 3)); dirtySave = true; play(REFUSE, 1500);
+      snprintf(buf, sizeof buf, again ? L("%s? כבר ניסינו את זה!", "%s? We tried that already!") : L("%s? לא. תנסה משהו אחר!", "%s? Nope. Try something else!"), menuName(meal)); flash(buf, 4500); return;
+    }
     p.anger = clamp(p.anger + 15); p.fun = clamp(p.fun - 3); dirtySave = true; play(REFUSE, 1500); snprintf(buf, sizeof buf, L("%s? אני אוהב רק %s!", "%s? I only like %s!"), menuName(meal), L(DISHES[p.dish].name, DISHES[p.dish].en)); flash(buf, 4500);
   }
   bool talking() const { return msg || p.stage <= EGG || (calling() && !hand && (now - wishAt) % 20000 < 5000); }
@@ -385,7 +390,7 @@ private:
     if ((a == A_PLAY || a == A_OUT) && p.sick) { refuse(L("כואב לי. קודם תרופה.", "I feel ill. Medicine first.")); return; }
     if ((a == A_PLAY || a == A_OUT) && p.energy < 8) { refuse(L("אין לי כוח. קודם לישון.", "I'm worn out. Sleep first.")); return; }
     switch (a) {
-      case A_FEED: if (!p.place) { openCards(MEALS); break; } meal = p.dish; mess = 1; hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
+      case A_FEED: if (!p.place) { openCards(MEALS); break; } meal = APPLE; mess = 1; hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
       case A_PLAY: if (p.place) start(p.place); else openCards(GAMES); break;
       case A_OUT: openCards(PLACES); break;
       case A_TIDY: if (p.legoN) startTidying(); else refuse(L("אין מה לסדר.", "Nothing to tidy.")); break;
@@ -408,6 +413,9 @@ private:
   void feed() {
     bool over = p.food > 85;
     p.food = clamp(p.food + 25); p.poopIn -= .4f * H; p.dirt = clamp(p.dirt + 3); play(EAT, 1500); dirtySave = true;
+    if (meal == p.dish && !p.found) { // found it
+      p.found = true; p.fun = clamp(p.fun + 20); p.anger = 0; p.energy = clamp(p.energy + 8); play(HAPPY, 3500); snprintf(buf, sizeof buf, L("%s! זה המאכל שאני הכי אוהב!", "%s! That's my favourite!"), menuName(meal)); flash(buf, 4500); return;
+    }
     if (!over) { p.energy = clamp(p.energy + 8); if (!mess) p.fun = clamp(p.fun + 5); flash(mess ? L("טעים!", "Yummy!") : L("מושלם! ממש טעים!", "Perfect! So yummy!")); react(FED); return; }
     p.stuffed++; flash(L("אוף, אכלתי יותר מדי.", "Oof, I ate too much.")); if (p.stuffed >= 3) ill(L("אכלתי יותר מדי וכואבת לי הבטן.", "I ate too much. My tummy hurts."));
   }
@@ -515,7 +523,7 @@ private:
       case SICK: return L("כואב לי. אפשר תרופה?", "I feel ill. Medicine, please?");
       case SAD: return L("אני ממש עצוב... תשחק איתי?", "I'm so sad... Play with me?");
       case TOILET_NEED: return L("אני צריך שירותים!", "I need the toilet!");
-      case HUNGRY: snprintf(buf, sizeof buf, L("בא לי %s!", "I want %s!"), L(DISHES[p.dish].name, DISHES[p.dish].en)); return buf;
+      case HUNGRY: if (p.place) return L("אני רעב!", "I'm hungry!"); if (!p.found) return p.tried ? L("אני עדיין רעב! מה עוד יש?", "Still hungry! What else is there?") : L("אני רעב! נחש מה אני אוהב!", "I'm hungry! Guess what I love!"); snprintf(buf, sizeof buf, L("בא לי %s!", "I want %s!"), L(DISHES[p.dish].name, DISHES[p.dish].en)); return buf;
       case DIRTY: return p.poop > 1 ? L("אפשר לנקות פה?", "Could you wipe that up?") : L("אני מלוכלך! תשפשף אותי.", "I'm dirty! Rub me clean.");
       case TIRED: return L("בא לי לישון!", "I want to sleep!");
       case BORED: return L("בא לי לשחק!", "I want to play!");
@@ -704,10 +712,12 @@ private:
       else { if (kind == RABBIT) { px(mx - 2, my + 1, 5, 5); px(mx - 1, my + 1, 3, 4, WHITE); px(mx, my + 1, 1, 4); } bow(mx - 3, my - 2, 3, 3); bow(mx + 3, my - 2, 3, 3); }
     }
   }
+  static constexpr int APPLE = 6; // the packed lunch: it likes that anywhere, and it gives nothing away
   void dish(int x, int y, int from, int s, int which) {
-    const Dish &d = DISHES[which]; int n = 0; while (d.art[n]) n++; int cut = from * n / 4;
+    static const Dish apple = {"תפוח", "apple", {"......#....", ".....#.##..", "..###.###..", ".#########.", ".##.######.", ".##.######.", ".#########.", "..#######..", "..###.###..", nullptr}};
+    const Dish &d = which < DISH_COUNT ? DISHES[which] : apple; int n = 0; while (d.art[n]) n++; int cut = from * n / 4;
     for (int pass = 0; pass < 2; pass++) for (int j = cut; j < n; j++) for (int i = 0; d.art[j][i]; i++) if (d.art[j][i] == '#') {
-      int a = x - 5 * s - s / 2 + i * s, b = y - n * s / 2 + j * s; if (pass) dot(a, b, s, s, BROWN); else dot(a - 4, b - 4, s + 8, s + 8, WHITE);
+      int a = x - 5 * s - s / 2 + i * s, b = y - n * s / 2 + j * s; if (pass) dot(a, b, s, s, which == APPLE ? HEARTS : BROWN); else dot(a - 4, b - 4, s + 8, s + 8, WHITE);
     }
   }
   void drawBig() {

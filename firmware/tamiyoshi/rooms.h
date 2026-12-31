@@ -31,7 +31,7 @@
     leafing = false;
     if (far > 14) { cardTo = cardBase + (dx < -28 ? 1 : dx > 28 ? -1 : 0); return; }
     int c = cardNow(); screen = HOME;
-    if (c >= MEAL) { if (!p.dishAsked) { p.dish = c - MEAL; p.dishAsked = true; dirtySave = true; play(HAPPY, 1600); flash(L("זה המאכל שאני הכי אוהב!", "That's my favourite food!"), 3000); } else startCooking(c - MEAL); return; }
+    if (c >= MEAL) { startCooking(c - MEAL); return; }
     if (c == LUNCH) { press(A_FEED); return; }
     if (c >= KITCHEN) { static const Act does[] = {A_FEED, A_PLAY, A_TOILET, A_SLEEP, A_HEAL, A_OUT}; if (c == BATHROOM) startBath(); else press(does[c - KITCHEN]); return; }
     if (deck == GAMES) { if (c == LEGO_BOX) press(A_TIDY); else if (c == BRICKS && p.legoN >= 2) { play(NO, 900); flash(L("אין מקום לעוד לגו. קודם לסדר.", "No room for more bricks. Tidy up first."), 4000); } else start(c); return; }
@@ -74,14 +74,14 @@
   }
   void sceneFrame(float dt) {
     if (p.stage >= BABY && alive() && !anim && !game.on && !p.asleep && !p.wardN && screen == HOME && !hand) {
-      if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; } else if (!p.dishAsked) { openCards(MEALS); }
+      if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; }
     }
     if (inWard() && propN != 6) { enter(HOME); static const uint8_t at[6][2] = {{30, 118}, {44, 168}, {88, 204}, {152, 204}, {196, 168}, {210, 118}}; for (int i = 0; i < 6; i++) prop(i, at[i][0], at[i][1]); }
     if (screen == COOKING && !anim) simmer(dt);
     if (screen == COOKING && serveAt && now >= serveAt) { serveAt = 0; hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = held; roamAt = now; flash(mess >= 2 ? L("אמ... מה זה?", "Um... what is that?") : L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); }
     if (screen == CARDS && !leafing) cardPos += (cardTo - cardPos) * fminf(1, dt * 12);
     for (int i = 0; i < propN; i++) if (i != held_ && !props[i].used) { float q = fminf(1, dt * 9); props[i].x += (props[i].hx - props[i].x) * q; props[i].y += (props[i].hy - props[i].y) * q; }
-    bool must = screen == TRAITING || (screen == CARDS && deck == MEALS && !p.dishAsked); // a new pet waits for these answers
+    bool must = screen == TRAITING; // a new pet waits for these answers
     if (screen != HOME && !must && now - touched > (screen == MIRROR ? 8000 : 40000)) screen = HOME;
   }
 
@@ -127,7 +127,7 @@
     if (countBits(picked) >= 5) { settleTraits(); return; }
     do traitAt = (traitAt + 1) % TRAIT_COUNT; while (picked >> traitAt & 1);
   }
-  void settleTraits() { while (countBits(picked) < 5) picked |= 1 << (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; p.traits = picked; dirtySave = true; screen = HOME; play(HAPPY, 2200); flash(L("זה האופי שלי!", "That's just like me!"), 2200); }
+  void settleTraits() { while (countBits(picked) < 5) picked |= 1 << (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; p.traits = picked; dirtySave = true; screen = HOME; play(HAPPY, 2200); flash(L("זה האופי שלי!", "That's just like me!"), 2200); afterwards(L("ונחש מה אני אוהב לאכול!", "Now guess what I love to eat!"), 2200); }
   // One of its traits comments on what was just done, but not every time.
   void react(Sit s) { if (!p.traits || (s >= FED && rnd() < .5f)) return; reactAt = now + 2600; reactTo = s; }
   uint32_t reactAt = 0, chatAt = 0; Sit reactTo = IDLE_;
@@ -189,9 +189,10 @@
     for (int q = 0; q < 2; q++) {
       int at = lroundf((q - part) * 240), c = o[((base + q) % n + n) % n]; clipL = at < 0 ? 0 : at; clipR = at + 240 > 240 ? 240 : at + 240; if (clipL >= clipR) continue;
       k = 3; ox = 24 + at; oy = 66; const int f = 38; Look me = self(); me.stage = p.stage == BABY ? BABY : CHILD; me.crown = false; me.happy = true; me.sick = me.asleep = false; int x = 28, ground = f; bool show = true;
-      if (c >= MEAL) { const Dish &d = DISHES[c - MEAL]; oval(32, 26, 26, 6, INK); oval(32, 25, 25, 5, WHITE); sticker(d.art, 120 + at, 112, 7, SHADE); show = false; }
+      if (c >= MEAL) { const Dish &d = DISHES[c - MEAL]; oval(32, 26, 26, 6, INK); oval(32, 25, 25, 5, WHITE); sticker(d.art, 120 + at, 112, 7, SHADE); show = false; int i = c - MEAL; // what is known about it so far
+        if (p.found && i == p.dish) { int was = ox; ox = at; oy = 0; heart(60, 46, HEARTS); ox = was; oy = 66; } else if (!p.found && p.tried >> i & 1) for (int j = -4; j <= 4; j++) { dot(188 + at + j * 3, 150 + j * 3, 5, 5, HEARTS); dot(188 + at + j * 3, 150 - j * 3, 5, 5, HEARTS); } }
       else if (c == KITCHEN) { kitchen(f); x = 30; }
-      else if (c == LUNCH) { px(-8, f, 80, 1, MID); dish(168 + at, 158, 0, 5, p.dish); }
+      else if (c == LUNCH) { px(-8, f, 80, 1, MID); dish(168 + at, 158, 0, 5, APPLE); }
       else if (c == TOYBOX) { living(f); bricksAt(46, f); x = 24; } else if (c == BATHROOM) { bath(f); toilet(46, 29); px(-8, f, 80, 1, MID); x = 20; }
       else if (c == BEDROOM) { bedroom(false); px(-8, f, 80, 1, MID); show = false; Look l = me; l.asleep = true; body(36, 30, l, now); }
       else if (c == CABINET) { px(-8, f, 80, 1, MID); box(36, 6, 24, 20); px(46, 9, 4, 14, HEARTS); px(41, 14, 14, 4, HEARTS); syringe(36, 32, 0); x = 18; me.sick = true; me.happy = false; }
@@ -202,7 +203,7 @@
       if (show) body(x, ground, me, now); label(cardName(c), 120 + at, 26, 3, TEXT);
     }
     clipL = 0; clipR = 240;
-    if (deck == MEALS && !p.dishAsked) label(L("מה אני הכי אוהב?", "My favourite food?"), 120, 54, 2, TEXT);
+    if (deck == MEALS && !p.found) label(L("מה אני הכי אוהב?", "What do I love?"), 120, 54, 2, TEXT);
     for (int i = 0; i < 4; i++) { dot(5 + i * 2, 120 - i * 3, 3, 1 + i * 6, TEXT); dot(232 - i * 2, 120 - i * 3, 3, 1 + i * 6, TEXT); }
     int here = ((int)lroundf(cardPos) % n + n) % n; for (int i = 0; i < n; i++) disc(120 + lroundf((i - (n - 1) / 2.f) * 13), 212, i == here ? 5 : 3, i == here ? TEXT : MID);
   }
@@ -216,7 +217,7 @@
       dot(bx, y + 3, 80, 16, INK); dot(bx + 3, y + 6, 74, 10, WHITE); int w = lroundf(v[i] * .74f); if (v[i] >= 25 || (now / 400) % 2) dot(english ? bx + 3 : bx + 77 - w, y + 6, w, 10, v[i] < 25 ? HEARTS : i == 0 ? SHADE : i == 1 ? BLUSH : i == 2 ? GOLD : MID);
     }
     char s[60]; int d = p.age / 86400; if (d) snprintf(s, sizeof s, L("ימים ביחד: %d", "Days together: %d"), d); else snprintf(s, sizeof s, L("שעות ביחד: %d", "Hours together: %d"), (int)(p.age / H)); label(s, 120, 172, 2, INK);
-    heart(38, 65, HEARTS);
+    snprintf(s, sizeof s, L("אוהב: %s", "Loves: %s"), p.found ? menuName(p.dish) : "???"); label(s, 120, 192, 2, HEARTS);
   }
   void drawTraiting() {
     float dx = held ? fx - startX : 0; int yes = dx > 34, no = dx < -34; k = 3; ox = oy = 0; bigBody(p.kind, now);

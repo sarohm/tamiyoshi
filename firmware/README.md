@@ -14,7 +14,7 @@ Tamalulli is the pocket version of [Tamiyoshi](../README.md), for the Waveshare 
 
 The screen is the pet's body: it fills the glass, looks at your finger, and leans when you tilt it. Its room only shows now and then. Colours follow its mood. There are no buttons.
 
-**A new pet.** Swipe to pick an animal, tap to choose it, then rub the egg to warm it. Traits go by: swipe right for yes and left for no, until it has five, or shake for a surprise. Then pick its favourite food.
+**A new pet.** Swipe to pick an animal, tap to choose it, then rub the egg to warm it. Traits go by: swipe right for yes and left for no, until it has five, or shake for a surprise. Its favourite food is a secret: cook and try until you find it.
 
 **The pet.** Stroke it to calm it, rub quickly to tickle it, hold it for a hug. Tap its nose, eyes, belly or head for different answers. Too much poking annoys it, and shaking makes it dizzy.
 
@@ -22,7 +22,7 @@ The screen is the pet's body: it fills the glass, looks at your finger, and lean
 
 | Room | What to do |
 | --- | --- |
-| Kitchen | Every dish is made in its own way: stretch, top and bake a pizza, fill a pita, roll and slice sushi, toss pancakes, stir soup, chop a salad. Watch out: burn it, spill it, squash it or pour too much and it is spoiled. Then bring it to its mouth. It only eats its favourite. |
+| Kitchen | Every dish is made in its own way: stretch, top and bake a pizza, fill a pita, roll and slice sushi, toss pancakes, stir soup, chop a salad. Watch out: burn it, spill it, squash it or pour too much and it is spoiled. Then bring it to its mouth. It only eats its favourite, and the menu remembers what you have tried. |
 | Toys | Bricks or jumping. What it builds stays on the floor until you drag the bricks into the box. |
 | Bathroom | Drag it to the toilet, or drag the sponge to it and scrub. |
 | Bedroom | Drag it to bed. |
