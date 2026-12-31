@@ -1,4 +1,4 @@
-// Tamiyoshi for a round 240x240 touch screen. Everything here is plain C++ with no hardware
+// Tamalulli, the pocket Tamiyoshi, for a round 240x240 touch screen. Everything here is plain C++ with no hardware
 // calls, so the same file runs on the board (tamiyoshi.ino) and on a computer (../sim/sim.cpp).
 // The life rules and the drawings follow ../../app.js.
 #pragma once
@@ -294,7 +294,7 @@ private:
   void ill(const char *why) { if (p.sick) return; p.sick = true; p.health = fminf(p.health, 60); flash(why, 6000); }
   void step(float dt) {
     if (p.stage == GONE || p.stage == CHOOSE) return;
-    if (p.stage == EGG) { p.warmth += dt * 100 / 60; if (p.warmth >= 100) { p.stage = BABY; play(HATCH, 1800); flash(L("היי! אני טמיושי!", "Hi! I'm Tamiyoshi!"), 4000); dirtySave = true; } return; }
+    if (p.stage == EGG) { p.warmth += dt * 100 / 60; if (p.warmth >= 100) { p.stage = BABY; play(HATCH, 1800); flash(L("היי! אני טמלולי!", "Hi! I'm Tamalulli!"), 4000); dirtySave = true; } return; }
     p.age += dt;
     bool wish = !p.asleep && need() != IDLE;
     p.anger = clamp(p.anger + (wish ? dt * 100 / 1800 : -dt * 100 / 90));
@@ -498,7 +498,7 @@ private:
     if (p.stage == GONE) {
       const char *why[] = {"", L(" מעצב", " of sadness"), L(" כי נגמרה לו האנרגיה", " of exhaustion")};
       if (now / 5000 % 2) snprintf(buf, sizeof buf, L("חיינו יחד %d ימים ו-%d שעות.", "We had %d days and %d hours."), (int)(p.age / 86400), (int)fmodf(p.age / H, 24));
-      else snprintf(buf, sizeof buf, L("טמיושי מת%s.", "Tamiyoshi died%s."), why[p.cause % 3]);
+      else snprintf(buf, sizeof buf, L("טמלולי מת%s.", "Tamalulli died%s."), why[p.cause % 3]);
       return buf;
     }
     if (msg) return msg;

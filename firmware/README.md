@@ -1,6 +1,6 @@
-# Tamiyoshi on a round screen
+# Tamalulli · טמלולי
 
-A pocket version of the pet for the Waveshare **ESP32-S3-Touch-LCD-1.28** (240×240 round touch screen, motion sensor). It needs no internet and no extra libraries.
+Tamalulli is the pocket version of [Tamiyoshi](../README.md), for the Waveshare **ESP32-S3-Touch-LCD-1.28** (240×240 round touch screen, motion sensor). It needs no internet and no extra libraries.
 
 - `tamiyoshi/pet.h`: the pet itself, its life rules and its drawings, in plain C++ with no hardware calls.
 - `tamiyoshi/tamiyoshi.ino`: screen, touch, motion sensor and saving.
