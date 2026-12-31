@@ -88,14 +88,19 @@ static void sentences() { // every sentence there is, on the smallest and the la
 }
 static int part = 0; // 0 plays everything; 1 to 4 play one part, so they can run side by side
 static bool in(int i) { return !part || part == i; }
-static void grownPet() { if (!part) return; t.p.stage = CHILD; t.p.kind = CAT; t.p.age = 2 * H; t.p.traits = 31; t.p.found = true; t.p.dish = 0; ready(); run(3); }
+static void grownPet() { if (!part) return; t.p.stage = CHILD; t.p.kind = CAT; t.p.age = 2 * H; t.p.traits = 31; t.p.found = true; t.p.dish = 0; strcpy(t.p.name, t.english ? "Tamalulli" : "טמלולי"); ready(); run(3); }
 int main(int n, char **v) {
   setbuf(stdout, nullptr); dir = v[1]; t.rnd32 = rnd; if (n > 3 && !strcmp(v[2], "random")) return randomly(atoi(v[3])); bool he = n > 2 && !strcmp(v[2], "he"); if (he) t.english = false; if (n > 3) part = atoi(v[3]);
   t.begin(nullptr, 0); int dish = 0; float was = 0; if (!in(1)) grownPet(); else {
   run(1); shot("01-chick"); down(180, 120); move(60, 120, .2); up(); run(1); check(t.p.kind == CAT && t.p.stage == CHOOSE, "a swipe shows the next animal"); tap(120, 140); run(1); check(t.p.stage == EGG && t.p.kind == CAT, "a tap picks it"); shot("04-egg");
   down(80, 150); for (int i = 0; i < 16 && t.p.stage == EGG; i++) { move(160, 150, .4); move(80, 150, .4); } check(t.p.stage == BABY, "rubbing hatches the egg"); run(.4); shot("06-hatch"); up(); run(2.5);
   check(t.where() == TRAITING, "a new pet asks what it is like"); shot("t-1"); down(120, 130); move(175, 130, .2); shot("t-2-yes"); up(); run(.1); check(t.picked != 0, "right is yes"); uint16_t had = t.picked; int at = t.traitNow(); flick(120, 130, -60, 0); check(t.picked == had && t.traitNow() != at, "left is no"); shot("t-3");
-  for (int i = 0; i < 4; i++) { flick(120, 130, 60, 0); run(.1); } check(Tamiyoshi::countBits(t.p.traits) == 5, "five traits"); run(3); shot("t-5"); check(t.where() == HOME && !t.p.found, "its favourite food is a secret"); dish = t.p.dish;
+  for (int i = 0; i < 4; i++) { flick(120, 130, 60, 0); run(.1); } check(Tamiyoshi::countBits(t.p.traits) == 5, "five traits"); run(3); check(t.where() == NAMING, "then its name"); shot("n-1");
+  { down(196, 60); for (int i = 0; i < 12; i++) { float a = -.7f + i * .15f; move(120 + cosf(a) * 104, 120 + sinf(a) * 104, .06); if (i == 5) shot("n-2-turn"); } up(); run(.5); check(t.atTop() != 0, "the wheel turns with the finger");
+    int want[] = {he ? 21 : 19, 0, he ? 12 : 12}; for (int w : want) { int n = t.letters(), off = ((w - t.atTop()) % n + n) % n; float a = off * 2 * M_PI / n - M_PI / 2; tap(120 + cosf(a) * 106, 120 + sinf(a) * 106); run(.6); check(t.atTop() == w, "a touched letter comes to the top"); tap(120, 130); run(.3); }
+    shot("n-3"); tap(120, 130); check(t.spelledN == 4, "a touch adds a letter"); flick(120, 130, -50, 0); check(t.spelledN == 3, "a swipe aside erases"); for (int i = 0; i < 9; i++) tap(120, 130); check(t.spelledN == 8, "eight letters at most"); shot("n-4-long"); for (int i = 0; i < 5; i++) flick(120, 130, 50, 0); flick(120, 140, 0, -50); check(!strcmp(t.p.name, he ? "תאם" : "Tam") && t.where() == HOME, "a swipe up is done"); run(.4); shot("n-5"); run(3); }
+  shot("t-5"); check(t.where() == HOME && !t.p.found, "its favourite food is a secret");
+  down(120, 14); move(120, 70, .2); up(); run(.1); shot("n-6-mirror"); tap(120, 36); check(t.where() == NAMING, "the name can be changed"); flick(120, 140, 0, -50); check(!strcmp(t.p.name, he ? "תאם" : "Tam"), "no letters keep the old name"); run(3); dish = t.p.dish;
   calm(); run(2); shot("07-idle"); check(!t.roaming(), "it fills the screen by default");
   down(120, 60); move(120, 110, .6); move(120, 60, .6); move(120, 110, .6); check(t.feels() == PETTED, "slow strokes are petting"); calm();
   down(90, 170); for (int i = 0; i < 6; i++) { move(150, 170, .12); move(90, 170, .12); } check(t.feels() == TICKLED, "quick rubbing tickles"); calm();

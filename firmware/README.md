@@ -4,6 +4,7 @@ Tamalulli is the pocket version of [Tamiyoshi](../README.md), for the Waveshare 
 
 - `tamiyoshi/pet.h`: the pet itself, its life rules and its drawings, in plain C++ with no hardware calls.
 - `tamiyoshi/kitchen.h`: how each dish is made.
+- `tamiyoshi/naming.h`: the wheel of letters.
 - `tamiyoshi/rooms.h`: the rooms, the hospital and getting to know a new pet.
 - `tamiyoshi/games.h`: the outings and their games.
 - `tamiyoshi/talk.h`: its traits and what it says. `make-talk.js` writes it from the web version.
@@ -14,7 +15,7 @@ Tamalulli is the pocket version of [Tamiyoshi](../README.md), for the Waveshare 
 
 The screen is the pet's body: it fills the glass, looks at your finger, and leans when you tilt it. Its room only shows now and then. Colours follow its mood. There are no buttons.
 
-**A new pet.** Swipe to pick an animal, tap to choose it, then rub the egg to warm it. Traits go by: swipe right for yes and left for no, until it has five, or shake for a surprise. Its favourite food is a secret: cook and try until you find it.
+**A new pet.** Swipe to pick an animal, tap to choose it, then rub the egg to warm it. Traits go by: swipe right for yes and left for no, until it has five, or shake for a surprise. Then turn the wheel of letters around the rim and touch the pet to add each one: swipe sideways to erase, swipe up when the name is done. (Later, touch the name on the screen that shows how it is doing to change it.) Its favourite food is a secret: cook and try until you find it.
 
 **The pet.** Stroke it to calm it, rub quickly to tickle it, hold it for a hug. Tap its nose, eyes, belly or head for different answers. Too much poking annoys it, and shaking makes it dizzy. After half an hour without a cuddle it asks for one.
 
@@ -44,7 +45,7 @@ The screen is the pet's body: it fills the glass, looks at your finger, and lean
 
 A fall at the skate park, the beach or the moon ends in an ambulance. You are the doctor: drag the right cure to each sore spot.
 
-Not carried over from the web version: voices, because the board has no speaker, and naming, because it has no keyboard.
+Not carried over from the web version: voices, because the board has no speaker.
 
 It speaks English; set `english = false` in `pet.h` for Hebrew. A new wish pulses the screen, because the board has no speaker. After a minute without a touch the screen dims.
 

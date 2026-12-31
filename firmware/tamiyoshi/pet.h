@@ -29,7 +29,7 @@ enum Kind : uint8_t { CHICK, CAT, RABBIT };
 enum Anim : uint8_t { NONE, HAPPY, NO, HATCH, SHAKE, EAT, TOILET, HEAL, BED, WAKE, GROW, LEAVE, ARRIVE, MEET, AMBULANCE, CURE, TREAT, REFUSE };
 enum Need : uint8_t { IDLE, SPENT, DYING, SICK, SAD, TOILET_NEED, HUNGRY, DIRTY, TIRED, BORED, OUTING, MESSY, HURT, LONELY };
 enum Act : uint8_t { A_NONE, A_FEED, A_PLAY, A_CLEAN, A_SLEEP, A_TOILET, A_HEAL, A_WAKE, A_OUT, A_HOME, A_TIDY };
-enum Screen : uint8_t { HOME, CARDS, MIRROR, COOKING, BATH, BEDSIDE, TIDYING, TRAITING };
+enum Screen : uint8_t { HOME, CARDS, MIRROR, COOKING, BATH, BEDSIDE, TIDYING, TRAITING, NAMING };
 // The places, and the game that is played in each. Jumping and bricks are played at home.
 enum Place : uint8_t { INDOORS, PARK, BEACH, MOON, SKATE, GARDEN, LASER, BRICKS, ROCKS = INDOORS };
 
@@ -47,7 +47,7 @@ struct Pet {
   float warmth, food, fun, energy, health, age, dirt, poopIn, holding, care, anger, stuffed;
   float awakeTired, spentFor, sleptFor, sadFor, placeFor, sinceOut;
   int32_t best[2];
-  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; bool secret, found; uint8_t tried; float sinceCuddle; // added later; moon, best and dishAsked above are only read from older saves
+  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; bool secret, found; uint8_t tried; float sinceCuddle; char name[20]; // added later; moon, best and dishAsked above are only read from older saves
 };
 static const size_t OLD_SAVE = offsetof(Pet, place);
 
@@ -75,6 +75,7 @@ public:
     now = last = ms;
     if (saved && saved->magic == SAVE_MAGIC && saved->stage <= GONE && saved->kind <= RABBIT && saved->dish < DISH_COUNT) p = *saved;
     else fresh();
+    p.name[sizeof p.name - 1] = 0;
     if (!p.secret && p.stage != CHOOSE) { p.dish = (p.dish + 1 + (int)(rnd() * (DISH_COUNT - 1)) % (DISH_COUNT - 1)) % DISH_COUNT; p.secret = true; p.found = false; p.tried = 0; dirtySave = true; } // a pet from before its favourite was a secret gets a new one
     if (p.moon) { p.moon = false; p.place = MOON; } if (p.place > LASER) p.place = INDOORS;
     if (p.best[0] || p.best[1]) { p.bests[ROCKS] = p.best[0]; p.bests[MOON] = p.best[1]; p.best[0] = p.best[1] = 0; }
@@ -304,7 +305,7 @@ private:
   void settle(float dt) {
     if (need() != wished) { wished = need(); wishAt = now; }
     static const float full[] = {25, 28, 31}; float to = p.stage <= EGG ? 21 : full[p.stage == GONE ? 0 : p.stage - BABY], x = 40, y = 41;
-    if (p.wardN || anim == TREAT) { to = 19; y = 43; } else if (screen == TRAITING) { to = 15; y = 43; }
+    if (p.wardN || anim == TREAT) { to = 19; y = 43; } else if (screen == TRAITING) { to = 15; y = 43; } else if (screen == NAMING) { to = 13; y = 43; }
     else if (talking()) { to = p.stage <= EGG ? 19 : to * .78f; y = 53; }
     else if (alive() && !hand && !p.asleep && (now / 1000) % 30 >= 26) { to *= 1.35f; y = 44; } // comes right up to the glass
     if (feel == PETTED || feel == TICKLED) x += (fx - 120) * .02f;
@@ -322,7 +323,7 @@ private:
     if (game.on) return game.type == ROCKS ? SKY : there[game.type];
     if (anim == AMBULANCE) return SKY; if (p.wardN || anim == TREAT) return WATER;
     if (screen == CARDS) { int c = cardNow(); if (c >= MEAL) return HUNGER; static const Mood room[] = {HUNGER, TOYS, WATER, SLEEPY, QUEASY, GRASS, HUNGER}; if (c >= KITCHEN) return room[c - KITCHEN]; return deck == GAMES ? c == ROCKS ? SKY : TOYS : there[c]; }
-    static const Mood in[] = {CALM, CALM, CALM, HUNGER, WATER, SLEEPY, TOYS, LOVE}; if (screen == COOKING && meal == SALAD) return GRASS; if (screen != HOME && alive()) return in[screen];
+    static const Mood in[] = {CALM, CALM, CALM, HUNGER, WATER, SLEEPY, TOYS, LOVE, LOVE}; if (screen == COOKING && meal == SALAD) return GRASS; if (screen != HOME && alive()) return in[screen];
     if (p.place == MOON && alive()) return SPACE;
     if (!alive()) return CALM;
     if (p.asleep) return anim == BED && now - animAt < 2000 ? SLEEPY : NIGHT;
@@ -359,7 +360,7 @@ private:
   void ill(const char *why) { if (p.sick) return; p.sick = true; p.health = fminf(p.health, 60); flash(why, 6000); }
   void step(float dt) {
     if (p.stage == GONE || p.stage == CHOOSE) return;
-    if (p.stage == EGG) { p.warmth += dt * 100 / 60; if (p.warmth >= 100) { p.stage = BABY; play(HATCH, 1800); flash(L("היי! אני טמלולי!", "Hi! I'm Tamalulli!"), 4000); dirtySave = true; } return; }
+    if (p.stage == EGG) { p.warmth += dt * 100 / 60; if (p.warmth >= 100) { p.stage = BABY; play(HATCH, 1800); flash(L("היי! מי אני?", "Hi! Who am I?"), 4000); dirtySave = true; } return; }
     p.age += dt;
     bool wish = !p.asleep && need() != IDLE;
     p.anger = clamp(p.anger + (wish && !p.wardN ? dt * 100 / (has(T_SHORT) ? 600 : has(T_POLITE) ? 4500 : 1800) : -dt * 100 / 90));
@@ -448,6 +449,7 @@ private:
 #include "games.h"
 #include "rooms.h"
 #include "kitchen.h"
+#include "naming.h"
 
   // ---- Drawing. px() works on the same small grid as the web page, enlarged on this screen.
   int k = 3, ox = 24, oy = 64, turnX = 0, turnY = 0; bool turned = false; int clipL = 0, clipR = 240;
@@ -523,7 +525,7 @@ private:
     if (p.stage == GONE) {
       const char *why[] = {"", L(" מעצב", " of sadness"), L(" כי נגמרה לו האנרגיה", " of exhaustion")};
       if (now / 5000 % 2) snprintf(buf, sizeof buf, L("חיינו יחד %d ימים ו-%d שעות.", "We had %d days and %d hours."), (int)(p.age / 86400), (int)fmodf(p.age / H, 24));
-      else snprintf(buf, sizeof buf, L("טמלולי מת%s.", "Tamalulli died%s."), why[p.cause % 3]);
+      else snprintf(buf, sizeof buf, L("%s מת%s.", "%s died%s."), called(), why[p.cause % 3]);
       return buf;
     }
     if (msg) return msg;
@@ -779,7 +781,7 @@ private:
     if (game.on) { drawGame(); return; }
     if (anim == AMBULANCE) { drawAmbulance(); return; }
     if ((p.wardN || anim == TREAT) && alive()) { drawWard(); return; }
-    if (screen == CARDS) { drawCards(); return; } if (screen == MIRROR) { drawStatus(); return; } if (screen == TRAITING) { drawTraiting(); return; }
+    if (screen == CARDS) { drawCards(); return; } if (screen == MIRROR) { drawStatus(); return; } if (screen == TRAITING) { drawTraiting(); return; } if (screen == NAMING) { drawNaming(); return; }
     if (screen != HOME) { drawScene(); return; }
     if (p.stage != GONE && !wide()) { drawBig(); return; }
     k = 3; ox = 24; oy = 64; const int f = 38; float s = (now - animAt) / 1000.f; if (!anim) s = 0;

@@ -46,7 +46,8 @@
   bool scene() const { return screen != HOME || inWard(); }
   void sceneTouch(int phase) {
     if (screen == CARDS && !inWard()) { cardTouch(phase); return; }
-    if (screen == MIRROR) { if (phase == 0) { screen = HOME; swallow = true; } return; }
+    if (screen == MIRROR) { if (phase == 0) { if (startY < 58) openNaming(); else screen = HOME; swallow = true; } return; }
+    if (screen == NAMING) { nameTouch(phase); return; }
     if (screen == TRAITING) { if (phase == 2) judge(fx - startX); return; }
     if (phase == 0) {
       stirX = fx; stirY = fy; spent = false; held_ = -1; leaving = !inWard() && startY > 205; float best = 34;
@@ -74,14 +75,15 @@
   }
   void sceneFrame(float dt) {
     if (p.stage >= BABY && alive() && !anim && !game.on && !p.asleep && !p.wardN && screen == HOME && !hand) {
-      if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; }
+      if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; } else if (!p.name[0]) openNaming();
     }
     if (inWard() && propN != 6) { enter(HOME); static const uint8_t at[6][2] = {{30, 118}, {44, 168}, {88, 204}, {152, 204}, {196, 168}, {210, 118}}; for (int i = 0; i < 6; i++) prop(i, at[i][0], at[i][1]); }
     if (screen == COOKING && !anim) simmer(dt);
     if (screen == COOKING && serveAt && now >= serveAt) { serveAt = 0; hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = held; roamAt = now; flash(mess >= 2 ? L("אמ... מה זה?", "Um... what is that?") : L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); }
     if (screen == CARDS && !leafing) cardPos += (cardTo - cardPos) * fminf(1, dt * 12);
     for (int i = 0; i < propN; i++) if (i != held_ && !props[i].used) { float q = fminf(1, dt * 9); props[i].x += (props[i].hx - props[i].x) * q; props[i].y += (props[i].hy - props[i].y) * q; }
-    bool must = screen == TRAITING; // a new pet waits for these answers
+    if (screen == NAMING) turnWheel(dt);
+    bool must = screen == TRAITING || (screen == NAMING && !p.name[0]); // a new pet waits for these answers
     if (screen != HOME && !must && now - touched > (screen == MIRROR ? 8000 : 40000)) screen = HOME;
   }
 
@@ -127,7 +129,7 @@
     if (countBits(picked) >= 5) { settleTraits(); return; }
     do traitAt = (traitAt + 1) % TRAIT_COUNT; while (picked >> traitAt & 1);
   }
-  void settleTraits() { while (countBits(picked) < 5) picked |= 1 << (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; p.traits = picked; dirtySave = true; screen = HOME; play(HAPPY, 2200); flash(L("זה האופי שלי!", "That's just like me!"), 2200); afterwards(L("ונחש מה אני אוהב לאכול!", "Now guess what I love to eat!"), 2200); }
+  void settleTraits() { while (countBits(picked) < 5) picked |= 1 << (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; p.traits = picked; dirtySave = true; screen = HOME; play(HAPPY, 2200); flash(L("זה האופי שלי!", "That's just like me!"), 2200); }
   // One of its traits comments on what was just done, but not every time.
   void react(Sit s) { if (!p.traits || (s >= FED && rnd() < .5f)) return; reactAt = now + 2600; reactTo = s; }
   uint32_t reactAt = 0, chatAt = 0; Sit reactTo = IDLE_;
@@ -211,7 +213,7 @@
 
   void drawStatus() {
     const char *names[] = {L("שובע", "Food"), L("שמחה", "Fun"), L("אנרגיה", "Energy"), L("בריאות", "Health")}; float v[] = {p.food, p.fun, p.energy, p.health};
-    label(L("טמלולי", "Tamalulli"), 120, 26, 3, TEXT);
+    label(called(), 120, 26, 3, TEXT);
     for (int i = 0; i < 4; i++) {
       int y = 66 + i * 25, bx = english ? 122 : 38; uint16_t t[12]; int c = decode(names[i], t, 12); line(t, c, english ? 42 + measure(t, c) * 2 : 200, y, 2, INK);
       dot(bx, y + 3, 80, 16, INK); dot(bx + 3, y + 6, 74, 10, WHITE); int w = lroundf(v[i] * .74f); if (v[i] >= 25 || (now / 400) % 2) dot(english ? bx + 3 : bx + 77 - w, y + 6, w, 10, v[i] < 25 ? HEARTS : i == 0 ? SHADE : i == 1 ? BLUSH : i == 2 ? GOLD : MID);
