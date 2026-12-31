@@ -302,7 +302,7 @@ private:
     if (game.on) return game.type == ROCKS ? SKY : there[game.type];
     if (anim == AMBULANCE) return SKY; if (p.wardN || anim == TREAT) return WATER;
     if (screen == CARDS) { int c = cardNow(); if (c >= MEAL) return HUNGER; static const Mood room[] = {HUNGER, TOYS, WATER, SLEEPY, QUEASY, GRASS, HUNGER}; if (c >= KITCHEN) return room[c - KITCHEN]; return deck == GAMES ? c == ROCKS ? SKY : TOYS : there[c]; }
-    static const Mood in[] = {CALM, CALM, CALM, HUNGER, WATER, SLEEPY, TOYS, LOVE}; if (screen != HOME && alive()) return in[screen];
+    static const Mood in[] = {CALM, CALM, CALM, HUNGER, WATER, SLEEPY, TOYS, LOVE}; if (screen == COOKING && meal == SALAD) return GRASS; if (screen != HOME && alive()) return in[screen];
     if (p.place == MOON && alive()) return SPACE;
     if (!alive()) return CALM;
     if (p.asleep) return anim == BED && now - animAt < 2000 ? SLEEPY : NIGHT;
@@ -423,6 +423,7 @@ private:
 
 #include "games.h"
 #include "rooms.h"
+#include "kitchen.h"
 
   // ---- Drawing. px() works on the same small grid as the web page, enlarged on this screen.
   int k = 3, ox = 24, oy = 64, turnX = 0, turnY = 0; bool turned = false; int clipL = 0, clipR = 240;

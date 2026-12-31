@@ -23,7 +23,7 @@
   static constexpr int LEGO_BOX = 9;
   int cardNow() const { uint8_t o[12]; int n = cards(o); return o[((int)lroundf(cardPos) % n + n) % n]; }
   void openCards(uint8_t d) { deck = d; cardPos = cardTo = 0; leafing = false; enter(CARDS); }
-  void enter(Screen s) { screen = s; hand = EMPTY; feel = NOTHING; msg = later = nullptr; held_ = -1; propN = 0; stirred = 0; put_ = 0; entered = now; }
+  void enter(Screen s) { screen = s; hand = EMPTY; feel = NOTHING; msg = later = nullptr; held_ = -1; propN = 0; done_ = 0; at_ = 0; put_ = 0; serveAt = 0; }
   void cardTouch(int phase) {
     if (phase == 0) { leafing = true; cardBase = cardTo; return; }
     if (!leafing) return;
@@ -40,7 +40,7 @@
 
   // ---- Things that are dragged. A thing that is let go in the wrong spot goes back to where it was.
   struct Prop { float x, y, hx, hy; uint8_t kind; bool used; };
-  Prop props[8]; int propN = 0, held_ = -1, put_ = 0; float stirred = 0; uint8_t meal = 0; uint32_t entered = 0;
+  Prop props[8]; int propN = 0, held_ = -1, put_ = 0; uint8_t meal = 0;
   void prop(uint8_t kind, float x, float y) { props[propN++] = {x, y, x, y, kind, false}; }
   bool inWard() const { return p.wardN && alive() && !anim; }
   bool scene() const { return screen != HOME || inWard(); }
@@ -49,7 +49,7 @@
     if (screen == MIRROR) { if (phase == 0) { screen = HOME; swallow = true; } return; }
     if (screen == TRAITING) { if (phase == 2) judge(fx - startX); return; }
     if (phase == 0) {
-      held_ = -1; leaving = !inWard() && startY > 205; float best = 34;
+      stirX = fx; stirY = fy; spent = false; held_ = -1; leaving = !inWard() && startY > 205; float best = 34;
       for (int i = 0; i < propN; i++) if (!props[i].used) { float d = hyp(props[i].x - fx, props[i].y - fy); if (d < best) { best = d; held_ = i; } }
       if (held_ >= 0) leaving = false; else if (startX < 24 || startX > 216) leaving = !inWard();
       return;
@@ -57,7 +57,7 @@
     if (phase == 1) {
       if (leaving) { if (startY - fy > 36 || fabsf(fx - startX) > 44) { leaving = false; enter(HOME); swallow = true; } return; }
       if (held_ >= 0) { props[held_].x = fx; props[held_].y = fy; }
-      else if (screen == COOKING && put_ >= 3 && hyp(fx - 120, fy - 150) < 70) { stirred += hyp(fx - stirX, fy - stirY) < 60 ? hyp(fx - stirX, fy - stirY) : 0; if (stirred > 900) { hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = true; roamAt = now; flash(L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); } }
+      if (screen == COOKING) work(hyp(fx - stirX, fy - stirY));
       stirX = fx; stirY = fy; return;
     }
     leaving = false; if (held_ < 0) return; int i = held_; held_ = -1; drop_(i);
@@ -66,7 +66,7 @@
   void drop_(int i) {
     Prop &o = props[i];
     if (inWard()) { float x, y; wound(p.ward[0], x, y); if (hyp(o.x - x * 3, o.y - y * 3) > 40) return; heals = o.kind; if (o.kind != p.ward[0]) { o.x = o.hx; o.y = o.hy; p.fun = clamp(p.fun - 3); play(NO, 900); flash(L("לא, זה לא יעזור לי.", "No, that won't help me.")); return; } o.x = o.hx; o.y = o.hy; play(CURE, 1700); flash(L("אהה, זה עזר!", "Ahh, that helped!"), 1700); return; }
-    if (screen == COOKING && hyp(o.x - 120, o.y - 140) < 62) { o.used = true; if (++put_ == 3) flash(L("עכשיו לערבב!", "Now stir it round!"), 3000); return; }
+    if (screen == COOKING) { if (step_().how == PUT && hyp(o.x - 120, o.y - 148) < 56) { o.used = true; if (++put_ == propN) stepDone(); } return; }
     if (screen == BATH) { if (o.kind == 0 && hyp(o.x - 174, o.y - 130) < 50) { sit(); return; } if (o.kind == 1 && hyp(o.x - props[0].x, o.y - props[0].y) < 48) { takeSponge(); return; } }
     if (screen == BEDSIDE && o.x > 105 && hyp(o.x - 160, o.y - 140) < 62) { screen = HOME; bed(); return; }
     if (screen == TIDYING && hyp(o.x - 120, o.y - 178) < 50) { o.used = true; if (++put_ == propN) { p.legoN = 0; p.legoFor = 0; p.energy = clamp(p.energy - 6); screen = HOME; dirtySave = true; play(HAPPY, 2000); flash(L("הכול מסודר.", "All tidy."), 2000); react(CLEANED); } }
@@ -76,6 +76,7 @@
       if (!p.traits) { enter(TRAITING); picked = 0; traitAt = (int)(rnd() * TRAIT_COUNT) % TRAIT_COUNT; } else if (!p.dishAsked) { openCards(MEALS); }
     }
     if (inWard() && propN != 6) { enter(HOME); static const uint8_t at[6][2] = {{30, 118}, {44, 168}, {88, 204}, {152, 204}, {196, 168}, {210, 118}}; for (int i = 0; i < 6; i++) prop(i, at[i][0], at[i][1]); }
+    if (screen == COOKING && serveAt && now >= serveAt) { serveAt = 0; hand = FOOD; bites = 0; handX = 120; handY = 180; screen = HOME; swallow = held; roamAt = now; flash(L("מוכן! תביא לי לפה!", "Ready! Bring it to my mouth!"), 3000); }
     if (screen == CARDS && !leafing) cardPos += (cardTo - cardPos) * fminf(1, dt * 12);
     for (int i = 0; i < propN; i++) if (i != held_ && !props[i].used) { float q = fminf(1, dt * 9); props[i].x += (props[i].hx - props[i].x) * q; props[i].y += (props[i].hy - props[i].y) * q; }
     bool must = screen == TRAITING || (screen == CARDS && deck == MEALS && !p.dishAsked); // a new pet waits for these answers
@@ -83,7 +84,7 @@
   }
 
   // ---- What is done in each room.
-  void startCooking(uint8_t dish) { enter(COOKING); meal = dish; int o = (int)(rnd() * 3) % 3; for (int i = 0; i < 3; i++) prop((i + o) % 3, 54 + i * 66, i == 1 ? 54 : 74); flash(L("לגרור הכול לסיר!", "Drag it all into the pot!"), 2600); }
+  void startCooking(uint8_t dish) { enter(COOKING); meal = dish; beginStep(0); }
   void startBath() { enter(BATH); prop(0, 92, 142); prop(1, 44, 96); flash(L("לשירותים או להתרחץ?", "The toilet or a wash?"), 2600); }
   void sit() { if (p.poopIn > 1.2f * H) { play(NO, 900); flash(L("אני לא צריך עכשיו.", "I don't need to go.")); return; } screen = HOME; emptied(); p.fun = clamp(p.fun + 5); play(TOILET, 4400); flash(L("רגע... אני באמצע.", "One moment... I'm busy."), 2600); afterwards(L("אחחח, הרבה יותר טוב.", "Ahh, much better."), 2600); dirtySave = true; }
   void takeSponge() { enter(HOME); hand = SPONGE; handX = 120; handY = 196; roamAt = now; flash(L("תשפשף אותי!", "Rub me all over!"), 2500); }
@@ -224,12 +225,7 @@
   void drawScene() {
     k = 3; ox = oy = 0; Look me = self(); me.stage = p.stage == BABY ? BABY : CHILD; me.crown = false; me.asleep = false; me.temper = 0;
     if (screen == COOKING) {
-      px(0, 66, 80, 14, MID); px(0, 66, 80, 1); int x = 40, y = 47; bool hot = put_ >= 3; if (hot) for (int i = 0; i < 9; i++) px(24 + i * 4, 64 - (int)(now / 110 + i) % 3 * 2, 2, 5 + (now / 90 + i) % 3, i % 2 ? HEARTS : GOLD);
-      oval(x - 22, y + 4, 4, 3, INK); oval(x + 22, y + 4, 4, 3, INK); px(x - 20, y, 41, 14, INK); oval(x, y + 13, 20, 5, INK); px(x - 18, y, 37, 13, PAL); oval(x, y + 12, 18, 4, PAL); px(x - 16, y + 7, 2, 7, WHITE); oval(x, y, 21, 7, INK); oval(x, y, 19, 5, put_ ? SHADE : MID);
-      float turn = stirred / 60; for (int i = 0; i < put_ * 2; i++) { float a = turn + i * 1.05f; oval(x + lroundf(cosf(a) * 12), y + lroundf(sinf(a) * 3), 2, 1, i % 3 == 0 ? HEARTS : i % 3 == 1 ? GOLD : WHITE); }
-      if (hot) { int sx = held ? fx / 3 : x + 10, sy = held ? fy / 3 : y; if (sx < 24) sx = 24; if (sx > 56) sx = 56; if (sy > y + 3) sy = y + 3; if (sy < y - 3) sy = y - 3; for (int i = 0; i < 24; i++) px(sx + i * .4f, sy - i, 3, 1, BROWN); oval(sx, sy, 3, 1, BROWN); for (int i = 0; i < 4; i++) { float u = fmodf(now / 1200.f + i * .25f, 1); px(26 + i * 9 + sinf(u * 7) * 2, 38 - u * 18, 2, 2, WHITE); } for (int i = 0; i < 30; i++) if (i < stirred / 30) { float a = i * (float)M_PI / 15 - (float)M_PI / 2; disc(120 + lroundf(cosf(a) * 113), 120 + lroundf(sinf(a) * 113), 4, HEARTS); } }
-      for (int i = 0; i < propN; i++) if (!props[i].used) ingredient(meal, props[i].kind, props[i].x, props[i].y);
-      if (held_ >= 0) { const Line &l = PARTS[meal][props[held_].kind]; label(L(l.he, l.en), 120, 196, 3, TEXT); }
+      drawCooking();
     } else if (screen == BATH) {
       oy = 26; for (int y = 0, r = 0; y < 48; y += 7, r++) { px(0, y, 80, 1, MID); for (int x = r % 2 * 6; x < 80; x += 12) px(x, y, 1, 7, MID); } oy = 0; px(0, 58, 80, 1); toilet(58, 45);
       const Prop &a = props[0], &s = props[1]; bool lifted = held_ == 0; body(lroundf(a.x / 3), lroundf(a.y / 3) + 11, me, now); if (!lifted) px(a.x / 3 - 7, 59, 15, 1, MID); sponge(s.x, s.y);

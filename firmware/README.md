@@ -3,7 +3,8 @@
 Tamalulli is the pocket version of [Tamiyoshi](../README.md), for the Waveshare **ESP32-S3-Touch-LCD-1.28** (240×240 round touch screen, motion sensor). It needs no internet and no extra libraries.
 
 - `tamiyoshi/pet.h`: the pet itself, its life rules and its drawings, in plain C++ with no hardware calls.
-- `tamiyoshi/rooms.h`: the rooms, cooking, the hospital and getting to know a new pet.
+- `tamiyoshi/kitchen.h`: how each dish is made.
+- `tamiyoshi/rooms.h`: the rooms, the hospital and getting to know a new pet.
 - `tamiyoshi/games.h`: the outings and their games.
 - `tamiyoshi/talk.h`: its traits and what it says. `make-talk.js` writes it from the web version.
 - `tamiyoshi/tamiyoshi.ino`: screen, touch, motion sensor and saving.
@@ -21,7 +22,7 @@ The screen is the pet's body: it fills the glass, looks at your finger, and lean
 
 | Room | What to do |
 | --- | --- |
-| Kitchen | Drag three ingredients into the pot, stir, and bring the meal to its mouth. It only eats its favourite. |
+| Kitchen | Every dish is made in its own way: stretch, top and bake a pizza, fill a pita, roll and slice sushi, toss pancakes, stir soup, chop a salad. Then bring it to its mouth. It only eats its favourite. |
 | Toys | Bricks or jumping. What it builds stays on the floor until you drag the bricks into the box. |
 | Bathroom | Drag it to the toilet, or drag the sponge to it and scrub. |
 | Bedroom | Drag it to bed. |
