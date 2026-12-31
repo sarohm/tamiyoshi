@@ -8,7 +8,15 @@ A pocket version of the pet for the Waveshare **ESP32-S3-Touch-LCD-1.28** (240×
 
 ## How it works
 
-Pick an animal, then tap or shake the egg to warm it. Tap the round button at the bottom for food, play, cleaning, sleep, toilet and medicine; what the pet is asking for blinks. Play offers a jumping game at home and a trip to the moon, where Snir is there half the time. A new wish pulses the screen, because the board has no speaker. After a minute without a touch the screen dims, and the first touch only lights it up.
+The screen is the pet's body: it fills the glass, looks at your finger, and leans when you tilt it. Its room only shows now and then. Colours follow its mood.
+
+- **Swipe** to pick an animal, tap to choose it, then **rub** the egg to warm it.
+- **Stroke** it to calm and cheer it up, rub quickly to **tickle** it, **hold** it for a hug. A tired pet falls asleep in a hug.
+- **Tap** its nose, eyes, belly or head for different answers. Too much poking annoys it, and **shaking** makes it dizzy.
+- **Drag** food to its mouth and medicine to its body, and **rub** dirt off.
+- What it wants hangs beside its head: tap that, or open the ring of actions with the small button at the bottom. Play offers a jumping game at home and a trip to the moon, where Snir is there half the time.
+
+It speaks English; set `english = false` in `pet.h` for Hebrew. A new wish pulses the screen, because the board has no speaker. After a minute without a touch the screen dims.
 
 The pet is saved on the board every minute. The board has no clock, so time stands still while it has no power.
 

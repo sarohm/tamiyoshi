@@ -12,6 +12,7 @@ static Tamiyoshi pet;
 static Preferences store;
 static uint16_t strip[240 * 16];
 static uint32_t lastTouch = 0, lastSave = 0, callAt = 0;
+static float leanNow[2];
 static volatile bool touchEvent = false;
 // The USB socket is wired to a serial chip on some revisions and straight to the ESP32 on others.
 #define LOG(...) do { Serial.printf(__VA_ARGS__); Serial0.printf(__VA_ARGS__); } while (0)
@@ -47,10 +48,8 @@ static void startScreen() {
   send(0x11, nullptr, 0); delay(120); send(0x29, nullptr, 0); delay(20);
 }
 
-static uint16_t rgb(uint32_t c) { uint16_t v = (c >> 8 & 0xF800) | (c >> 5 & 0x07E0) | (c >> 3 & 0x1F); return v >> 8 | v << 8; }
 static void show() {
-  static const uint16_t day[] = {rgb(0xC3CFA1), rgb(0x26301C), rgb(0x8F9F70)}, night[] = {rgb(0x87936E), rgb(0x26301C), rgb(0x677550)};
-  const uint16_t *pal = pet.dark ? night : day;
+  uint16_t pal[COLOURS]; for (int i = 0; i < COLOURS; i++) { const uint8_t *c = pet.rgb[i]; uint16_t v = (c[0] & 0xF8) << 8 | (c[1] & 0xFC) << 3 | c[2] >> 3; pal[i] = v >> 8 | v << 8; }
   static const uint8_t all[] = {0, 0, 0, 239};
   send(0x2A, all, 4); send(0x2B, all, 4); send(0x2C, nullptr, 0);
   digitalWrite(SS, LOW);
@@ -76,30 +75,28 @@ static void startSensors() {
   writeReg(TOUCH, 0xFE, 1); // stay awake
   pinMode(TP_INT, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(TP_INT), onTouch, FALLING);
   for (int a : {0x6B, 0x6A}) { uint8_t id; if (!motion && readRegs(a, 0, &id, 1) && id == 0x05) motion = a; }
-  if (motion) { writeReg(motion, 0x02, 0x40); writeReg(motion, 0x03, 0x25); writeReg(motion, 0x08, 0x01); } // 8 g, 235 Hz, accelerometer only
+  if (motion) { writeReg(motion, 0x60, 0xB0); delay(30); writeReg(motion, 0x02, 0x40); writeReg(motion, 0x03, 0x25); writeReg(motion, 0x08, 0x01); } // 8 g, 235 Hz, accelerometer only; without the reset it can repeat one frozen reading
 }
 
-// A tap counts once, when the finger lands.
 static void readTouch(uint32_t now) {
-  static bool down = false; static uint32_t seen = 0;
+  static bool down = false; static uint32_t seen = 0; static int x = 0, y = 0;
   if (!touchEvent && !down) return;
   touchEvent = false;
-  uint8_t r[5]; bool finger = readRegs(TOUCH, 0x02, r, 5) && (r[0] & 15) == 1;
-  if (finger) {
-    seen = now;
-    if (!down) {
-      down = true; bool wasDim = now - lastTouch > 60000; lastTouch = now;
-      int x = (r[1] & 15) << 8 | r[2], y = (r[3] & 15) << 8 | r[4];
-      LOG("touch %d,%d\n", x, y);
-      if (!wasDim) pet.tap(x, y); // the first touch only lights the screen
-    }
-  } else if (now - seen > 40) down = false;
+  uint8_t r[5];
+  if (readRegs(TOUCH, 0x02, r, 5) && (r[0] & 15) == 1) {
+    seen = lastTouch = now; x = (r[1] & 15) << 8 | r[2]; y = (r[3] & 15) << 8 | r[4];
+    if (!down) LOG("touch %d,%d\n", x, y);
+    down = true;
+  } else if (now - seen > 60) { if (down) LOG("lift %d,%d feel %d\n", x, y, pet.feels()); down = false; }
+  pet.touch(down, x, y);
 }
 static void readMotion(uint32_t now) {
   static uint32_t at = 0, firstJolt = 0; static int jolts = 0; static float was[3];
   if (!motion || now - at < 40) return; at = now;
   uint8_t r[6]; if (!readRegs(motion, 0x35, r, 6)) return;
-  float d = 0; for (int i = 0; i < 3; i++) { float v = (int16_t)(r[i * 2] | r[i * 2 + 1] << 8) / 4096.f; d += fabsf(v - was[i]); was[i] = v; }
+  float d = 0, g[3]; for (int i = 0; i < 3; i++) { float v = (int16_t)(r[i * 2] | r[i * 2 + 1] << 8) / 4096.f; g[i] = v; d += fabsf(v - was[i]); was[i] = v; }
+  leanNow[0] += (g[1] - leanNow[0]) * .15f; leanNow[1] += (-g[0] - leanNow[1]) * .15f; // the sensor's x points at the USB socket
+  pet.lean(constrain(leanNow[0], -1.f, 1.f), constrain(leanNow[1], -1.f, 1.f));
   if (now - firstJolt > 700) jolts = 0;
   if (d > 1.6f) { if (!jolts++) firstJolt = now; if (jolts >= 4) { jolts = 0; lastTouch = now; pet.shaken(); } }
 }
@@ -127,6 +124,6 @@ void loop() {
   int want = pulsing ? (now / 250 % 2 ? 255 : 90) : pet.playing() || now - lastTouch < 60000 ? 255 : pet.p.asleep ? 12 : 60;
   if (want != light) analogWrite(LCD_BACKLIGHT, light = want);
   if ((pet.dirtySave && now - lastSave > 2000) || now - lastSave > 60000) { pet.dirtySave = false; lastSave = now; store.putBytes("pet", &pet.p, sizeof pet.p); }
-  if (now - report > 10000) { LOG("%.1f fps, stage %d, food %.0f fun %.0f energy %.0f health %.0f\n", frames * 1000.f / (now - report), pet.p.stage, pet.p.food, pet.p.fun, pet.p.energy, pet.p.health); report = now; frames = 0; }
+  if (now - report > 10000) { LOG("lean %.1f,%.1f %.1f fps, stage %d, food %.0f fun %.0f energy %.0f health %.0f\n", leanNow[0], leanNow[1], frames * 1000.f / (now - report), pet.p.stage, pet.p.food, pet.p.fun, pet.p.energy, pet.p.health); report = now; frames = 0; }
   uint32_t spent = millis() - now; if (spent < 33) delay(33 - spent);
 }
