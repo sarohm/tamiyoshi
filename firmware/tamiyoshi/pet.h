@@ -27,7 +27,7 @@ static const uint32_t FUR[][2] = {{0xFFDC4E, 0xF59A2E}, {0xF79A4B, 0xD46A2C}, {0
 enum Stage : uint8_t { CHOOSE, EGG, BABY, CHILD, ADULT, GONE };
 enum Kind : uint8_t { CHICK, CAT, RABBIT };
 enum Anim : uint8_t { NONE, HAPPY, NO, HATCH, SHAKE, EAT, TOILET, HEAL, BED, WAKE, GROW, LEAVE, ARRIVE, MEET, AMBULANCE, CURE, TREAT, REFUSE };
-enum Need : uint8_t { IDLE, SPENT, DYING, SICK, SAD, TOILET_NEED, HUNGRY, DIRTY, TIRED, BORED, OUTING, MESSY, HURT };
+enum Need : uint8_t { IDLE, SPENT, DYING, SICK, SAD, TOILET_NEED, HUNGRY, DIRTY, TIRED, BORED, OUTING, MESSY, HURT, LONELY };
 enum Act : uint8_t { A_NONE, A_FEED, A_PLAY, A_CLEAN, A_SLEEP, A_TOILET, A_HEAL, A_WAKE, A_OUT, A_HOME, A_TIDY };
 enum Screen : uint8_t { HOME, CARDS, MIRROR, COOKING, BATH, BEDSIDE, TIDYING, TRAITING };
 // The places, and the game that is played in each. Jumping and bricks are played at home.
@@ -47,7 +47,7 @@ struct Pet {
   float warmth, food, fun, energy, health, age, dirt, poopIn, holding, care, anger, stuffed;
   float awakeTired, spentFor, sleptFor, sadFor, placeFor, sinceOut;
   int32_t best[2];
-  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; bool secret, found; uint8_t tried; // added later; moon, best and dishAsked above are only read from older saves
+  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; bool secret, found; uint8_t tried; float sinceCuddle; // added later; moon, best and dishAsked above are only read from older saves
 };
 static const size_t OLD_SAVE = offsetof(Pet, place);
 
@@ -82,8 +82,10 @@ public:
   Need need() const {
     return p.wardN ? HURT : p.energy <= 0 ? SPENT : p.health < 25 ? DYING : p.sick || p.health < 45 ? SICK : p.fun <= 0 ? SAD
       : p.poopIn <= 0 && !p.place ? TOILET_NEED : p.food < 25 ? HUNGRY : p.poop > 1 || p.dirt > 60 ? DIRTY
-      : p.legoFor > 1800 && !p.place ? MESSY : p.energy < 20 ? TIRED : p.fun < 25 ? BORED : p.sinceOut > 5 * H && !p.place ? OUTING : IDLE;
+      : p.legoFor > 1800 && !p.place ? MESSY : p.energy < 20 ? TIRED : p.fun < 25 ? BORED : p.sinceCuddle > cuddleEvery() ? LONELY : p.sinceOut > 5 * H && !p.place ? OUTING : IDLE;
   }
+  // It wants attention half an hour after the last cuddle; a loving pet sooner, a shy one later.
+  float cuddleEvery() const { return has(T_LOVING) ? 1200 : has(T_SHY) ? 3000 : 1800; }
   bool alive() const { return p.stage >= BABY && p.stage <= ADULT; }
   bool calling() const { return alive() && !p.asleep && !game.on && screen == HOME && need() != IDLE; }
   bool playing() const { return game.on; }
@@ -214,6 +216,7 @@ private:
     if (p.stage == GONE) { rubbed += d; if (rubbed > 260) { fresh(); dirtySave = true; onBody = false; } return; }
     if (!alive() || busy()) return;
     if (p.asleep) { sense(PETTED, 900); return; }
+    cuddle(d / 900);
     // Quick rubbing from side to side is a tickle; anything calmer is petting.
     if (fabsf(dx) > 3 && fabsf(dx) > fabsf(dy)) { if (lastDx * dx < 0) { turns = now - turnAt < 450 ? turns + 1 : 1; turnAt = now; } lastDx = dx; }
     if (now - turnAt > 600) turns = 0;
@@ -229,11 +232,22 @@ private:
       sense(PETTED, 900); p.anger = fmaxf(0, p.anger - d * .06f); if (p.fun < 45) p.fun = clamp(p.fun + d * .008f); // company helps, but it is no game
     }
   }
+  // Enough stroking, or three seconds in a hug, and it has had its share for a while.
+  float cuddled = 0;
+  void cuddle(float much) {
+    if (now - lastCuddle > 5000) cuddled = 0; lastCuddle = now; cuddled += much; if (cuddled < 1) return; cuddled = 0;
+    bool asked = need() == LONELY; p.sinceCuddle = 0; if (!asked) return;
+    p.fun = clamp(p.fun + 12); p.anger = fmaxf(0, p.anger - 50); dirtySave = true; play(HAPPY, 2400);
+    static const Line thanks[] = {{"זה בדיוק מה שהייתי צריך!", "Just what I needed!"}, {"אתה הכי טוב בעולם!", "You're the best!"}, {"עוד קצת? טוב, מספיק.", "A bit more? OK, that's enough."}};
+    const Line &l = thanks[(int)(rnd() * 3) % 3]; flash(L(l.he, l.en), 3000);
+  }
+  uint32_t lastCuddle = 0;
   void hug(float dt) {
     if (p.stage == EGG) { p.warmth += dt * 6; if (!anim) play(SHAKE, 300); return; }
     if (!alive() || busy()) return;
     if (feel != HUGGED && !p.asleep) flash(p.energy < 60 ? L("אני נרדם לך ביד...", "Dozing off in your hand...") : L("חיבוק!", "A hug!"), 2500);
     sense(HUGGED, 400); if (p.asleep) return;
+    cuddle(dt / 3);
     p.anger = fmaxf(0, p.anger - dt * 12); if (p.fun < 45) p.fun = clamp(p.fun + dt);
     if (p.energy < 60 && now - pressAt > 3500) { p.asleep = true; msg = nullptr; dirtySave = true; }
   }
@@ -318,7 +332,7 @@ private:
     if (anim == TOILET) return WATER;
     if (temper()) return temper() == 2 ? FURIOUS : CROSS;
     switch (need()) {
-      case SICK: case DYING: return QUEASY; case SAD: case BORED: return BLUE; case HUNGRY: return HUNGER; case TIRED: case SPENT: return SLEEPY;
+      case SICK: case DYING: return QUEASY; case SAD: case BORED: case LONELY: return BLUE; case HUNGRY: return HUNGER; case TIRED: case SPENT: return SLEEPY;
       case TOILET_NEED: return WATER; case DIRTY: return MUDDY; case OUTING: return SKY; case MESSY: return TOYS; default: return there[p.place];
     }
   }
@@ -360,6 +374,7 @@ private:
     p.spentFor = !p.asleep && p.energy <= 0 ? p.spentFor + dt : 0;
     p.bandage = fmaxf(0, p.bandage - dt); if (p.wardN && (p.wardFor += dt) > 1800) discharge(); // left alone, it is sent home after half an hour
     if (!p.asleep && !p.place) p.legoFor = p.legoN ? p.legoFor + dt : 0;
+    if (!p.asleep && !game.on && !p.wardN) p.sinceCuddle += dt;
     p.sinceOut = p.place ? 0 : p.sinceOut + dt;
     if (p.place && !game.on) { p.placeFor += dt; if (p.placeFor > 1800 || p.energy < 8) { p.place = INDOORS; p.friendHere = false; if (screen == CARDS) screen = HOME; flash(L("חזרנו הביתה.", "We're back home."), 4000); } }
     if (!p.asleep && !p.place) { p.poopIn -= dt; if (p.poopIn <= 0) p.holding += dt; p.dirt = clamp(p.dirt + dt * 10 / H); }
@@ -403,7 +418,7 @@ private:
       default: break;
     }
     if (answers(wish, a)) { if (mad && screen == HOME && !game.on) flash(mad == 2 ? L("סוף סוף! כמה אפשר לחכות?!", "Finally! What took you so long?!") : L("סוף סוף!", "Finally!"), 2000); p.anger = fmaxf(0, p.anger - 50); }
-    else if (wish != IDLE && wish != HURT && wish != SPENT && wish != DYING && a != A_WAKE && a != A_HOME && !(p.place && a == A_FEED)) p.anger = clamp(p.anger + 10); // not what it asked for
+    else if (wish != IDLE && wish != HURT && wish != SPENT && wish != DYING && wish != LONELY && a != A_WAKE && a != A_HOME && !(p.place && a == A_FEED)) p.anger = clamp(p.anger + 10); // not what it asked for
   }
   void heal() {
     bool was = p.sick || p.health < 70; // medicine without a reason makes a healthy pet ill
@@ -527,6 +542,7 @@ private:
       case DIRTY: return p.poop > 1 ? L("אפשר לנקות פה?", "Could you wipe that up?") : L("אני מלוכלך! תשפשף אותי.", "I'm dirty! Rub me clean.");
       case TIRED: return L("בא לי לישון!", "I want to sleep!");
       case BORED: return L("בא לי לשחק!", "I want to play!");
+      case LONELY: return (now - wishAt) / 20000 % 4 >= 2 ? L("אפשר חיבוק?", "Can I have a hug?") : L("תלטף אותי?", "Will you pet me?");
       case OUTING: return L("בא לי לצאת לטייל!", "I want to go out!");
       default: return p.place ? placeLine() : L("הכול טוב.", "All is well.");
     }
@@ -753,6 +769,7 @@ private:
     // The wish hangs beside its head; touching it answers it. While it talks, the words are above it.
     if (talking()) say(words(), TEXT);
     else if (Act a = wishAct()) if (!hand && !busy()) { bool on = (now / 500) % 2; disc(192, 50, 21, INK); disc(192, 50, 18, on ? HEARTS : WHITE); icon(a, 192, 50, 3, on ? WHITE : INK); }
+    if (need() == LONELY && !talking() && !hand && !busy() && !p.asleep && feel == NOTHING) { disc(192, 50, 21, INK); disc(192, 50, 18, WHITE); k = (now / 500) % 2 ? 5 : 4; ox = 192 - k * 5 / 2; oy = 50 - k * 5 / 2; heart(0, 0, HEARTS); k = 3; ox = oy = 0; } // it wants a cuddle
     if (p.asleep && !busy()) { int y = 236 - lroundf(sunUp); for (int i = 0; i < 9; i++) { float a = (float)M_PI + i * (float)M_PI / 8 + now / 3000.f; dot(120 + cosf(a) * 38 - 3, y + sinf(a) * 38 - 3, 6, 6, GOLD); } disc(120, y, 30, INK); disc(120, y, 27, GOLD); disc(110, y - 12, 3, INK); disc(130, y - 12, 3, INK); }
     else if (!busy()) handles();
   }

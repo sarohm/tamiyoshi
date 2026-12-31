@@ -40,7 +40,7 @@ static void cook(int dish, bool pictures = false, bool badly = false) { // makes
   }
 }
 static void bite() { down(120, 200); move(120, 172, .3); run(2); up(); run(.3); }
-static void ready() { t.p.food = t.p.fun = t.p.energy = 70; t.p.health = 100; t.p.sick = false; t.p.poopIn = 2 * H; t.p.holding = 0; t.p.dirt = 0; t.p.poop = 0; t.p.anger = 0; t.p.sinceOut = 0; t.p.legoFor = 0; t.p.placeFor = 0; }
+static void ready() { t.p.food = t.p.fun = t.p.energy = 70; t.p.health = 100; t.p.sick = false; t.p.poopIn = 2 * H; t.p.holding = 0; t.p.dirt = 0; t.p.poop = 0; t.p.anger = 0; t.p.sinceOut = 0; t.p.legoFor = 0; t.p.placeFor = 0; t.p.sinceCuddle = 0; }
 static void calm() { up(); run(4); ready(); run(1.5); }
 static int randomly(int s) { // nothing may crash and values must stay in range
   seed = s; t.speedup = 60; t.english = s % 2; t.begin(nullptr, 0); int x = 120, y = 120; bool d = false;
@@ -101,6 +101,10 @@ int main(int n, char **v) {
   down(90, 170); for (int i = 0; i < 6; i++) { move(150, 170, .12); move(90, 170, .12); } check(t.feels() == TICKLED, "quick rubbing tickles"); calm();
   t.p.energy = 40; down(120, 120); run(4.2); check(t.p.asleep, "a tired one falls asleep in the hand"); up(); run(3); shot("11-asleep"); tap(120, 215); check(t.p.asleep, "a tap on the sun is not enough"); run(.2); shot("11b-hint"); down(120, 220); move(120, 185, .2); shot("11c-sun"); move(120, 140, .2); up(); check(!t.p.asleep, "pulling the sun up wakes it");
   t.p.stage = CHILD; t.p.age = 2 * H; calm(); tap(120, 145); check(t.feels() == NOSE, "nose"); calm(); tap(88, 114); check(t.feels() == EYE_LEFT, "eye"); calm(); t.shaken(); run(.5); check(t.feels() == DIZZY, "shaking"); calm();
+  // wanting attention
+  t.p.traits = 0b11111; ready(); t.p.sinceCuddle = 1795; run(3); check(t.need() == IDLE, "not yet"); run(4); check(t.need() == LONELY, "after half an hour it wants to be petted"); shot("u-ask"); run(6); shot("u-heart"); t.wishAt = clk - 40100; run(.3); shot("u-again"); run(6);
+  down(120, 90); move(120, 130, .5); check(t.need() == LONELY, "one stroke is not enough"); shot("u-stroke"); for (int i = 0; i < 14 && t.need() == LONELY; i++) { move(120, 90, .5); move(120, 150, .5); } check(t.need() == IDLE, "a good cuddle is"); run(.3); up(); shot("u-thanks"); calm();
+  t.p.sinceCuddle = 1801; t.p.energy = 90; run(1); down(120, 120); run(4.5); up(); check(t.p.sinceCuddle < 5, "so is a hug"); calm(); t.p.traits = 1 << T_LOVING; t.p.sinceCuddle = 1300; check(t.need() == LONELY, "a loving pet asks sooner"); t.p.traits = 0b11111; calm();
   // the rims
   down(120, 14); move(120, 70, .2); up(); run(.1); check(t.where() == MIRROR, "pulled down: how it is doing"); shot("s-status"); tap(120, 120); check(t.where() == HOME, "a touch closes it"); down(8, 120); move(70, 120, .2); up(); check(t.where() == CARDS, "from the side: the rooms"); for (int i = 0; i < 6; i++) { run(.8); char b[20]; snprintf(b, 20, "c-room-%d", t.card() - KITCHEN); shot(b); flick(170, 120, -90, 0); } run(41); check(t.where() == HOME, "cards close by themselves"); calm();
   // food

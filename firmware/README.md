@@ -16,7 +16,7 @@ The screen is the pet's body: it fills the glass, looks at your finger, and lean
 
 **A new pet.** Swipe to pick an animal, tap to choose it, then rub the egg to warm it. Traits go by: swipe right for yes and left for no, until it has five, or shake for a surprise. Its favourite food is a secret: cook and try until you find it.
 
-**The pet.** Stroke it to calm it, rub quickly to tickle it, hold it for a hug. Tap its nose, eyes, belly or head for different answers. Too much poking annoys it, and shaking makes it dizzy.
+**The pet.** Stroke it to calm it, rub quickly to tickle it, hold it for a hug. Tap its nose, eyes, belly or head for different answers. Too much poking annoys it, and shaking makes it dizzy. After half an hour without a cuddle it asks for one.
 
 **The rims.** Pull in from a side or from the bottom to leaf through its rooms, and touch one to go in. Pull down from the top to see how it is doing. At night, pull the sun up to wake it. What it wants hangs beside its head: tap that to go straight there.
 
