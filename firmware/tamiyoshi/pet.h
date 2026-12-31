@@ -3,37 +3,42 @@
 // The life rules and the drawings follow ../../app.js.
 #pragma once
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "dishes.h"
 #include "font.h"
+#include "talk.h"
 
 // The picture is made of these roles; the mood decides which colour each of them is.
 enum Col : uint8_t { BG, INK, MID, TEXT, BODY, SHADE, BLUSH, PAL, HEARTS, BROWN, WHITE, GOLD, COLOURS };
-enum Mood : uint8_t { CALM, LOVE, CROSS, FURIOUS, QUEASY, BLUE, HUNGER, SLEEPY, NIGHT, SPACE, WATER, MUDDY, SKY, GREY, WARMTH };
+enum Mood : uint8_t { CALM, LOVE, CROSS, FURIOUS, QUEASY, BLUE, HUNGER, SLEEPY, NIGHT, SPACE, WATER, MUDDY, SKY, GREY, WARMTH, GRASS, SEA, STREET, NEON, TOYS };
 static const uint32_t MOODS[][4] = { // background, ink, middle tone, text
   {0xBFE6D4, 0x21343A, 0x86BDA8, 0x21343A}, {0xFFD3B5, 0x4A2430, 0xF3A384, 0x4A2430}, {0xF7AE86, 0x43201C, 0xD97F58, 0x43201C}, {0xE4543F, 0x35100F, 0xB23426, 0xFFF0DC},
   {0xCBDB8E, 0x2F3B20, 0x98AD5E, 0x2F3B20}, {0x9DB9E3, 0x1E2A48, 0x6E8EC2, 0x1E2A48}, {0xFFE08A, 0x45301A, 0xE2B04C, 0x45301A}, {0xCDBBEA, 0x33264F, 0x9F88CC, 0x33264F},
   {0x35437E, 0x0E1434, 0x52629E, 0xE9E6FF}, {0xDCD6F5, 0x1B1745, 0x8F85CB, 0xF2EFFF}, {0xAEE3F2, 0x17374A, 0x74BCD4, 0x17374A}, {0xDCCB9C, 0x3E2F1C, 0xB09A66, 0x3E2F1C},
   {0xB5E0FA, 0x1D3350, 0x82BADF, 0x1D3350}, {0xC9CEDA, 0x2E3340, 0x9AA1B3, 0x2E3340}, {0xFFC27A, 0x4A2A1A, 0xEE9A4E, 0x4A2A1A},
+  {0xD3EFA4, 0x24401F, 0x93C964, 0x24401F}, {0xCDEFFA, 0x14384F, 0x69B7D8, 0x14384F}, {0xF3D9C4, 0x3A2A3E, 0xC4A6A8, 0x3A2A3E}, {0x3A2A78, 0x120A30, 0x6C4BC4, 0xF6EEFF}, {0xFFE3C0, 0x40283A, 0xE5B98A, 0x40283A},
 };
 static const uint32_t FUR[][2] = {{0xFFDC4E, 0xF59A2E}, {0xF79A4B, 0xD46A2C}, {0xFBD0E2, 0xE58BB4}}; // chick, cat, rabbit: body and shade
 
 enum Stage : uint8_t { CHOOSE, EGG, BABY, CHILD, ADULT, GONE };
 enum Kind : uint8_t { CHICK, CAT, RABBIT };
-enum Anim : uint8_t { NONE, HAPPY, NO, HATCH, SHAKE, EAT, CLEAN, TOILET, HEAL, BED, WAKE, GROW, LEAVE, ARRIVE, MEET };
-enum Need : uint8_t { IDLE, SPENT, DYING, SICK, SAD, TOILET_NEED, HUNGRY, DIRTY, TIRED, BORED, OUTING };
-enum Act : uint8_t { A_NONE, A_FEED, A_PLAY, A_CLEAN, A_SLEEP, A_TOILET, A_HEAL, A_WAKE, A_JUMP, A_MOON, A_HOME, A_BACK };
-enum Screen : uint8_t { HOME, RING, PICK };
+enum Anim : uint8_t { NONE, HAPPY, NO, HATCH, SHAKE, EAT, TOILET, HEAL, BED, WAKE, GROW, LEAVE, ARRIVE, MEET, AMBULANCE, CURE, TREAT, REFUSE };
+enum Need : uint8_t { IDLE, SPENT, DYING, SICK, SAD, TOILET_NEED, HUNGRY, DIRTY, TIRED, BORED, OUTING, MESSY, HURT };
+enum Act : uint8_t { A_NONE, A_FEED, A_PLAY, A_CLEAN, A_SLEEP, A_TOILET, A_HEAL, A_WAKE, A_OUT, A_HOME, A_TIDY };
+enum Screen : uint8_t { HOME, CARDS, MIRROR, COOKING, BATH, BEDSIDE, TIDYING, TRAITING };
+// The places, and the game that is played in each. Jumping and bricks are played at home.
+enum Place : uint8_t { INDOORS, PARK, BEACH, MOON, SKATE, GARDEN, LASER, BRICKS, ROCKS = INDOORS };
 
 static const float H = 3600;
-static const uint32_t SAVE_MAGIC = 0x54414D31; // changes whenever the layout of Pet does
+static const uint32_t SAVE_MAGIC = 0x54414D31; // new fields go at the end of Pet, so older saves still load
 
 // What a finger on the body feels like to the pet, and what the player is holding out to it.
 enum Feel : uint8_t { NOTHING, PETTED, TICKLED, HUGGED, NOSE, EYE_LEFT, EYE_RIGHT, BELLY, DIZZY };
-enum Hand : uint8_t { EMPTY, FOOD, NEEDLE };
+enum Hand : uint8_t { EMPTY, FOOD, NEEDLE, SPONGE };
 
 struct Pet {
   uint32_t magic;
@@ -42,12 +47,19 @@ struct Pet {
   float warmth, food, fun, energy, health, age, dirt, poopIn, holding, care, anger, stuffed;
   float awakeTired, spentFor, sleptFor, sadFor, placeFor, sinceOut;
   int32_t best[2];
+  uint8_t place; int32_t bests[8]; uint16_t traits; bool dishAsked; uint8_t ward[2], wardN, cured, legoN; float bandage, wardFor, legoFor; // added later; moon and best above are only read from older saves
 };
+static const size_t OLD_SAVE = offsetof(Pet, place);
 
-struct Item { float x, w, h; bool passed, on; };
-struct Game { bool on, moon, over, pal; int score; float y, vy, speed, gap, ground, palY, palV; uint32_t ended; Item items[8]; };
+struct Item { float x, y, vx, vy, w, h, t; uint8_t kind; bool on, passed, passed2; };
+struct Rider { float y, vy, trick; bool air, ramp; };
+struct Burst { float x, y, t; };
+struct Game {
+  bool on, over, pal, left, willing; uint8_t type, piece, shape; int score, lives, lane, warn, laid, px, py; uint32_t ended, hopAt;
+  float x, y, palX, speed, gap, ground, time, next, duck, safe, rayX, rayT; Rider me, palRide; Item ball, bot, items[10]; Burst pop; int8_t cells[4][2]; uint8_t board[14][8];
+};
 // How a body is drawn, apart from the pet's own state: also used for the friend.
-struct Look { uint8_t kind, stage; bool run, air, asleep, sick, happy, crown, antennas; int temper; };
+struct Look { uint8_t kind, stage; bool run, air, asleep, sick, happy, crown; uint8_t hat; int temper; bool squat = false; };
 
 class Tamiyoshi {
 public:
@@ -63,15 +75,23 @@ public:
     now = last = ms;
     if (saved && saved->magic == SAVE_MAGIC && saved->stage <= GONE && saved->kind <= RABBIT && saved->dish < DISH_COUNT) p = *saved;
     else fresh();
+    if (p.moon) { p.moon = false; p.place = MOON; } if (p.place > LASER) p.place = INDOORS;
+    if (p.best[0] || p.best[1]) { p.bests[ROCKS] = p.best[0]; p.bests[MOON] = p.best[1]; p.best[0] = p.best[1] = 0; }
   }
   Need need() const {
-    return p.energy <= 0 ? SPENT : p.health < 25 ? DYING : p.sick || p.health < 45 ? SICK : p.fun <= 0 ? SAD
-      : p.poopIn <= 0 && !p.moon ? TOILET_NEED : p.food < 25 ? HUNGRY : p.poop > 1 || p.dirt > 60 ? DIRTY
-      : p.energy < 20 ? TIRED : p.fun < 25 ? BORED : p.sinceOut > 5 * H && !p.moon ? OUTING : IDLE;
+    return p.wardN ? HURT : p.energy <= 0 ? SPENT : p.health < 25 ? DYING : p.sick || p.health < 45 ? SICK : p.fun <= 0 ? SAD
+      : p.poopIn <= 0 && !p.place ? TOILET_NEED : p.food < 25 ? HUNGRY : p.poop > 1 || p.dirt > 60 ? DIRTY
+      : p.legoFor > 1800 && !p.place ? MESSY : p.energy < 20 ? TIRED : p.fun < 25 ? BORED : p.sinceOut > 5 * H && !p.place ? OUTING : IDLE;
   }
   bool alive() const { return p.stage >= BABY && p.stage <= ADULT; }
-  bool calling() const { return alive() && !p.asleep && !game.on && need() != IDLE; }
+  bool calling() const { return alive() && !p.asleep && !game.on && screen == HOME && need() != IDLE; }
   bool playing() const { return game.on; }
+  const Game &round() const { return game; }
+  int card() const { return cardNow(); }
+  int propCount() const { return propN; }
+  void propAt(int i, int &x, int &y, int &kind, bool &used) const { x = props[i].x; y = props[i].y; kind = props[i].kind; used = props[i].used; }
+  void woundAt(int &x, int &y) const { float a, b; wound(p.ward[0], a, b); x = a * 3; y = b * 3; }
+  int traitNow() const { return traitAt; }
   Screen where() const { return screen; }
   Anim doing() const { return anim; }
 
@@ -81,13 +101,17 @@ public:
 
   // Called on every frame with the state of the finger, in screen pixels.
   void touch(bool down, int x, int y) {
-    if (down && !held) { held = true; touched = pressAt = now; startX = fx = x; startY = fy = y; far = 0; turns = 0; ticklish = 0; lastDx = 0; onBody = land(x, y); }
+    if (down && !held) { held = true; touched = pressAt = now; startX = fx = x; startY = fy = y; far = 0; turns = 0; ticklish = 0; lastDx = 0; onBody = swallow = false; edge = 0; if (game.on) gameTouch(0); else if (scene()) sceneTouch(0); else onBody = land(x, y); }
     else if (down) {
       float dx = x - fx, dy = y - fy, d = hyp(dx, dy); if (d < 2) return;
       touched = now; far = fmaxf(far, hyp(x - startX, y - startY)); fx = x; fy = y;
+      if (game.on) { gameTouch(1); return; } if (swallow) return; if (scene()) { sceneTouch(1); return; }
+      if (edge) { pull(x - startX, y - startY); return; }
       if (onBody && far > 14) stroke(dx, dy, d);
     } else if (held) {
-      held = carrying = false; if (!onBody) return;
+      held = carrying = false; int from = edge; edge = 0; if (game.on) { gameTouch(2); return; } grip = quitting = false; if (swallow) { swallow = false; return; } if (scene()) { sceneTouch(2); return; } leafing = false;
+      if (from && far <= 14) nudge(from);
+      if (!onBody) return;
       if (p.stage == CHOOSE) { chooseBy(fx - startX); return; }
       if (far <= 14 && now - pressAt < 500 && alive()) prod(startX, startY);
     }
@@ -98,7 +122,8 @@ public:
   void shaken() {
     touched = now;
     if (p.stage == EGG) { warm(12); return; }
-    if (!alive() || game.on || busy() || now - lastShake < 1500) return;
+    if (screen == TRAITING) { settleTraits(); return; }
+    if (!alive() || game.on || busy() || p.wardN || now - lastShake < 1500) return;
     lastShake = now; screen = HOME; hand = EMPTY;
     if (p.asleep) { flash(L("ששש... אני ישן.", "Shh... I'm asleep.")); return; }
     p.anger = clamp(p.anger + 8); sense(DIZZY, 2200); flash(temper() ? L("די לנענע אותי!", "Stop shaking me!") : L("וואו, הכול מסתובב!", "Whoa, everything spins!"));
@@ -110,10 +135,10 @@ public:
     if (later && now >= laterAt) { flash(later); later = nullptr; }
     if (anim && now - animAt >= animFor) finish();
     if (game.on) run(dt < .04f ? dt : .04f);
-    if (screen != HOME && now - touched > 12000) screen = HOME;
+    sceneFrame(dt < .1f ? dt : .1f); chat();
     if (hand && now - touched > 15000) hand = EMPTY;
     if (feel && now >= feelUntil) feel = NOTHING;
-    if (held && onBody && far <= 14 && now - pressAt > 800) hug(dt);
+    if (held && onBody && !hand && far <= 14 && now - pressAt > 800) hug(dt);
     if (hand && alive()) offer(dt);
     settle(dt < .1f ? dt : .1f);
     if (msg && now >= msgUntil) msg = nullptr;
@@ -125,8 +150,9 @@ private:
   const char *msg = nullptr, *later = nullptr;
   char buf[160];
   Anim anim = NONE;
-  bool bad = false, toMoon = false;
-  int hadPoop = 0; float hadDirt = 0;
+  bool bad = false; uint8_t bound = INDOORS;
+  uint8_t deck = 0;
+  bool leafing = false, grip = false, flicked = false; int edge = 0; float cardPos = 0, cardTo = 0, cardBase = 0, gripX = 0, gripY = 0, rootX = 0, rootY = 0; uint32_t rootAt = 0;
   Screen screen = HOME;
   Game game = {};
   bool held = false, onBody = false, carrying = false; float fx = 120, fy = 120, startX = 0, startY = 0, far = 0, lastDx = 0, leanX = 0, leanY = 0;
@@ -149,29 +175,34 @@ private:
   void fresh() {
     memset(&p, 0, sizeof p); p.magic = SAVE_MAGIC; p.stage = CHOOSE;
     p.food = 55; p.fun = 50; p.energy = 85; p.health = 100; p.poopIn = .5f * H; p.care = 70;
-    p.dish = (uint8_t)(rnd() * DISH_COUNT) % DISH_COUNT; anim = NONE; msg = later = nullptr; screen = HOME; game.on = false;
+    p.dish = (uint8_t)(rnd() * DISH_COUNT) % DISH_COUNT; anim = NONE; msg = later = nullptr; screen = HOME; hand = EMPTY; game.on = false; propN = 0; rubbed = 0;
   }
   void warm(float n) { p.warmth += n; play(SHAKE, 500); flash(p.warmth > 60 ? L("משהו זז בפנים!", "Something moved inside!") : L("הביצה זזה קצת.", "The egg moved a little.")); }
   void sense(Feel f, uint32_t ms) { feel = f; feelUntil = now + ms; }
 
   // ---- Touch. land() handles buttons and returns true when the finger is on the pet itself.
   bool land(int x, int y) {
-    if (game.on) { jump(); return false; }
     if (p.stage == CHOOSE) return true;
     if (p.stage == EGG) { warm(4); return true; }
-    if (p.stage == GONE) { if (y > 180) { fresh(); dirtySave = true; } return false; }
-    if (screen != HOME) {
-      Act list[6]; int n = options(list);
-      for (int i = 0; i < n; i++) { int bx, by; spot(i, n, bx, by); if (hyp(x - bx, y - by) <= discR() + 5) { screen = HOME; press(list[i]); return false; } }
-      screen = HOME; return false;
-    }
+    if (p.stage == GONE) { rubbed = 0; return true; }
     if (busy()) return false;
-    if (y > 206) { if (hand) hand = EMPTY; else if (p.asleep) press(A_WAKE); else { screen = RING; msg = nullptr; } return false; }
+    if (y > (p.asleep ? 180 : 206)) { edge = 2; return false; }
     if (hand) { carrying = true; return false; }
+    if (y < 32 && abs(x - 120) < 60) { edge = 3; return false; }
     Act wish = wishAct(); if (wish && !talking() && !wide() && hyp(x - 192, y - 50) < 26) { press(wish); return false; }
-    if (!p.moon) roamAt = now; // a touch calls it back to the glass
+    if (p.place && !wide() && hyp(x - TOY_X, y - TOY_Y) < 28) { press(A_PLAY); return false; }
+    if (!p.asleep && (x < 28 || x > 212)) { edge = 1; return false; }
+    roamAt = now; // a touch calls it back to the glass
     return true;
   }
+  // The rims: the sides and the bottom lead to the rooms, the top shows how it is doing, and at night the sun is pulled up.
+  void pull(float dx, float dy) {
+    if (p.asleep) { sunUp = fmaxf(0, fminf(70, -dy)); if (edge == 2 && dy < -58) { edge = 0; sunUp = 0; press(A_WAKE); } return; }
+    if (edge == 3) { if (dy > 36) { edge = 0; swallow = true; enter(MIRROR); } return; }
+    if (edge == 1 ? fabsf(dx) > 40 : dy < -36) { edge = 0; swallow = true; openCards(p.place ? PLACES : ROOMS); }
+  }
+  void nudge(int from) { sunUp = 0; if (p.asleep) { flash(L("משוך את השמש למעלה", "Pull the sun up to wake me")); return; } if (hand) { hand = EMPTY; return; } if (from == 3) enter(MIRROR); else openCards(p.place ? PLACES : ROOMS); }
+  float sunUp = 0;
   void chooseBy(float swipe) {
     int by = swipe < -25 || (far <= 14 && startX > 180) ? 1 : swipe > 25 || (far <= 14 && startX < 60) ? 2 : 0;
     if (by) { p.kind = (p.kind + by) % 3; midX = by == 1 ? 70 : 10; return; }
@@ -179,13 +210,14 @@ private:
   }
   void stroke(float dx, float dy, float d) {
     if (p.stage == EGG) { p.warmth += d * .04f; if (!anim) play(SHAKE, 300); return; }
+    if (p.stage == GONE) { rubbed += d; if (rubbed > 260) { fresh(); dirtySave = true; onBody = false; } return; }
     if (!alive() || busy()) return;
     if (p.asleep) { sense(PETTED, 900); return; }
     // Quick rubbing from side to side is a tickle; anything calmer is petting.
     if (fabsf(dx) > 3 && fabsf(dx) > fabsf(dy)) { if (lastDx * dx < 0) { turns = now - turnAt < 450 ? turns + 1 : 1; turnAt = now; } lastDx = dx; }
     if (now - turnAt > 600) turns = 0;
     // Rubbing wipes off the dirt, and sweeps away what lies at its feet.
-    if (p.dirt > 0) { float was = p.dirt; p.dirt = fmaxf(0, p.dirt - d * .05f); if (was >= 22 && p.dirt < 22) { flash(L("איזה כיף, אני נקי!", "Yay, I'm clean!")); play(HAPPY, 1400); dirtySave = true; } }
+    if (p.dirt > 0) { float was = p.dirt; p.dirt = fmaxf(0, p.dirt - d * .05f); if (was >= 22 && p.dirt < 22) { flash(L("איזה כיף, אני נקי!", "Yay, I'm clean!")); play(HAPPY, 1400); dirtySave = true; react(CLEANED); } }
     if (p.poop && fy > 165 && fabsf(fx - 120) > 35) { rubbed += d; if (rubbed > 60) { rubbed = 0; p.poop--; dirtySave = true; if (!p.poop) flash(L("תודה, הרבה יותר טוב.", "Thanks, much better.")); } }
     if (turns >= 3) {
       if (feel != TICKLED) flash(temper() == 2 ? L("תפסיק כבר!!", "Stop it already!!") : L("חחח! זה מדגדג!", "Haha! That tickles!"));
@@ -220,31 +252,40 @@ private:
   }
   // Food and medicine are carried to the pet with a finger.
   void offer(float dt) {
-    if (!carrying) { float q = fminf(1, dt * 6); handX += ((hand == FOOD ? 120 : 150) - handX) * q; handY += (190 - handY) * q; return; } // put down, it waits below
+    if (!carrying) { float q = fminf(1, dt * 6); handX += ((hand != NEEDLE ? 120 : 150) - handX) * q; handY += (190 - handY) * q; return; } // put down, it waits below
     handX = fx; handY = fy - (hand == FOOD ? 24 : 0);
+    if (hand == SPONGE) { // foam wherever it is rubbed
+      float d = hyp(fx - soapX, fy - soapY); soapX = fx; soapY = fy; if (d > 60 || hyp(fx / 3 - midX, fy / 3 - midY) > size * 1.25f) return; soaped += d; p.dirt = fmaxf(0, p.dirt - d * .12f);
+      if (soaped > 1300) { soaped = 0; hand = EMPTY; p.dirt = 0; p.poop = 0; p.energy = clamp(p.energy - 5); p.anger = fmaxf(0, p.anger - 20); play(HAPPY, 2000); flash(L("איזה כיף, אני נקי!", "Yay, I'm clean!")); react(CLEANED); dirtySave = true; } return;
+    }
     if (hand == FOOD) {
-      if (hyp(handX - midX * 3, handY - (midY + size * .3f) * 3) < 34 && now - biteAt > 330) { biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
+      if (hyp(handX - midX * 3, handY - (midY + size * .3f) * 3) < 34 && now - biteAt > 330) { if (!p.place && meal != p.dish) { hand = EMPTY; refuseMeal(); return; } biteAt = now; if (++bites >= 4) { hand = EMPTY; feed(); } }
     } else if (hyp(handX / 3 - midX, handY / 3 - midY) < size * .85f) { near_ += dt; if (near_ > .45f) { hand = EMPTY; heal(); } }
     else near_ = 0;
+  }
+  float soaped = 0, soapX = 0, soapY = 0;
+  void refuseMeal() { // it won't touch it, and is as hungry as before
+    p.anger = clamp(p.anger + 15); p.fun = clamp(p.fun - 3); dirtySave = true; play(REFUSE, 1500); snprintf(buf, sizeof buf, L("%s? אני אוהב רק %s!", "%s? I only like %s!"), menuName(meal), L(DISHES[p.dish].name, DISHES[p.dish].en)); flash(buf, 4500);
   }
   bool talking() const { return msg || p.stage <= EGG || (calling() && !hand && (now - wishAt) % 20000 < 5000); }
   // The scenery is only for moments that need it, and now and then when nothing is going on.
   bool wide() const {
-    if (anim == CLEAN || anim == TOILET || anim == BED || anim == LEAVE || anim == ARRIVE || anim == MEET) return true;
-    if (!alive() || p.asleep || hand || feel || held || need() != IDLE) return false;
-    return p.moon ? (now - roamAt) % 24000 < 9000 : now - roamAt > 60000 && (now - roamAt) % 75000 > 62000;
+    if (anim == TOILET || anim == BED || anim == LEAVE || anim == ARRIVE || anim == MEET) return true;
+    if (!alive() || p.asleep || hand || feel || held || p.wardN || need() != IDLE) return false;
+    return p.place ? (now - roamAt) % 30000 > 21000 : now - roamAt > 60000 && (now - roamAt) % 75000 > 62000;
   }
   Act wishAct() const {
     if (!alive() || p.asleep) return A_NONE;
     switch (need()) {
       case HUNGRY: return A_FEED; case TIRED: case SPENT: return A_SLEEP; case TOILET_NEED: return A_TOILET; case SICK: case DYING: return A_HEAL;
-      case DIRTY: return A_CLEAN; case BORED: case SAD: return A_PLAY; case OUTING: return A_MOON; default: return A_NONE;
+      case DIRTY: return A_CLEAN; case BORED: case SAD: return A_PLAY; case OUTING: return A_OUT; case MESSY: return A_TIDY; default: return A_NONE;
     }
   }
   void settle(float dt) {
     if (need() != wished) { wished = need(); wishAt = now; }
     static const float full[] = {25, 28, 31}; float to = p.stage <= EGG ? 21 : full[p.stage == GONE ? 0 : p.stage - BABY], x = 40, y = 41;
-    if (talking()) { to = p.stage <= EGG ? 19 : to * .78f; y = 53; }
+    if (p.wardN || anim == TREAT) { to = 19; y = 43; } else if (screen == TRAITING) { to = 15; y = 43; }
+    else if (talking()) { to = p.stage <= EGG ? 19 : to * .78f; y = 53; }
     else if (alive() && !hand && !p.asleep && (now / 1000) % 30 >= 26) { to *= 1.35f; y = 44; } // comes right up to the glass
     if (feel == PETTED || feel == TICKLED) x += (fx - 120) * .02f;
     x += leanX * 2; y += leanY;
@@ -257,18 +298,22 @@ private:
   }
   Mood mood() const {
     if (p.stage == GONE) return GREY;
-    if (game.on) return game.moon ? SPACE : SKY;
-    if (p.moon && alive()) return SPACE;
+    static const Mood there[] = {CALM, GRASS, SEA, SPACE, STREET, SKY, NEON, TOYS};
+    if (game.on) return game.type == ROCKS ? SKY : there[game.type];
+    if (anim == AMBULANCE) return SKY; if (p.wardN || anim == TREAT) return WATER;
+    if (screen == CARDS) { int c = cardNow(); if (c >= MEAL) return HUNGER; static const Mood room[] = {HUNGER, TOYS, WATER, SLEEPY, QUEASY, GRASS, HUNGER}; if (c >= KITCHEN) return room[c - KITCHEN]; return deck == GAMES ? c == ROCKS ? SKY : TOYS : there[c]; }
+    static const Mood in[] = {CALM, CALM, CALM, HUNGER, WATER, SLEEPY, TOYS, LOVE}; if (screen != HOME && alive()) return in[screen];
+    if (p.place == MOON && alive()) return SPACE;
     if (!alive()) return CALM;
     if (p.asleep) return anim == BED && now - animAt < 2000 ? SLEEPY : NIGHT;
     if (anim == HEAL && now - animAt < 1600) return QUEASY;
     if (feel == PETTED || feel == TICKLED || feel == HUGGED || feel == BELLY || anim == HAPPY || anim == HEAL || anim == GROW || anim == HATCH) return LOVE;
-    if (hand == FOOD || anim == EAT) return HUNGER;
+    if (hand == FOOD || anim == EAT) return HUNGER; if (hand == SPONGE) return WATER; if (anim == REFUSE) return CROSS;
     if (anim == TOILET) return WATER;
     if (temper()) return temper() == 2 ? FURIOUS : CROSS;
     switch (need()) {
       case SICK: case DYING: return QUEASY; case SAD: case BORED: return BLUE; case HUNGRY: return HUNGER; case TIRED: case SPENT: return SLEEPY;
-      case TOILET_NEED: return WATER; case DIRTY: return MUDDY; case OUTING: return SKY; default: return CALM;
+      case TOILET_NEED: return WATER; case DIRTY: return MUDDY; case OUTING: return SKY; case MESSY: return TOYS; default: return there[p.place];
     }
   }
   static void mix(float *c, uint32_t with, float much) { for (int i = 0; i < 3; i++) c[i] += ((with >> (16 - i * 8) & 255) - c[i]) * much; }
@@ -297,26 +342,28 @@ private:
     if (p.stage == EGG) { p.warmth += dt * 100 / 60; if (p.warmth >= 100) { p.stage = BABY; play(HATCH, 1800); flash(L("היי! אני טמלולי!", "Hi! I'm Tamalulli!"), 4000); dirtySave = true; } return; }
     p.age += dt;
     bool wish = !p.asleep && need() != IDLE;
-    p.anger = clamp(p.anger + (wish ? dt * 100 / 1800 : -dt * 100 / 90));
+    p.anger = clamp(p.anger + (wish && !p.wardN ? dt * 100 / (has(T_SHORT) ? 600 : has(T_POLITE) ? 4500 : 1800) : -dt * 100 / 90));
     p.sleptFor = p.asleep ? p.sleptFor + dt : 0;
-    p.food = drop(p.food, 9, dt);
-    p.fun = p.moon ? clamp(p.fun + dt * 100 / 1200) : p.sleptFor > 48 * H ? clamp(p.fun - dt * 100 / (24 * H)) : drop(p.fun, wish ? 4 : 8, dt);
+    p.food = drop(p.food, has(T_GREEDY) ? 7 : 9, dt);
+    p.fun = p.place ? clamp(p.fun + dt * 100 / 1200) : p.sleptFor > 48 * H ? clamp(p.fun - dt * 100 / (24 * H)) : drop(p.fun, wish ? 4 : 8, dt);
     p.sadFor = p.fun <= 0 ? p.sadFor + dt : 0;
-    p.energy = clamp(p.energy + (p.asleep ? dt * 100 / 30 : -dt * 100 / ((p.moon ? 5 : 14) * H)));
+    p.energy = clamp(p.energy + (p.asleep ? dt * 100 / 30 : -dt * 100 / ((p.place ? 5 : 14) * (has(T_LAZY) ? 1.4f : has(T_HYPER) ? .75f : 1) * H)));
     p.stuffed = fmaxf(0, p.stuffed - dt / (2 * H));
     p.awakeTired = p.asleep ? 0 : p.energy <= 0 ? p.awakeTired + dt : p.awakeTired;
     if (p.awakeTired >= 4 * H) ill(L("לא ישנתי מספיק ונהייתי חולה.", "I'm ill from too little sleep."));
     p.spentFor = !p.asleep && p.energy <= 0 ? p.spentFor + dt : 0;
-    p.sinceOut = p.moon ? 0 : p.sinceOut + dt;
-    if (p.moon && !game.on) { p.placeFor += dt; if (p.placeFor > 1800 || p.energy < 8) { p.moon = p.friendHere = false; flash(L("חזרנו הביתה.", "We're back home."), 4000); } }
-    if (!p.asleep && !p.moon) { p.poopIn -= dt; if (p.poopIn <= 0) p.holding += dt; p.dirt = clamp(p.dirt + dt * 10 / H); }
+    p.bandage = fmaxf(0, p.bandage - dt); if (p.wardN && (p.wardFor += dt) > 1800) discharge(); // left alone, it is sent home after half an hour
+    if (!p.asleep && !p.place) p.legoFor = p.legoN ? p.legoFor + dt : 0;
+    p.sinceOut = p.place ? 0 : p.sinceOut + dt;
+    if (p.place && !game.on) { p.placeFor += dt; if (p.placeFor > 1800 || p.energy < 8) { p.place = INDOORS; p.friendHere = false; if (screen == CARDS) screen = HOME; flash(L("חזרנו הביתה.", "We're back home."), 4000); } }
+    if (!p.asleep && !p.place) { p.poopIn -= dt; if (p.poopIn <= 0) p.holding += dt; p.dirt = clamp(p.dirt + dt * 10 / H); }
     if (p.holding >= H) { if (p.poop < 4) p.poop++; p.fun = clamp(p.fun - 35); emptied(); flash(L("אופס... לא הספקתי.", "Oops... too late."), 6000); if (!anim) play(NO, 1200); }
     float harm = p.asleep ? 0 : (p.food <= 0) + (p.fun <= 0) * .5f + (p.poop >= 3) * .7f + (p.dirt >= 100) * .5f + (p.sick ? 1.3f : 0);
     p.health = clamp(p.health + (harm > 0 ? -dt * 100 / (72 * H) * fminf(1, harm) : dt * 100 / (36 * H)));
     p.care += ((p.food + p.fun + p.health) / 3 - p.care) * fminf(1, dt / (24 * H));
     if (p.health <= 0 || p.sadFor >= 48 * H || p.spentFor >= 3 * H) {
       p.cause = p.health <= 0 ? 0 : p.spentFor >= 3 * H ? 2 : 1; p.was = p.stage; p.stage = GONE;
-      p.moon = p.friendHere = p.asleep = false; game.on = false; anim = NONE; msg = later = nullptr; screen = HOME; dirtySave = true; return;
+      p.place = INDOORS; p.friendHere = p.asleep = false; p.wardN = 0; hand = EMPTY; game.on = false; anim = NONE; msg = later = nullptr; screen = HOME; dirtySave = true; return;
     }
     uint8_t next = p.age >= 72 * H ? ADULT : p.age >= H ? CHILD : BABY;
     if (next != p.stage) { p.stage = next; if (next == ADULT) p.crown = p.care > 65; if (!busy()) play(GROW, 2000); flash(L("גדלתי!", "I grew up!"), 4000); dirtySave = true; }
@@ -325,109 +372,62 @@ private:
 
   void refuse(const char *why) { play(NO, 900); flash(why); }
 
-  int options(Act *o) const {
-    if (screen == PICK) { o[0] = A_JUMP; o[1] = A_MOON; return 2; }
-    if (p.moon) { o[0] = A_PLAY; o[1] = A_FEED; o[2] = A_HOME; return 3; }
-    o[0] = A_FEED; o[1] = A_PLAY; o[2] = A_CLEAN; o[3] = A_SLEEP; o[4] = A_TOILET; o[5] = A_HEAL; return 6;
-  }
-  int discR() const { return screen == PICK ? 42 : 27; }
-  void spot(int i, int n, int &x, int &y) const {
-    if (screen == PICK) { x = i ? 68 : 172; y = 118; return; }
-    float a = i * 2 * (float)M_PI / n - (float)M_PI / 2; x = 120 + lroundf(cosf(a) * 89); y = 120 + lroundf(sinf(a) * 89);
-  }
   static bool answers(Need n, Act a) {
     switch (n) {
       case HUNGRY: return a == A_FEED; case TIRED: case SPENT: return a == A_SLEEP; case DIRTY: return a == A_CLEAN;
       case TOILET_NEED: return a == A_TOILET; case SICK: case DYING: return a == A_HEAL;
-      case BORED: case SAD: case OUTING: return a == A_PLAY || a == A_JUMP || a == A_MOON; default: return false;
+      case MESSY: return a == A_TIDY; case BORED: case SAD: case OUTING: return a == A_PLAY || a == A_OUT; default: return false;
     }
   }
   void press(Act a) {
     Need wish = need(); int mad = temper(); dirtySave = true;
-    if ((a == A_PLAY || a == A_JUMP || a == A_MOON) && p.sick) { refuse(L("כואב לי. קודם תרופה.", "I feel ill. Medicine first.")); return; }
-    if ((a == A_PLAY || a == A_JUMP || a == A_MOON) && p.energy < 8) { refuse(L("אין לי כוח. קודם לישון.", "I'm worn out. Sleep first.")); return; }
+    if ((a == A_PLAY || a == A_OUT) && p.sick) { refuse(L("כואב לי. קודם תרופה.", "I feel ill. Medicine first.")); return; }
+    if ((a == A_PLAY || a == A_OUT) && p.energy < 8) { refuse(L("אין לי כוח. קודם לישון.", "I'm worn out. Sleep first.")); return; }
     switch (a) {
-      case A_FEED: hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
-      case A_PLAY: if (p.moon) start(true); else { screen = PICK; msg = nullptr; } break;
-      case A_JUMP: start(false); break;
-      case A_MOON: toMoon = true; p.energy = clamp(p.energy - 3); msg = nullptr; play(LEAVE, 1300); break;
-      case A_HOME: toMoon = false; p.energy = clamp(p.energy - 3); msg = nullptr; play(LEAVE, 1300); break;
-      case A_CLEAN: hadPoop = p.poop; hadDirt = p.dirt; p.poop = 0; p.dirt = 0; p.energy = clamp(p.energy - 5); play(CLEAN, 2400); flash(L("מטאטאים...", "Sweeping up..."), 1800); afterwards(L("נקי.", "All clean."), 1800); break;
-      case A_SLEEP: p.asleep = true; play(BED, 4200); flash(L("לילה טוב...", "Good night..."), 4200); break;
+      case A_FEED: if (!p.place) { openCards(MEALS); break; } meal = p.dish; hand = FOOD; bites = 0; handX = 120; handY = 196; flash(L("תביא לי את זה לפה!", "Bring it to my mouth!"), 2500); break;
+      case A_PLAY: if (p.place) start(p.place); else openCards(GAMES); break;
+      case A_OUT: openCards(PLACES); break;
+      case A_TIDY: if (p.legoN) startTidying(); else refuse(L("אין מה לסדר.", "Nothing to tidy.")); break;
+      case A_HOME: travel(INDOORS); break;
+      case A_CLEAN: takeSponge(); break;
+      case A_SLEEP: startBedside(); break;
       case A_WAKE: p.asleep = false; if (p.energy < 30) p.awakeTired += 2 * H; msg = nullptr; play(WAKE, 1200); break;
-      case A_TOILET:
-        if (p.poopIn > 1.2f * H) { refuse(L("אני לא צריך עכשיו.", "I don't need to go.")); break; }
-        emptied(); p.fun = clamp(p.fun + 5); play(TOILET, 4400); flash(L("רגע... אני באמצע.", "One moment... I'm busy."), 2600); afterwards(L("אחחח, הרבה יותר טוב.", "Ahh, much better."), 2600); break;
+      case A_TOILET: startBath(); break;
       case A_HEAL: hand = NEEDLE; near_ = 0; handX = 150; handY = 196; flash(L("תקרב אליי את התרופה.", "Bring me the medicine."), 2500); break;
       default: break;
     }
-    if (answers(wish, a)) { if (mad && !game.on && a != A_PLAY) flash(mad == 2 ? L("סוף סוף! כמה אפשר לחכות?!", "Finally! What took you so long?!") : L("סוף סוף!", "Finally!"), 2000); p.anger = fmaxf(0, p.anger - 50); }
+    if (answers(wish, a)) { if (mad && screen == HOME && !game.on) flash(mad == 2 ? L("סוף סוף! כמה אפשר לחכות?!", "Finally! What took you so long?!") : L("סוף סוף!", "Finally!"), 2000); p.anger = fmaxf(0, p.anger - 50); }
+    else if (wish != IDLE && wish != HURT && wish != SPENT && wish != DYING && a != A_WAKE && a != A_HOME && !(p.place && a == A_FEED)) p.anger = clamp(p.anger + 10); // not what it asked for
   }
   void heal() {
     bool was = p.sick || p.health < 70; // medicine without a reason makes a healthy pet ill
     if (was) { p.sick = false; p.stuffed = p.awakeTired = 0; p.health = clamp(p.health + 35); } else ill("");
-    bad = !was; play(HEAL, 3400); flash(L("איי! רק דקירה קטנה.", "Ow! Just a little prick."), 1800); afterwards(was ? L("כבר יותר טוב.", "I feel better.") : L("לא הייתי חולה! עכשיו אני כן.", "I wasn't ill! Now I am."), 1800); dirtySave = true;
+    bad = !was; play(HEAL, 3400); flash(L("איי! רק דקירה קטנה.", "Ow! Just a little prick."), 1800); afterwards(was ? L("כבר יותר טוב.", "I feel better.") : L("לא הייתי חולה! עכשיו אני כן.", "I wasn't ill! Now I am."), 1800); dirtySave = true; react(was ? HEALED : BAD);
   }
   void feed() {
     bool over = p.food > 85;
     p.food = clamp(p.food + 25); p.poopIn -= .4f * H; p.dirt = clamp(p.dirt + 3); play(EAT, 1500); dirtySave = true;
-    if (!over) { p.energy = clamp(p.energy + 8); flash(L("טעים!", "Yummy!")); return; }
+    if (!over) { p.energy = clamp(p.energy + 8); flash(L("טעים!", "Yummy!")); react(FED); return; }
     p.stuffed++; flash(L("אוף, אכלתי יותר מדי.", "Oof, I ate too much.")); if (p.stuffed >= 3) ill(L("אכלתי יותר מדי וכואבת לי הבטן.", "I ate too much. My tummy hurts."));
   }
   void finish() {
     Anim a = anim; anim = NONE;
-    if (a == LEAVE) { p.moon = toMoon; p.placeFor = 0; roamAt = now; p.friendHere = p.moon && rnd() < .5f; play(ARRIVE, 1300); if (!p.moon) flash(L("חזרנו הביתה.", "We're back home.")); }
-    else if (a == ARRIVE && p.friendHere) { p.fun = clamp(p.fun + 10); play(MEET, 2800); flash(L("פגשתי את שניר!", "I met Snir!"), 5000); }
+    if (a == LEAVE) { p.place = bound; p.placeFor = 0; roamAt = now; p.friendHere = p.place && rnd() < .5f; play(ARRIVE, 1300); if (!p.place) flash(L("חזרנו הביתה.", "We're back home.")); }
+    else if (a == ARRIVE && p.friendHere) { p.fun = clamp(p.fun + 10); play(MEET, 2800); snprintf(buf, sizeof buf, L("פגשתי את %s!", "I met %s!"), friendName()); flash(buf, 2800); }
+    else if ((a == ARRIVE || a == MEET) && p.place) { roamAt = now; flash(a == MEET ? invitation() : placeLine(), 2600); if (a == ARRIVE) afterwards(invitation(), 2600); }
+    else if (a == AMBULANCE) { p.place = INDOORS; p.friendHere = false; p.wardN = ailing; propN = 0; screen = HOME; msg = nullptr; }
+    else if (a == CURE) { p.cured |= 1 << heals; if (p.wardN > 1) { p.ward[0] = p.ward[1]; p.wardN = 1; msg = nullptr; } else { play(TREAT, 2800); flash(L("הרבה יותר טוב. תודה, דוקטור!", "Much better. Thank you, doctor!"), 2800); } }
+    else if (a == TREAT) discharge();
     dirtySave = true;
   }
 
-  // The jumping games: rocks at home, craters on the moon.
-  static constexpr int RX = 22, FLOOR = 58;
-  void start(bool moon) {
-    memset(&game, 0, sizeof game); game.on = true; game.moon = moon; game.pal = moon && p.friendHere;
-    game.speed = moon ? 36 : 42; game.gap = 30; anim = NONE; screen = HOME;
-    flash(moon ? L("לקפוץ מעל המכתשים!", "Jump over the craters!") : L("לקפוץ מעל המכשולים!", "Jump over the rocks!"), 3000);
-  }
-  void jump() {
-    if (game.over) {
-      if (now - game.ended < 500) return;
-      if (p.energy < 8) { game.on = false; flash(L("אין לי כוח. קודם לישון.", "I'm worn out. Sleep first.")); } else start(game.moon);
-      return;
-    }
-    if (game.y <= 0) { game.vy = game.moon ? 92 : 117; game.y = .01f; }
-  }
-  void run(float dt) {
-    Game &g = game;
-    if (g.over) { if (now - g.ended > 2600) { g.on = false; msg = nullptr; if (g.score > 2) play(HAPPY, 1600); } return; }
-    float pull = g.moon ? 160 : 313, move = g.speed * dt; g.ground += move; g.gap -= move;
-    if (g.y > 0) { g.y += g.vy * dt; g.vy -= pull * dt; if (g.y <= 0) g.y = g.vy = 0; }
-    if (g.gap <= 0) {
-      static const float shape[3][2] = {{5, 6}, {4, 9}, {8, 5}}; int s = (int)(rnd() * 3) % 3;
-      for (Item &o : g.items) if (!o.on) { o = {112, g.moon ? 9 + floorf(rnd() * 9) : shape[s][0], g.moon ? 0 : shape[s][1], false, true}; break; }
-      g.gap = g.speed * (g.moon ? 1.75f + rnd() * .8f : 1.05f + rnd() * .8f);
-    }
-    if (g.pal) { // the friend runs ahead and always jumps in time, so he shows when to jump
-      if (g.palY > 0) { g.palY += g.palV * dt; g.palV -= pull * dt; if (g.palY <= 0) g.palY = g.palV = 0; }
-      else for (Item &o : g.items) if (o.on && o.x > 48 && o.x - 48 < g.speed * .25f) { g.palV = 92; g.palY = .01f; }
-    }
-    float reach = grown() ? 6 : 4;
-    for (Item &o : g.items) if (o.on) {
-      o.x -= move;
-      if (!o.passed && o.x + o.w < RX - (g.moon ? 0 : reach)) { o.passed = true; g.score++; g.speed = fminf(g.moon ? 62 : 85, g.speed + 1.6f); }
-      if (g.moon ? g.y <= 0 && o.x + 2 < RX && o.x + o.w - 2 > RX : o.x < RX + reach && o.x + o.w > RX - reach && g.y < o.h - 1) { lose(); return; }
-      if (o.x < -40) o.on = false;
-    }
-  }
-  void lose() {
-    Game &g = game; g.over = true; g.ended = now; int32_t &b = p.best[g.moon]; if (g.score > b) b = g.score;
-    p.fun = clamp(p.fun + fminf(45, 12 + g.score * 4) + (g.pal ? 6 : 0)); p.energy = clamp(p.energy - 4);
-    snprintf(buf, sizeof buf, L("%s: %d. השיא: %d", "%s: %d. Best: %d"), g.moon ? L("מכתשים", "Craters") : L("מכשולים", "Rocks"), g.score, (int)b); flash(buf, 5000); dirtySave = true;
-  }
+#include "games.h"
+#include "rooms.h"
 
   // ---- Drawing. px() works on the same small grid as the web page, enlarged on this screen.
-  int k = 3, ox = 24, oy = 64, turnX = 0, turnY = 0; bool turned = false;
+  int k = 3, ox = 24, oy = 64, turnX = 0, turnY = 0; bool turned = false; int clipL = 0, clipR = 240;
   void dot(int x, int y, int w, int h, uint8_t c) {
-    if (x < 0) { w += x; x = 0; } if (y < 0) { h += y; y = 0; } if (x + w > 240) w = 240 - x; if (y + h > 240) h = 240 - y;
+    if (x < clipL) { w += x - clipL; x = clipL; } if (y < 0) { h += y; y = 0; } if (x + w > clipR) w = clipR - x; if (y + h > 240) h = 240 - y;
     if (w > 0) for (; h > 0; h--, y++) memset(fb + y * 240 + x, c, w);
   }
   void px(float fx, float fy, int w = 1, int h = 1, uint8_t c = INK) {
@@ -477,8 +477,8 @@ private:
   // The largest size, then the fewest lines, that fits above the scene.
   void say(const char *s, uint8_t col) {
     uint16_t t[100]; int n = decode(s, t, 100); if (!n) return;
-    for (int size = 3; size >= 2; size--) for (int lines = 1; lines <= (size == 3 ? 2 : 3); lines++) {
-      int lh = size * 9, top = (size == 3 ? (lines == 1 ? 32 : 13) : lines == 1 ? 40 : lines == 2 ? 28 : 12), from[3], len[3], i = 0, used = 0;
+    for (int size = 3; size >= 2; size--) for (int lines = 1; lines <= (size == 3 ? 2 : 4); lines++) {
+      int lh = size * 9, top = (size == 3 ? (lines == 1 ? 32 : 13) : lines == 1 ? 40 : lines == 2 ? 28 : lines == 3 ? 16 : 12), from[4], len[4], i = 0, used = 0;
       while (i < n && used < lines) {
         int end = -1, w = 0, j = i, fit = room(top + used * lh, size);
         for (; j <= n; j++) { if (j == n || t[j] == ' ') { if ((w - 1) * size <= fit) end = j; else break; } if (j < n) w += advance(t[j]); }
@@ -487,7 +487,7 @@ private:
         }
         from[used] = i; len[used++] = end - i; i = end + 1;
       }
-      if (i < n && !(size == 2 && lines == 3)) continue;
+      if (i < n && !(size == 2 && lines == 4)) continue;
       if (i < n) cutOff++;
       for (int q = 0; q < used; q++) { int w = (measure(t + from[q], len[q]) - 1) * size; line(t + from[q], len[q], 120 + w / 2 + size, top + q * lh, size, col); }
       return;
@@ -504,38 +504,45 @@ private:
     if (msg) return msg;
     if (p.stage == CHOOSE) return L("איזו חיה לגדל?", "Pick a pet");
     if (p.stage == EGG) return L("תלטף את הביצה כדי לחמם", "Rub the egg to warm it");
-    if (p.asleep) return p.sadFor > 0 ? L("ששש... חלום עצוב.", "Shh... a sad dream.") : p.energy >= 100 ? L("ישנתי מספיק. אפשר להעיר אותי.", "I slept enough. Wake me up.") : L("ששש, ישנים.", "Shh, sleeping.");
+    if (p.asleep) return p.sadFor > 0 ? L("ששש... חלום עצוב.", "Shh... a sad dream.") : p.energy >= 100 ? L("ישנתי מספיק. אפשר להעיר אותי.", "I slept enough. Pull the sun up.") : L("ששש, ישנים.", "Shh, sleeping.");
+    if (const char *g = grumble()) return g;
     switch (need()) {
+      case MESSY: return L("אפשר לסדר את הלגו?", "Could you tidy the bricks?");
       case SPENT: return L("אין לי אנרגיה! לישון עכשיו, או שאני אמות!", "No energy! Let me sleep or I'll die!");
       case DYING: return L("אני מרגיש ממש רע. תעזור לי!", "I feel awful. Please help me!");
       case SICK: return L("כואב לי. אפשר תרופה?", "I feel ill. Medicine, please?");
       case SAD: return L("אני ממש עצוב... תשחק איתי?", "I'm so sad... Play with me?");
       case TOILET_NEED: return L("אני צריך שירותים!", "I need the toilet!");
       case HUNGRY: snprintf(buf, sizeof buf, L("בא לי %s!", "I want %s!"), L(DISHES[p.dish].name, DISHES[p.dish].en)); return buf;
-      case DIRTY: return p.poop > 1 ? L("אפשר לנקות פה?", "Could you clean up?") : L("אני מלוכלך! תשפשף אותי.", "I'm dirty! Rub me clean.");
+      case DIRTY: return p.poop > 1 ? L("אפשר לנקות פה?", "Could you wipe that up?") : L("אני מלוכלך! תשפשף אותי.", "I'm dirty! Rub me clean.");
       case TIRED: return L("בא לי לישון!", "I want to sleep!");
       case BORED: return L("בא לי לשחק!", "I want to play!");
       case OUTING: return L("בא לי לצאת לטייל!", "I want to go out!");
-      default: return p.moon ? (p.friendHere ? L("כיף פה עם שניר!", "It's fun with Snir!") : L("אני על הירח!", "I'm on the moon!")) : L("הכול טוב.", "All is well.");
+      default: return p.place ? placeLine() : L("הכול טוב.", "All is well.");
     }
   }
 
   void body(int cx, int floor_, const Look &l, uint32_t t) {
-    static const int size[3][2] = {{7, 6}, {9, 8}, {10, 11}}; const uint8_t fur = l.antennas ? PAL : BODY;
-    int st = l.stage < BABY ? 0 : l.stage > ADULT ? 2 : l.stage - BABY, rx = size[st][0], ry = size[st][1];
+    static const int size[3][2] = {{7, 6}, {9, 8}, {10, 11}}; const uint8_t fur = l.hat ? PAL : BODY;
+    int st = l.stage < BABY ? 0 : l.stage > ADULT ? 2 : l.stage - BABY, rx = size[st][0], ry = size[st][1]; if (l.squat) { rx += 2; ry -= 3; }
     float since = (now - animAt) / 1000.f; bool well = anim == HEAL && !bad && since > 2.5f;
     float hop = l.run ? 0 : anim == HAPPY || well || anim == WAKE || anim == LEAVE || anim == ARRIVE || anim == MEET ? fabsf(sinf(t / 110.f)) * 5 : l.asleep ? (t / 1400) % 2 : (t / 500) % 2;
     int cy = lroundf(floor_ - ry - 2 - hop), g = (t / 900) % 11, ex = (l.run || l.asleep || anim ? 0 : g == 4 ? 1 : g == 8 ? -1 : 0) * 3;
     if (l.kind == RABBIT) for (int s = -1; s <= 1; s += 2) { int h = st ? 5 : 3; oval(cx + s * (rx - 4), cy - ry - h + 3, 2, h, INK); oval(cx + s * (rx - 4), cy - ry - h + 3, 1, h - 1, fur); }
     if (l.kind == CAT) for (int i = 0; i < 5; i++) { px(cx - rx + 1, cy - ry - 3 + i, i + 1, 1); px(cx + rx - 1 - i, cy - ry - 3 + i, i + 1, 1); }
-    if (l.antennas) for (int q = -1; q <= 1; q += 2) { px(cx + q * 3, cy - ry - 1, 1, 2); px(cx + q * 3 - (q < 0), cy - ry - 3, 2, 2); }
-    else if (l.kind == CHICK) { px(cx, cy - ry - 3, 1, 3); px(cx - 2, cy - ry - 2, 1, 2); px(cx + 2, cy - ry - 2, 1, 2); }
+    if (l.hat == SKATE || l.hat == GARDEN) { px(cx - 3, cy - ry - 3, 7, 1, HEARTS); px(cx - 4, cy - ry - 2, 9, 3, HEARTS); px(cx - 9, cy - ry, 5, 1); } // cap
+    else if (l.hat == PARK) { px(cx - 3, cy - ry - 4, 7, 4, GOLD); px(cx - 8, cy - ry, 17, 1, BROWN); } // sun hat
+    else if (l.hat == LASER) { px(cx - 5, cy - ry - 1, 11, 2); px(cx - 3, cy - ry - 3, 7, 2); px(cx, cy - ry - 6, 1, 3); px(cx - 1, cy - ry - 7, 3, 2, HEARTS); } // helmet with a sensor
+    else if (l.hat == MOON) for (int q = -1; q <= 1; q += 2) { px(cx + q * 3, cy - ry - 1, 1, 2); px(cx + q * 3 - (q < 0), cy - ry - 3, 2, 2); }
+    else if (!l.hat && l.kind == CHICK) { px(cx, cy - ry - 3, 1, 3); px(cx - 2, cy - ry - 2, 1, 2); px(cx + 2, cy - ry - 2, 1, 2); }
     int leg = floor_ - cy - ry, stride = l.run ? (l.air ? 2 : (now / 90) % 2 + 1) : 0;
     px(cx - 5, cy + ry, 3, leg - (stride == 1 ? 2 : 0)); px(cx + 3, cy + ry, 3, leg - (stride == 2 ? 2 : 0));
     oval(cx, cy, rx, ry, INK); oval(cx, cy, rx - 1, ry - 1, fur);
     if (l.kind == CHICK) { px(cx - rx - 2, cy + 1, 3, 3); px(cx + rx, cy + 1, 3, 3); }
     if (l.kind == CAT) for (int y = 2; y <= 4; y += 2) { px(cx - rx - 1, cy + y, 3, 1); px(cx + rx - 1, cy + y, 3, 1); }
     if (l.crown) { static const char *const c[] = {"#.#.#", "#####"}; sprite(c, cx - 2, cy - ry - (l.kind == CHICK ? 5 : 2)); }
+    if (l.hat == PARK) px(cx - 8, cy - ry + 1, 17, 1, BROWN); if (l.hat == SKATE || l.hat == GARDEN) px(cx - 4, cy - ry, 9, 1, HEARTS);
+    if (l.hat == BEACH) { px(cx - 6, cy - 3, 13, 5, WHITE); px(cx - 6, cy - 3, 13, 1); px(cx - 6, cy + 1, 13, 1); px(cx + 8, cy - ry - 3, 1, ry + 4, HEARTS); px(cx + 6, cy - ry - 3, 2, 1, HEARTS); } // mask and snorkel
     int ey = cy - 2, my = cy + 3; bool blink = (now / 160) % 22 == 0;
     for (int s = -1; s <= 1; s += 2) {
       int x = cx + s * 4 + ex - (s < 0);
@@ -552,10 +559,10 @@ private:
   }
   Look self() const {
     float s = (now - animAt) / 1000.f; bool sick = anim == HEAL ? (bad ? s > 1 : s < 2.2f) : p.sick || p.health < 45;
-    return {p.kind, p.stage, false, false, p.asleep, sick, !sick && (need() == IDLE || anim == HAPPY || anim == HEAL), p.crown, false, 0};
+    return {p.kind, p.stage, false, false, p.asleep, sick, !sick && (need() == IDLE || anim == HAPPY || anim == HEAL), p.crown, 0, 0};
   }
   void bubble(int x, int f, int b) { oval(x, f - b + 1, b + 1, b, MID); oval(x, f - b + 1, b, b - 1, BG); }
-  static Look buddy() { return {CHICK, BABY, false, false, false, false, true, false, true, 0}; }
+  Look buddy() const { return {CHICK, BABY, false, false, false, false, true, false, p.place, 0}; }
 
   void living(int f) {
     box(5, 5, 15, 11); for (int i = 0; i < 4; i++) px(8 + i, 13 - i, 9 - i * 2, 1, MID); px(15, 7, 2, 2, MID);
@@ -601,7 +608,6 @@ private:
     int fill = lroundf(9 * (1 - press_)), back = tip + 20 + lroundf(8 * (1 - press_));
     px(tip + 8, y - 2, fill, 5, HEARTS); px(tip + 8 + fill, y - 2, 2, 5); px(tip + 10 + fill, y, back - tip - 10 - fill, 1); px(back, y - 2, 1, 5);
   }
-  void broom(int x, int f) { for (int i = 0; i < 18; i++) px(x - 6 + i / 3.f, f - 24 + i, 2, 1); px(x - 2, f - 6, 7, 2); for (int i = 0; i < 4; i++) px(x - 3 + i * 2, f - 4, 1, 4); px(x - 2, f - 4, 7, 2); }
 
   void icon(Act a, int cx, int cy, int s, uint8_t c) {
     static const char *const pics[][9] = {
@@ -612,41 +618,25 @@ private:
       {"##.......", "##.......", "##.......", "#########", "########.", ".######..", "..####...", "..####...", ".######.."},  // toilet
       {"...###...", "...###...", "...###...", "#########", "#########", "#########", "...###...", "...###...", "...###..."},  // medicine
       {"....#....", ".#..#..#.", "...###...", "..#####..", "#.#####.#", "..#####..", "...###...", ".#..#..#.", "....#...."},  // sun
-      {"...#.....", "...#.#...", ".#.#.#...", ".#.###...", ".###.....", "...#.....", "...#.....", "...#.....", "#########"},  // cactus
-      {"....#....", "...###...", "...#.#...", "...###...", "..#####..", ".#.###.#.", ".#.###.#.", "....#....", "...#.#..."},  // rocket
+      {"....##...", "....##...", "...###...", "..#.##.#.", ".#..###..", "...#.#...", "..#...#..", ".##...#..", "......##."},  // going out
       {"....#....", "...###...", "..#####..", ".#######.", "#########", ".#######.", ".##...##.", ".##...##.", ".##...##."},  // house
+      {".........", ".##..##..", ".##..##..", "#########", "#########", "#########", "#########", "#########", "#########"},  // brick
     };
-    int i = a == A_BACK ? 9 : a - A_FEED;
+    int i = a - A_FEED;
     for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) if (pics[i][y][x] == '#') dot(cx - 9 * s / 2 + x * s, cy - 9 * s / 2 + y * s, s, s, c);
   }
-  void ring() {
-    Act o[6]; int n = options(o); Need w = need();
-    for (int i = 0; i < n; i++) {
-      int x, y, r = discR(); spot(i, n, x, y); bool wanted = answers(w, o[i]) && (now / 400) % 2; // what it is asking for blinks
-      disc(x, y, r, INK); if (!wanted) disc(x, y, r - 3, BG);
-      icon(o[i], x, y - (screen == PICK ? 12 : 0), screen == PICK ? 4 : 3, wanted ? BG : INK);
-      if (screen == PICK) label(o[i] == A_JUMP ? L("לקפוץ", "Jump") : L("לירח", "Moon"), x, y + 7, 2, wanted ? BG : INK);
-    }
-    if (screen == PICK) { label(L("במה משחקים?", "Let's play!"), 120, 36, 3, INK); label(L("חזרה", "Back"), 120, 184, 3, INK); return; }
-    const char *names[] = {L("שובע", "Food"), L("שמחה", "Fun"), L("אנרגיה", "Energy"), L("בריאות", "Health")}; float v[] = {p.food, p.fun, p.energy, p.health};
-    for (int i = 0; i < 4; i++) {
-      int y = 82 + i * 18, bx = english ? 134 : 71; uint16_t t[12]; int c = decode(names[i], t, 12); line(t, c, english ? 72 + measure(t, c) * 2 : 170, y, 2, INK);
-      dot(bx, y + 4, 36, 12, INK); dot(bx + 2, y + 6, 32, 8, WHITE); int w2 = lroundf(v[i] * .32f); if (v[i] >= 25 || (now / 400) % 2) dot(english ? bx + 2 : bx + 34 - w2, y + 6, w2, 8, v[i] < 25 ? HEARTS : i == 0 ? SHADE : i == 1 ? BLUSH : i == 2 ? GOLD : MID);
-    }
-  }
-
   // ---- The big pet: the round screen is its body.
   void bow(float x, float y, float w, float h, uint8_t c = INK) { // a curved line: a smile when h is positive, a frown when negative
     int n = lroundf(w); for (int i = -n; i <= n; i++) { float q = i / fmaxf(1, w); px(x + i, y + h * (1 - q * q), 1, 2, c); }
   }
   void bigBody(uint8_t kind, uint32_t t) {
     float R = size, s = (now - animAt) / 1000.f; bool sleep = p.asleep, ouch = anim == HEAL && s < 1.6f, sickly = !ouch && (p.sick || p.health < 45) && alive();
-    bool soft = feel == PETTED || feel == HUGGED, joy = !sleep && (anim == HAPPY || feel == TICKLED || feel == BELLY || (anim == HEAL && !bad && !ouch));
+    bool soft = feel == PETTED || feel == HUGGED, joy = !sleep && (anim == HAPPY || anim == TREAT || feel == TICKLED || feel == BELLY || (anim == HEAL && !bad && !ouch));
     int mad = alive() && !joy && !soft && !sleep ? temper() : 0; Need w = alive() ? need() : IDLE; bool low = w != IDLE && !joy && !soft && !sleep;
     float cx = midX, cy = midY, breath = sinf(t / (sleep ? 900.f : 520.f)) * .6f, rx = R + breath * .5f, ry = R * .9f + breath;
     if (joy) cy -= fabsf(sinf(t / 110.f)) * 2.5f;
     if (feel == TICKLED) cx += sinf(t / 35.f) * 1.3f;
-    if (anim == NO) cx += sinf(s * 22) * 3;
+    if (anim == NO || anim == REFUSE) cx += sinf(s * 22) * 3;
     if (feel == HUGGED) { ry -= 1.5f; rx += 1; }
     if (mad == 2) cx += (t / 70) % 2;
     if (w == TOILET_NEED && low) cx += sinf(t / 90.f) * 1.2f;
@@ -712,18 +702,18 @@ private:
       else { if (kind == RABBIT) { px(mx - 2, my + 1, 5, 5); px(mx - 1, my + 1, 3, 4, WHITE); px(mx, my + 1, 1, 4); } bow(mx - 3, my - 2, 3, 3); bow(mx + 3, my - 2, 3, 3); }
     }
   }
-  void dish(int x, int y, int from, int s) {
-    const Dish &d = DISHES[p.dish]; int n = 0; while (d.art[n]) n++; int cut = from * n / 4;
+  void dish(int x, int y, int from, int s, int which) {
+    const Dish &d = DISHES[which]; int n = 0; while (d.art[n]) n++; int cut = from * n / 4;
     for (int pass = 0; pass < 2; pass++) for (int j = cut; j < n; j++) for (int i = 0; d.art[j][i]; i++) if (d.art[j][i] == '#') {
       int a = x - 5 * s - s / 2 + i * s, b = y - n * s / 2 + j * s; if (pass) dot(a, b, s, s, BROWN); else dot(a - 4, b - 4, s + 8, s + 8, WHITE);
     }
   }
   void drawBig() {
-    k = 3; ox = oy = 0; bool moon = p.moon && alive(); float s = (now - animAt) / 1000.f; uint8_t back = moon ? INK : BG;
+    k = 3; ox = oy = 0; bool out = p.place && alive(), moon = out && p.place == MOON; float s = (now - animAt) / 1000.f; 
     if (moon) {
       memset(fb, INK, sizeof fb); for (int i = 0; i < 26; i++) px((i * 37) % 80, (i * 53) % 80, 1, 1, (now / 500 + i) % 5 ? TEXT : MID);
       int r = lroundf(size * 1.12f) + 2, x = lroundf(midX), y = lroundf(midY); oval(x, y, r, r - 2, PAL); oval(x, y, r - 1, r - 3, MID); // its space bubble
-    }
+    } else if (out) around(p.place);
     if (p.stage == EGG || (anim == HATCH && s < .5f)) {
       float w = anim == SHAKE ? sinf(now / 40.f) * 1.5f : anim == HATCH ? sinf(now / 25.f) * 2 : 0; int x = lroundf(midX + w), y = lroundf(midY), rx = lroundf(size), ry = rx * 6 / 5;
       oval(x, y, rx, ry, INK); oval(x, y, rx - 2, ry - 2, WHITE);
@@ -738,52 +728,35 @@ private:
     if (p.stage == CHOOSE) { say(words(), TEXT); for (int i = 0; i < 6; i++) { dot(8 + i * 3, 156 - i * 3, 3, 6 + i * 6, INK); dot(229 - i * 3, 156 - i * 3, 3, 6 + i * 6, INK); } return; }
     if (feel == PETTED || feel == HUGGED || anim == HAPPY) for (int i = 0; i < 3; i++) { float f = fmodf(now / 1300.f + i / 3.f, 1); heart((i == 0 ? 6 : i == 1 ? 68 : 61) + sinf(f * 6) * 2, 48 - f * 34, HEARTS); }
     if (p.asleep) { static const char *const z[] = {"####", "..#.", ".#..", "####"}; for (int i = 0; i <= (int)(now / 700) % 3; i++) sprite(z, 58 + i * 5, 20 - i * 6, TEXT); }
-    if (p.poop && !moon) { static const int at[] = {9, 64, 16, 57}; for (int i = 0; i < p.poop; i++) poo(at[i], i < 2 ? 58 : 64); }
+    if (p.poop && !out) { static const int at[] = {9, 64, 16, 57}; for (int i = 0; i < p.poop; i++) poo(at[i], i < 2 ? 58 : 64); }
     if (anim == HEAL && s > 1.6f && !bad) { static const char *const plus[] = {".##.", "####", "####", ".##."}; for (int i = 0; i < 4; i++) { float f = fmodf((s - 1.6f) * .6f + i * .25f, 1); sprite(plus, 8 + i * 20, 56 - f * 44, HEARTS); } }
     if (anim == GROW) for (int i = 0; i < 8; i++) { float a = i * (float)M_PI / 4 + s; spark(40 + cosf(a) * 36, 40 + sinf(a) * 36, i % 2); }
     if (anim == EAT) for (int i = 0; i < 5; i++) { float f = fmodf(s * 2 + i * .2f, 1); px(midX + (i - 2) * 6 * f, midY + size * .45f + f * f * 14, 2, 2, BROWN); }
-    if (hand == FOOD) dish(lroundf(handX), lroundf(handY), bites, 5);
+    if (hand == FOOD) dish(lroundf(handX), lroundf(handY), bites, 5, meal);
+    if (hand == SPONGE) { for (int i = 0; i < 14 && i < soaped / 60; i++) { int x = midX + cosf(i * 2.4f) * size * .8f * ((i % 3 + 1) / 3.f), y = midY + sinf(i * 2.4f) * size * .75f * ((i % 3 + 1) / 3.f); oval(x, y, 3, 3, MID); oval(x, y, 2, 2, WHITE); } sponge(lroundf(handX), lroundf(handY)); }
+    if (p.bandage > 0) dressings();
+    if (!out && p.legoN && !p.asleep) for (int i = 0; i < p.legoN; i++) bricksAt(i ? 62 : 8, 69);
     if (hand == NEEDLE) syringe(lroundf(handX / 3), lroundf(handY / 3), fminf(1, near_ / .45f));
+    if (out && !hand && !busy() && !p.asleep) toy(p.place, TOY_X, TOY_Y);
     // The wish hangs beside its head; touching it answers it. While it talks, the words are above it.
     if (talking()) say(words(), TEXT);
     else if (Act a = wishAct()) if (!hand && !busy()) { bool on = (now / 500) % 2; disc(192, 50, 21, INK); disc(192, 50, 18, on ? HEARTS : WHITE); icon(a, 192, 50, 3, on ? WHITE : INK); }
-    if (!busy()) { // the way into the ring of actions
-      disc(120, 226, 15, back); disc(120, 226, 13, TEXT);
-      if (p.asleep) icon(A_WAKE, 120, 225, 2, back); else if (hand) dot(114, 224, 13, 4, back); else for (int i = -1; i <= 1; i++) disc(120 + i * 7, 226, 2, back);
-    }
-  }
-
-  void drawGame() {
-    Game &g = game; int f = FLOOR; k = 2; ox = 24; oy = 58; uint8_t col = TEXT;
-    Look me = self(); me.run = true; me.air = g.y > 0 || g.over; me.sick = g.over; me.happy = true; me.stage = grown() ? CHILD : BABY; me.crown = false; me.asleep = false;
-    if (!g.moon) {
-      for (int c = 0; c < 2; c++) { float x = 108 - fmodf(g.ground * .2f + c * 65, 135); px(x + 2, 12, 8, 1, MID); px(x, 13, 13, 2, MID); }
-      px(-12, f, 120, 1); for (int i = 0; i < 11; i++) px(108 - fmodf(g.ground + i * 12, 132), f + 3 + i % 2 * 2, 3, 1, MID);
-      for (Item &o : g.items) if (o.on) {
-        if (o.h == 9) { px(o.x + 1, f - 9, 2, 9); px(o.x - 1, f - 6, 2, 1); px(o.x - 1, f - 8, 1, 2); px(o.x + 3, f - 5, 2, 1); px(o.x + 4, f - 7, 1, 2); }
-        else { px(o.x + 1, f - o.h, o.w - 2, o.h); px(o.x, f - o.h + 2, o.w, o.h - 2); px(o.x + 2, f - o.h + 1, 1, 1, BG); }
-      }
-      body(RX, f - lroundf(g.y), me, now);
-    } else {
-      memset(fb, INK, sizeof fb);
-      for (int i = 0; i < 18; i++) px(108 - fmodf(g.ground * .12f + i * 37, 120), i * 17 % 50 - 2, 1, 1, (now / 400 + i) % 6 ? BG : MID);
-      oval(78, 12, 7, 7, BG); px(74, 8, 5, 3, MID); px(78, 13, 5, 3, MID); px(-12, f, 132, 40, BG);
-      for (int i = 0; i < 9; i++) px(108 - fmodf(g.ground + i * 16, 136), f + 9 + i % 2 * 3, 4, 1, MID);
-      for (Item &o : g.items) if (o.on) { px(o.x - 2, f - 1, 3, 1, BG); px(o.x + o.w - 1, f - 1, 3, 1, BG); px(o.x, f, o.w, 5, INK); px(o.x + 2, f + 5, o.w - 4, 2, INK); }
-      if (g.pal) { int y = f - lroundf(g.palY); bubble(48, y, 9); Look b = buddy(); b.run = !g.over; b.air = g.palY > 0; body(48, y, b, now + 230); }
-      int y = g.over ? f + 6 : f - lroundf(g.y); bubble(RX, y, grown() ? 12 : 9); body(RX, y, me, now);
-    }
-    if (msg) say(msg, col); else { char n[12]; snprintf(n, sizeof n, "%d", g.score); label(n, 120, 14, 4, col); }
+    if (p.asleep && !busy()) { int y = 236 - lroundf(sunUp); for (int i = 0; i < 9; i++) { float a = (float)M_PI + i * (float)M_PI / 8 + now / 3000.f; dot(120 + cosf(a) * 38 - 3, y + sinf(a) * 38 - 3, 6, 6, GOLD); } disc(120, y, 30, INK); disc(120, y, 27, GOLD); disc(110, y - 12, 3, INK); disc(130, y - 12, 3, INK); }
+    else if (!busy()) handles();
   }
 
   void draw() {
     memset(fb, BG, sizeof fb); turned = false;
     if (game.on) { drawGame(); return; }
-    if (screen != HOME) { ring(); return; }
+    if (anim == AMBULANCE) { drawAmbulance(); return; }
+    if ((p.wardN || anim == TREAT) && alive()) { drawWard(); return; }
+    if (screen == CARDS) { drawCards(); return; } if (screen == MIRROR) { drawStatus(); return; } if (screen == TRAITING) { drawTraiting(); return; }
+    if (screen != HOME) { drawScene(); return; }
     if (p.stage != GONE && !wide()) { drawBig(); return; }
     k = 3; ox = 24; oy = 64; const int f = 38; float s = (now - animAt) / 1000.f; if (!anim) s = 0;
-    bool living_ = alive(), bedded = p.asleep, moon = p.moon && living_; bool dark = living_ && bedded && !(anim == BED && s < 2);
+    bool living_ = alive(), bedded = p.asleep, out = p.place && living_, moon = out && p.place == MOON; bool dark = living_ && bedded && !(anim == BED && s < 2);
     if (moon) { memset(fb, INK, sizeof fb); moonscape(f); }
+    else if (out && !bedded) scenery(p.place, f);
     else {
       if (bedded && living_) bedroom(dark);
       else if (p.stage != CHOOSE && p.stage != GONE) { if (anim == TOILET) bath(f); else living(f); }
@@ -795,11 +768,11 @@ private:
       static const char *const flower[] = {"##.##", "#...#", ".#.#.", "##.##"}; px(24, 35, 1, 3); px(25, 36); sprite(flower, 22, 31);
       int st = p.was <= BABY ? 6 : p.was == CHILD ? 8 : 11, y = (p.was == ADULT ? 37 : 34) + lroundf(sinf(now / 700.f) * 2);
       for (int i = 0; i < 4; i++) { px(44 - st - 6 + i, y - st - 6 + i, 4, 2, MID); px(44 + st + 3 - i, y - st - 6 + i, 4, 2, MID); }
-      body(44, y, {p.kind, p.was, false, false, true, false, false, p.crown, false, 0}, now);
+      body(44, y, {p.kind, p.was, false, false, true, false, false, p.crown, 0, 0}, now);
       int top = y - st * 2 - (p.kind == RABBIT ? 10 : 9); px(40, top, 9, 1); px(39, top + 1); px(49, top + 1); px(40, top + 2, 9, 1);
-      label(L("להתחיל מחדש", "Start again"), 120, 198, 2, INK); return;
+      label(L("ללטף להתחלה", "Rub to restart"), 120, 190, 2, INK); return;
     }
-    if (!moon) dirt(anim == CLEAN && s < 1.7f ? hadDirt : p.dirt, anim == CLEAN && s < 1.7f ? -4 + 76 * ease(s / 1.7f) : -9);
+    if (!out) dirt(p.dirt, -9);
     Look me = self(); float x = bedded || anim ? 32 : 32 + lroundf(sinf(now / 2600.f) * 9); int ground = f;
     if (anim == HEAL) { x = 22; if (s > 1 && s < 1.5f) x += (now / 45) % 2 ? 1 : -1; } else if (me.sick && !bedded && (now / 1000) % 3 == 0) x += (now / 80) % 2;
     if (anim == NO && !bedded) x += lroundf(sinf(s * 22) * 3);
@@ -809,12 +782,14 @@ private:
       px(53, 15, 8, 17); px(54, 16, 6, 15, WHITE); px(55, 18, 2, 1); px(52, 14, 10, 2);
     }
     if (anim == LEAVE) x = 32 + lroundf(56 * ease(s / 1.3f)); if (anim == ARRIVE) x = -24 + lroundf(56 * ease(s / 1.3f));
-    if (p.friendHere && anim != ARRIVE && moon) {
+    bool deck = out && p.place == SKATE; if (deck) ground = f - 4;
+    if (p.friendHere && anim != ARRIVE && out && !bedded) {
       if (!anim || anim == HAPPY || anim == NO) x = 18 + lroundf(sinf(now / 1300.f) * 2); if (anim == MEET) x = 18;
       int mx = anim == MEET ? 78 - lroundf(31 * ease(s / 1.2f)) : 47;
-      oval(mx, f - 9, 11, 10, MID); oval(mx, f - 9, 10, 9, BG); body(mx, f, buddy(), now + 230);
+      if (moon) bubble(mx, f, 10); body(mx, ground, buddy(), now + 230); if (deck) ledge(mx, f, false);
       if (anim == MEET && s > 1.2f) for (int i = 0; i < 2; i++) heart(31 + i * 3, 16 - fmodf(s * .6f + i * .5f, 1) * 14, HEARTS);
     }
+    if (deck && !bedded) ledge(x, f, false);
     if (moon) bubble(x, ground, p.stage == BABY ? 9 : p.stage == CHILD ? 12 : 15);
     me.temper = !me.sick && (!anim || anim == NO) ? temper() : 0;
     if (bedded) sleeper(anim == BED ? s : 9, anim != BED);
@@ -825,18 +800,9 @@ private:
       if (s > 3.4f) { spark(5, 18, (now / 130) % 2); spark(24, 14, (now / 130 + 1) % 2); spark(4, 28, (now / 130) % 2); }
     }
     static const int pile[] = {4, 55, 12, 47};
-    if (!moon) for (int i = 0; i < p.poop; i++) poo(pile[i], f - 5);
+    if (!out) for (int i = 0; i < p.poop; i++) poo(pile[i], f - 5);
     if (bedded && !(anim == BED && s < 3.4f)) { static const char *const z[] = {"####", "..#.", ".#..", "####"}; for (int i = 0; i <= (int)(now / 600) % 3; i++) sprite(z, 44 + i * 6, 14 - i * 5, TEXT); }
     if (anim == HAPPY) { static const int at[] = {8, 50, 43}; for (int i = 0; i < 3; i++) heart(at[i], 22 - fmodf(s * .7f + i * .33f, 1) * 20, moon ? BG : INK); }
-    if (anim == CLEAN) {
-      float bx = -4 + 76 * ease(s / 1.7f); for (int i = 0; i < hadPoop; i++) poo(fmaxf(pile[i], bx + 4 + i * 2), f - 5);
-      if (s < 1.7f) { broom(lroundf(bx), f); for (int i = 0; i < 3; i++) px(bx - 6 - i * 4, f - 2 - (int)(now / 90 + i) % 3, 1, 1, MID); }
-      else { static const int at[][2] = {{8, 30}, {16, 14}, {50, 12}, {56, 30}, {44, 34}}; for (int i = 0; i < 5; i++) spark(at[i][0], at[i][1], (now / 130 + i) % 2); }
-    }
-    // The button that opens the ring of actions, or wakes the pet up.
-    if (!busy()) {
-      bool call = calling() && (now / 500) % 2; disc(120, 214, 21, INK); if (!call) disc(120, 214, 18, BG); uint8_t c = call ? BG : INK;
-      if (bedded) icon(A_WAKE, 120, 214, 3, c); else for (int i = -1; i <= 1; i++) disc(120 + i * 10, 214, 3, c);
-    }
+    if (!busy()) handles();
   }
 };

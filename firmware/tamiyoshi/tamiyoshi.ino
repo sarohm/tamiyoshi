@@ -106,10 +106,10 @@ void setup() {
   pinMode(LCD_BACKLIGHT, OUTPUT); digitalWrite(LCD_BACKLIGHT, LOW);
   startScreen(); startSensors();
   pet.rnd32 = esp_random;
-  store.begin("tamiyoshi"); Pet saved; bool ok = store.getBytes("pet", &saved, sizeof saved) == sizeof saved;
+  store.begin("tamiyoshi"); Pet saved = {}; bool ok = store.getBytesLength("pet") >= OLD_SAVE && store.getBytes("pet", &saved, sizeof saved) >= OLD_SAVE;
   pet.begin(ok ? &saved : nullptr, millis());
   pet.frame(millis()); show(); analogWrite(LCD_BACKLIGHT, 255); lastTouch = millis();
-  LOG("Tamiyoshi: %s, motion sensor %s\n", ok ? "pet loaded" : "new pet", motion ? "found" : "missing");
+  LOG("Tamalulli: %s, motion sensor %s\n", ok ? "pet loaded" : "new pet", motion ? "found" : "missing");
 }
 
 void loop() {
